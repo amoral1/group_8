@@ -14,6 +14,25 @@ from arena import Signal, Trader
 
 
 class MyTrader(Trader):
+    def __init__(self) -> None:
+        self._sent = False
+
+    def on_tick(self, market, portfolio):
+        if self._sent:
+            return None
+        symbols = market.symbols()
+        if not symbols:
+            return None
+        sym = symbols[0]
+        ask = market.best_ask(sym)
+        if ask is None or not portfolio.can_buy(sym, 1, ask):
+            return None
+        self._sent = True
+        return Signal(symbol=sym, side="buy", quantity=1, price=ask)
+
+    def on_fill(self, side, symbol, quantity, price):
+        print(f"FILLED {side} {quantity} {symbol} @ {price}")
+
     """Your alpha lives here."""
 
     def on_tick(self, market, portfolio):
@@ -29,20 +48,6 @@ class MyTrader(Trader):
         #
         # Return a Signal(symbol=..., side="buy"/"sell", quantity=..., price=...)
         # to trade, or None to sit out this tick.
-        def on_tick(self, market, portfolio):
-        for sym in market.symbols():
-            hist = market.prices(sym)
-            if len(hist) < 20:
-                continue
-            avg = sum(hist[-20:]) / 20
-            mid = market.mid_price(sym)
-            ask = market.best_ask(sym)
-            if ask and mid < avg * 0.99 and portfolio.can_buy(sym, 5, ask):
-                return Signal(symbol=sym, side="buy", quantity=5, price=ask)
-            bid = market.best_bid(sym)
-            if bid and mid > avg * 1.01 and portfolio.can_sell(sym, 5):
-                return Signal(symbol=sym, side="sell", quantity=5, price=bid)
-        return None
 
     # Optional extra hooks:
     #   def on_fill(self, side, symbol, quantity, price): ...
@@ -53,4 +58,8 @@ class MyTrader(Trader):
 
 
 if __name__ == "__main__":
+        logging.basicConfig(level=logging.INFO,
+                        format="%(asctime)s %(levelname)-7s %(message)s",
+                        datefmt="%H:%M:%S")
+    logging.getLogger("trader.trader").setLevel(logging.DEBUG)   # shows "Ack: buy 1 AAPL @ ..."
     MyTrader().run()
