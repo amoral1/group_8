@@ -27,7 +27,8 @@ class MyBroker(Broker):
     def skew(self, symbol, inventory):
         # TODO Level 4: shift both quotes to flatten your inventory.
         # Long (inventory > 0) → quote lower to attract sellers.
-        return None
+        #return None
+        return -inventory * 0.002
 
     # Optional extra hooks:
     #   def toxic(self, trader_id): ...                 # Level 5

@@ -29,6 +29,19 @@ class MyTrader(Trader):
         #
         # Return a Signal(symbol=..., side="buy"/"sell", quantity=..., price=...)
         # to trade, or None to sit out this tick.
+        def on_tick(self, market, portfolio):
+        for sym in market.symbols():
+            hist = market.prices(sym)
+            if len(hist) < 20:
+                continue
+            avg = sum(hist[-20:]) / 20
+            mid = market.mid_price(sym)
+            ask = market.best_ask(sym)
+            if ask and mid < avg * 0.99 and portfolio.can_buy(sym, 5, ask):
+                return Signal(symbol=sym, side="buy", quantity=5, price=ask)
+            bid = market.best_bid(sym)
+            if bid and mid > avg * 1.01 and portfolio.can_sell(sym, 5):
+                return Signal(symbol=sym, side="sell", quantity=5, price=bid)
         return None
 
     # Optional extra hooks:
