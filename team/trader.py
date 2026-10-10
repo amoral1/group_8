@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from arena import Signal, Trader
 
+import logging
 
 class MyTrader(Trader):
     def __init__(self) -> None:
