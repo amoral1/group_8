@@ -1,0 +1,67 @@
+
+╔══════════════════════════════════════════════╗
+║       AlgoArena — Trader Bot                 ║
+╠══════════════════════════════════════════════╣
+║  Team:     group_8_trader_1                  ║
+║  Exchange: wss://feed.algoarena-st.duckdns.org║
+║  Cash:     set at connect  Tick: 0.5s        ║
+╚══════════════════════════════════════════════╝
+
+03:40:37  INFO      Connecting to wss://feed.algoarena-st.duckdns.org (EXCHANGE_URL from .env — set EXCHANGE_HOST=localhost for local play)
+03:40:38  INFO      Connected to wss://feed.algoarena-st.duckdns.org as group_8_trader_1 (trader)
+Tick 923170  rank=#?  net_worth=$243,149.55  realized_pnl=+0.00
+03:40:38  INFO      Session event: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+Session: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+03:40:38  INFO      EVENT  FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+03:40:38  INFO      Session event: SESSION_OPEN — Session already open — you joined mid-session.
+▶  Session open — trading begins
+03:40:38  INFO      ORDER  buy 1 AAPL @ 296.36 (limit = best ask)
+03:40:38  DEBUG     Placed: buy 1 AAPL @ 296.3600
+03:40:38  DEBUG     Ack: buy 1 AAPL @ 296.3600
+03:40:38  INFO      Fill: bought 1 AAPL @ 296.3600 (fee=0.4445)
+03:40:38  INFO      FILL   buy 1 AAPL @ 296.36
+03:40:38  DEBUG     Portfolio: net_worth=243131.91
+Tick 923171  rank=#?  net_worth=$243,147.05  realized_pnl=+0.00
+Tick 923173  rank=#?  net_worth=$243,148.37  realized_pnl=+0.00
+Tick 923175  rank=#?  net_worth=$243,148.55  realized_pnl=+0.00
+Tick 923177  rank=#?  net_worth=$243,151.55  realized_pnl=+0.00
+Tick 923179  rank=#?  net_worth=$243,152.15  realized_pnl=+0.00
+Tick 923181  rank=#?  net_worth=$243,147.05  realized_pnl=+0.00
+Tick 923183  rank=#?  net_worth=$243,144.65  realized_pnl=+0.00
+Tick 923185  rank=#?  net_worth=$243,143.21  realized_pnl=+0.00
+Tick 923187  rank=#?  net_worth=$243,140.69  realized_pnl=+0.00
+Tick 923189  rank=#?  net_worth=$243,138.41  realized_pnl=+0.00
+Tick 923191  rank=#?  net_worth=$243,138.41  realized_pnl=+0.00
+Tick 923194  rank=#?  net_worth=$243,138.41  realized_pnl=+0.00
+Tick 923196  rank=#?  net_worth=$243,136.57  realized_pnl=+0.00
+Tick 923198  rank=#?  net_worth=$243,140.53  realized_pnl=+0.00
+Tick 923200  rank=#?  net_worth=$243,140.53  realized_pnl=+0.00
+Tick 923202  rank=#?  net_worth=$243,140.53  realized_pnl=+0.00
+Tick 923204  rank=#?  net_worth=$243,141.37  realized_pnl=+0.00
+Tick 923206  rank=#?  net_worth=$243,139.61  realized_pnl=+0.00
+Tick 923208  rank=#?  net_worth=$243,138.49  realized_pnl=+0.00
+Tick 923210  rank=#?  net_worth=$243,139.03  realized_pnl=+0.00
+Tick 923212  rank=#?  net_worth=$243,139.45  realized_pnl=+0.00
+Tick 923214  rank=#?  net_worth=$243,139.99  realized_pnl=+0.00
+Tick 923216  rank=#?  net_worth=$243,140.95  realized_pnl=+0.00
+Tick 923218  rank=#?  net_worth=$243,137.59  realized_pnl=+0.00
+Tick 923220  rank=#?  net_worth=$243,137.59  realized_pnl=+0.00
+Tick 923222  rank=#?  net_worth=$243,137.71  realized_pnl=+0.00
+Tick 923224  rank=#?  net_worth=$243,138.07  realized_pnl=+0.00
+Tick 923226  rank=#?  net_worth=$243,138.31  realized_pnl=+0.00
+Tick 923228  rank=#?  net_worth=$243,140.53  realized_pnl=+0.00
+Tick 923230  rank=#?  net_worth=$243,138.25  realized_pnl=+0.00
+Tick 923232  rank=#?  net_worth=$243,138.91  realized_pnl=+0.00
+Tick 923234  rank=#?  net_worth=$243,138.91  realized_pnl=+0.00
+Tick 923236  rank=#?  net_worth=$243,138.91  realized_pnl=+0.00
+Tick 923238  rank=#?  net_worth=$243,138.91  realized_pnl=+0.00
+Tick 923240  rank=#?  net_worth=$243,137.39  realized_pnl=+0.00
+Tick 923242  rank=#?  net_worth=$243,137.39  realized_pnl=+0.00
+Tick 923245  rank=#?  net_worth=$243,142.73  realized_pnl=+0.00
+Tick 923247  rank=#?  net_worth=$243,142.73  realized_pnl=+0.00
+Tick 923249  rank=#?  net_worth=$243,142.73  realized_pnl=+0.00
+Tick 923251  rank=#?  net_worth=$243,143.09  realized_pnl=+0.00
+Tick 923253  rank=#?  net_worth=$243,143.09  realized_pnl=+0.00
+Tick 923255  rank=#?  net_worth=$243,146.69  realized_pnl=+0.00
+Tick 923257  rank=#?  net_worth=$243,146.69  realized_pnl=+0.00
+Tick 923259  rank=#?  net_worth=$243,146.57  realized_pnl=+0.00
