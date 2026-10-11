@@ -6,15 +6,15 @@
 That one choice gives the SDK a **template method**: the base class owns `run()` (connection, handshake,
 reconnects, order plumbing) and calls back into the one step that varies, so the contract is checked
 when the object is created (`MyTrader()` raises `TypeError` if `on_tick` is missing) instead of failing
-somewhere in the middle of a live session. A class also keeps state naturally — our bot's `_sent` flag,
+somewhere in the middle of a live session. A class also keeps state naturally —  bot's `_sent` flag,
 or the course bot's per-symbol plans, live on `self` rather than in module globals or closures — and the
-optional hooks (`on_fill`, `on_event`, `on_ipo`) arrive as harmless defaults, so the minimum bot is one
+optional hooks (`on_fill`, `on_event`, `on_ipo`) arrive as defaults, so the minimum bot is one
 method and the best bots can react to fills and shocks without any registration step. The same object also
 runs offline: `arena.as_signal_fn(MyTrader())` adapts it to the simulator, so one strategy is tested and
 traded unchanged. The costs are real: we are coupled to the SDK's inheritance (a misspelled optional hook
 such as `on_fil` silently never runs, because the base class's no-op satisfies the framework), a function
 would be less ceremony for a ten-line idea, `on_tick` is synchronous so any blocking call stalls the bot,
-and the framework, not us, decides the loop and the tick cadence.
+and the framework decides the loop and the tick cadence.
 
 ## Mermaid source (renders on GitHub)
 
