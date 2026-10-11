@@ -79,3 +79,21 @@ classDiagram
     AdaptedTraderBot *-- Portfolio
     AdaptedTraderBot o-- Trader : owner
 ```
+
+Logged: 
+03:40:37  INFO      Connecting to wss://feed.algoarena-st.duckdns.org (EXCHANGE_URL from .env — set EXCHANGE_HOST=localhost for local play)
+03:40:38  INFO      Connected to wss://feed.algoarena-st.duckdns.org as group_8_trader_1 (trader)
+Tick 923170  rank=#?  net_worth=$243,149.55  realized_pnl=+0.00
+03:40:38  INFO      Session event: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+Session: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+03:40:38  INFO      EVENT  FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+03:40:38  INFO      Session event: SESSION_OPEN — Session already open — you joined mid-session.
+▶  Session open — trading begins
+03:40:38  INFO      ORDER  buy 1 AAPL @ 296.36 (limit = best ask)
+03:40:38  DEBUG     Placed: buy 1 AAPL @ 296.3600
+03:40:38  DEBUG     Ack: buy 1 AAPL @ 296.3600
+03:40:38  INFO      Fill: bought 1 AAPL @ 296.3600 (fee=0.4445)
+03:40:38  INFO      FILL   buy 1 AAPL @ 296.36
+03:40:38  DEBUG     Portfolio: net_worth=243131.91
+Tick 923171  rank=#?  net_worth=$243,147.05  realized_pnl=+0.00
+Tick 923173  rank=#?  net_worth=$243,148.37  realized_pnl=+0.00
