@@ -2,19 +2,17 @@
 
 ![UML](arena_uml.png)  ·  [PDF](arena_uml.pdf)
 
-`arena.Trader` is an abstract base class whose only `@abstractmethod` is `on_tick(market, portfolio)`.
-That one choice gives the SDK a **template method**: the base class owns `run()` (connection, handshake,
-reconnects, order plumbing) and calls back into the one step that varies, so the contract is checked
-when the object is created (`MyTrader()` raises `TypeError` if `on_tick` is missing) instead of failing
-somewhere in the middle of a live session. A class also keeps state naturally —  bot's `_sent` flag,
-or the course bot's per-symbol plans, live on `self` rather than in module globals or closures — and the
-optional hooks (`on_fill`, `on_event`, `on_ipo`) arrive as defaults, so the minimum bot is one
-method and the best bots can react to fills and shocks without any registration step. The same object also
-runs offline: `arena.as_signal_fn(MyTrader())` adapts it to the simulator, so one strategy is tested and
-traded unchanged. The costs are real: we are coupled to the SDK's inheritance (a misspelled optional hook
-such as `on_fil` silently never runs, because the base class's no-op satisfies the framework), a function
-would be less ceremony for a ten-line idea, `on_tick` is synchronous so any blocking call stalls the bot,
-and the framework decides the loop and the tick cadence.
+This is the converged design for the SDK in this repo: `arena.Trader` is the policy surface that student code implements, while the engine-owned adapters (`_AdapterStrategy`, `_AdaptedTraderBot`) handle connection, auth, reconnects, and order plumbing.
+
+`arena.Trader` is an abstract base class whose only `@abstractmethod` is `on_tick(market, portfolio)`. That one choice gives the SDK a **template method**: the base class owns `run()` and the engine-facing wiring, while the subclass contributes the single step that changes from bot to bot. The result is that the contract is checked at construction time (`MyTrader()` raises `TypeError` if `on_tick` is missing) instead of failing mid-session in production. A class also keeps state naturally — a bot's `_sent` flag or a course bot's per-symbol plans live on `self` rather than in module globals or closures — and the optional hooks (`on_fill`, `on_event`, `on_ipo`) arrive as default no-ops, so the minimum bot is one method and the best bots can react to fills and shocks without any registration step.
+
+The same object also runs offline: `arena.as_signal_fn(MyTrader())` adapts it to the simulator, so one strategy is tested and traded unchanged. The costs are real: we are coupled to the SDK's inheritance (a misspelled optional hook such as `on_fil` silently never runs because the base class's no-op satisfies the framework), a function would be less ceremony for a ten-line idea, `on_tick` is synchronous so any blocking call stalls the bot, and the framework decides the loop and the tick cadence.
+
+This is the exact shape reflected in the repo:
+
+- `arena/trader.py`: `Trader`, `_AdapterStrategy`, `_AdaptedTraderBot`
+- `engine/trader/trader.py`: `TraderBot`, `Strategy`, `MarketData`, `Portfolio`
+- `shared/messages.py`: `Signal`, `PlaceOrder`, `TradeExecution`
 
 ## Mermaid source (renders on GitHub)
 
