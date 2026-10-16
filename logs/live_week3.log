@@ -372,3 +372,4 @@ TEAM_ID=group_8_trader_1 python -m team.trader
 21:00:53  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
 21:01:07  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
 21:01:20  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+21:01:33  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
