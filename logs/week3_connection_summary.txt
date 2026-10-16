@@ -1,0 +1,6 @@
+]633;E;echo "Week 3 live block: bot never connected.";22566dad-e45f-4fbf-8f5a-42c6404de72c]633;CWeek 3 live block: bot never connected.
+Target: ws://algoarena-st.duckdns.org:8765 (dashboard on 80/443 was up)
+Connection attempts failed: 400 (timed out during opening handshake)
+First probe: 20:34:27Z / 15:34:27 CDT  port 8765 closed (TimeoutError)
+Last probe:  21:23:30Z / 16:23:30 CDT  port 8765 closed (TimeoutError)
+Probe lines showing OPEN: 0
