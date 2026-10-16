@@ -1,0 +1,374 @@
+TEAM_ID=group_8_trader_1 python -m team.trader
+
+╔══════════════════════════════════════════════╗
+║       AlgoArena — Trader Bot                 ║
+╠══════════════════════════════════════════════╣
+║  Team:     group_8_trader_1                  ║
+║  Exchange: ws://algoarena-st.duckdns.org:8765║
+║  Cash:     set at connect  Tick: 0.5s        ║
+╚══════════════════════════════════════════════╝
+
+20:13:52  INFO      Connecting to ws://algoarena-st.duckdns.org:8765 (EXCHANGE_URL from the shell)
+20:14:02  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:14:15  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:14:28  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:14:41  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:14:54  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:15:07  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:15:20  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:15:33  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:15:46  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:15:59  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:16:12  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:16:25  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:16:38  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:16:51  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:17:04  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:17:17  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:17:30  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:17:43  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:17:56  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:18:09  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:18:22  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:18:35  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:18:48  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:19:01  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:19:14  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:19:27  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:19:40  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:19:53  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:20:06  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:20:19  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:20:32  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:20:45  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:20:58  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:21:11  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:21:24  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:21:37  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:21:50  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:22:03  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:22:16  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:22:29  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:22:42  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:22:55  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:23:08  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:23:21  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:23:34  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:23:47  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:24:00  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:24:13  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:24:26  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:24:39  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:24:52  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:25:05  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:25:18  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:25:31  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:25:44  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:25:57  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:26:10  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:26:23  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:26:36  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:26:49  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:27:02  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:27:15  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:27:28  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:27:41  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:27:54  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:28:07  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:28:20  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:28:33  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:28:46  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:28:59  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:29:12  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:29:25  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:29:38  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:29:51  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:30:05  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:30:18  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:30:31  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:30:44  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:30:57  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:31:10  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:31:23  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:31:36  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:31:49  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:32:02  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:32:15  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:32:28  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:32:41  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:32:54  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:33:07  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:33:20  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+TEAM_ID=group_8_trader_1 python -m team.trader
+
+╔══════════════════════════════════════════════╗
+║       AlgoArena — Trader Bot                 ║
+╠══════════════════════════════════════════════╣
+║  Team:     group_8_trader_1                  ║
+║  Exchange: ws://algoarena-st.duckdns.org:8765║
+║  Cash:     set at connect  Tick: 0.5s        ║
+╚══════════════════════════════════════════════╝
+
+20:33:27  INFO      Connecting to ws://algoarena-st.duckdns.org:8765 (EXCHANGE_URL from the shell)
+20:33:37  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:33:50  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+nohup: ignoring input
+TEAM_ID=group_8_trader_1 python -m team.trader
+
+╔══════════════════════════════════════════════╗
+║       AlgoArena — Trader Bot                 ║
+╠══════════════════════════════════════════════╣
+║  Team:     group_8_trader_1                  ║
+║  Exchange: ws://algoarena-st.duckdns.org:8765║
+║  Cash:     set at connect  Tick: 0.5s        ║
+╚══════════════════════════════════════════════╝
+
+20:33:58  INFO      Connecting to ws://algoarena-st.duckdns.org:8765 (EXCHANGE_URL from the shell)
+20:34:03  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:34:09  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:34:16  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:34:22  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:34:29  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:34:35  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:34:42  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:34:48  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:34:55  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:35:01  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:35:08  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:35:14  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:35:21  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:35:27  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:35:34  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:35:40  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:35:47  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:35:53  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:36:00  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:36:06  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:36:13  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:36:19  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:36:26  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:36:32  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:36:39  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:36:45  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:36:52  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:36:58  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:37:05  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:37:11  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:37:18  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:37:24  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:37:31  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:37:37  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:37:44  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:37:50  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:37:57  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:38:03  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:38:10  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:38:16  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:38:23  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:38:29  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:38:36  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:38:42  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:38:49  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:38:55  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:39:02  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:39:08  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:39:15  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:39:21  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:39:28  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:39:34  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:39:41  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:39:47  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:39:54  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:40:00  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:40:07  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:40:13  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:40:20  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:40:26  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:40:34  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:40:39  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:40:47  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:40:52  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:41:00  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:41:05  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:41:13  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:41:18  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:41:26  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:41:31  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:41:39  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:41:44  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:41:52  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:41:57  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:42:05  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:42:10  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+make: *** wait: No child processes.  Stop.
+make: *** Waiting for unfinished jobs....
+make: *** wait: No child processes.  Stop.
+TEAM_ID=group_8_trader_1 python -m team.trader
+
+╔══════════════════════════════════════════════╗
+║       AlgoArena — Trader Bot                 ║
+╠══════════════════════════════════════════════╣
+║  Team:     group_8_trader_1                  ║
+║  Exchange: ws://algoarena-st.duckdns.org:8765║
+║  Cash:     set at connect  Tick: 0.5s        ║
+╚══════════════════════════════════════════════╝
+
+20:42:20  INFO      Connecting to ws://algoarena-st.duckdns.org:8765 (EXCHANGE_URL from the shell)
+20:42:23  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:42:30  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:42:36  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:42:43  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:42:49  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:42:56  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:43:02  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:43:09  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:43:15  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:43:22  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:43:28  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:43:35  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:43:41  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:43:48  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:43:54  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:44:01  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:44:07  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:44:14  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:44:20  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:44:27  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:44:33  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:44:40  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:44:46  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:44:53  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:44:59  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:45:06  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:45:12  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:45:19  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:45:25  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:45:32  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:45:38  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:45:45  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:45:51  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:45:58  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:46:04  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:46:11  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:46:17  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:46:24  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:46:30  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:46:37  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:46:43  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+Terminated
+make: *** [Makefile:25: trader] Error 143
+restarting in 3s
+20:46:50  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+TEAM_ID=group_8_trader_1 python -m team.trader
+
+╔══════════════════════════════════════════════╗
+║       AlgoArena — Trader Bot                 ║
+╠══════════════════════════════════════════════╣
+║  Team:     group_8_trader_1                  ║
+║  Exchange: ws://algoarena-st.duckdns.org:8765║
+║  Cash:     set at connect  Tick: 0.5s        ║
+╚══════════════════════════════════════════════╝
+
+20:46:51  INFO      Connecting to ws://algoarena-st.duckdns.org:8765 (EXCHANGE_URL from the shell)
+20:47:01  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:47:03  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:47:14  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:47:16  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:47:27  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:47:29  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:47:40  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:47:42  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:47:53  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:47:55  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:48:06  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:48:08  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:48:19  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:48:21  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:48:32  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:48:34  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:48:45  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:48:47  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:48:58  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:49:00  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+make: *** wait: No child processes.  Stop.
+make: *** Waiting for unfinished jobs....
+make: *** wait: No child processes.  Stop.
+TEAM_ID=group_8_trader_1 python -m team.trader
+
+╔══════════════════════════════════════════════╗
+║       AlgoArena — Trader Bot                 ║
+╠══════════════════════════════════════════════╣
+║  Team:     group_8_trader_1                  ║
+║  Exchange: ws://algoarena-st.duckdns.org:8765║
+║  Cash:     set at connect  Tick: 0.5s        ║
+╚══════════════════════════════════════════════╝
+
+20:49:08  INFO      Connecting to ws://algoarena-st.duckdns.org:8765 (EXCHANGE_URL from the shell)
+20:49:11  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:49:18  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:49:24  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:49:31  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:49:37  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:49:44  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:49:50  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:49:57  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:50:03  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:50:10  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:50:16  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:50:23  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:50:29  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:50:36  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:50:42  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:50:49  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:50:55  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:51:02  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:51:08  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:51:15  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:51:21  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:51:28  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:51:34  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:51:47  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:52:00  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:52:13  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:52:26  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:52:39  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:52:52  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:53:05  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:53:18  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:53:31  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:53:44  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:53:57  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:54:10  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:54:23  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:54:36  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:54:49  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:55:02  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:55:15  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:55:28  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:55:41  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:55:54  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:56:07  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:56:20  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:56:33  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:56:46  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:56:59  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:57:12  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:57:25  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:57:38  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:57:51  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:58:04  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:58:17  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:58:30  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:58:43  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:58:56  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:59:09  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:59:22  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:59:35  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+20:59:48  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+21:00:01  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+21:00:14  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+21:00:27  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+21:00:40  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+21:00:53  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+21:01:07  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
+21:01:20  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
