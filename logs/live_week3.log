@@ -475,3 +475,14 @@ TEAM_ID=group_8_trader_1 python -m team.trader
 21:23:14  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
 21:23:27  WARNING   Could not reach exchange: timed out during opening handshake — retrying in 3s
 make: *** [Makefile:25: trader] Terminated
+TEAM_ID=group_8_trader_1 python -m team.trader
+
+╔══════════════════════════════════════════════╗
+║       AlgoArena — Trader Bot                 ║
+╠══════════════════════════════════════════════╣
+║  Team:     group_8_trader_1                  ║
+║  Exchange: wss://feed.algoarena-st.duckdns.org║
+║  Cash:     set at connect  Tick: 0.5s        ║
+╚══════════════════════════════════════════════╝
+
+01:43:04  INFO      Connecting to wss://feed.algoarena-st.duckdns.org (EXCHANGE_URL from the shell)
