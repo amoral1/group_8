@@ -6,8 +6,6 @@ ACTION="${1:-status}"
 BOT="${2:-group_8_trader_1}"
 LOG="logs/live_week3.log"      # rename per week if you like
 PROBE="logs/port_probe.log"
-ARENA_TOKEN = 'LxedqBG5CaghbxAkXQgBRcGzDi-slZ8u'
-EXCHANGE_URL = 'https://algoarena-st.duckdns.org'
 mkdir -p logs
 
 bots()  { pgrep -f "python -m team.trader" | wc -l; }
