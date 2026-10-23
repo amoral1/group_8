@@ -2,6 +2,7 @@
 # usage: scripts/bot_ctl.sh start|stop|status [BOT_ID]
 set -u
 cd "$(dirname "$0")/.."
+[ -f .env ] && { set -a; . ./.env; set +a; }
 ACTION="${1:-status}"
 BOT="${2:-group_8_trader_1}"
 LOG="logs/live_week3.log"      # rename per week if you like
