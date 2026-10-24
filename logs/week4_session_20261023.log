@@ -1,0 +1,1756 @@
+║  Exchange: wss://feed.algoarena-st.duckdns.org║
+║  Cash:     set at connect  Tick: 0.5s        ║
+╚══════════════════════════════════════════════╝
+
+20:28:25  INFO      Connecting to wss://feed.algoarena-st.duckdns.org (EXCHANGE_URL from the shell)
+20:28:25  INFO      Connected to wss://feed.algoarena-st.duckdns.org as group_8_trader_1 (trader)
+Tick 1541221  rank=#?  net_worth=$276,238.97  realized_pnl=+0.00
+20:28:25  INFO      Session event: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+Session: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+20:28:25  INFO      EVENT FEE_SCHEDULE   20:28:25Z | Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps | {"port":8765,"taker":0.003,"rebate":0.0005,"net":0.0025,"old":{"taker":0.003,"rebate":0.0005},"new":{"taker":0.003,"rebate":0.0005}}
+20:28:25  INFO      Session event: SESSION_OPEN — Session already open — you joined mid-session.
+▶  Session open — trading begins
+Tick 1541221  rank=#?  net_worth=$276,238.97  realized_pnl=+0.00
+20:28:28  INFO      POST-CROSS order 20:28:28Z  buy 1 AAPL @ 221.60 (resting at the bid)
+20:28:28  DEBUG     Placed: buy 1 AAPL @ 221.6000
+20:28:28  DEBUG     Ack: buy 1 AAPL @ 221.6000
+Tick 1541223  rank=#?  net_worth=$276,240.05  realized_pnl=+0.00
+Tick 1541225  rank=#?  net_worth=$276,240.05  realized_pnl=+0.00
+Tick 1541227  rank=#?  net_worth=$276,240.05  realized_pnl=+0.00
+Tick 1541229  rank=#?  net_worth=$276,240.05  realized_pnl=+0.00
+Tick 1541231  rank=#?  net_worth=$276,239.87  realized_pnl=+0.00
+Tick 1541233  rank=#?  net_worth=$276,236.09  realized_pnl=+0.00
+Tick 1541235  rank=#?  net_worth=$276,236.45  realized_pnl=+0.00
+Tick 1541237  rank=#?  net_worth=$276,240.41  realized_pnl=+0.00
+Tick 1541239  rank=#?  net_worth=$276,239.87  realized_pnl=+0.00
+Tick 1541241  rank=#?  net_worth=$276,239.87  realized_pnl=+0.00
+Tick 1541243  rank=#?  net_worth=$276,241.31  realized_pnl=+0.00
+Tick 1541245  rank=#?  net_worth=$276,241.31  realized_pnl=+0.00
+Tick 1541248  rank=#?  net_worth=$276,244.55  realized_pnl=+0.00
+Tick 1541250  rank=#?  net_worth=$276,244.55  realized_pnl=+0.00
+Tick 1541252  rank=#?  net_worth=$276,244.01  realized_pnl=+0.00
+Tick 1541255  rank=#?  net_worth=$276,244.01  realized_pnl=+0.00
+Tick 1541257  rank=#?  net_worth=$276,243.47  realized_pnl=+0.00
+Tick 1541259  rank=#?  net_worth=$276,243.47  realized_pnl=+0.00
+Tick 1541261  rank=#?  net_worth=$276,245.99  realized_pnl=+0.00
+Tick 1541263  rank=#?  net_worth=$276,245.99  realized_pnl=+0.00
+Tick 1541265  rank=#?  net_worth=$276,245.81  realized_pnl=+0.00
+Tick 1541267  rank=#?  net_worth=$276,245.81  realized_pnl=+0.00
+Tick 1541269  rank=#?  net_worth=$276,244.37  realized_pnl=+0.00
+Tick 1541271  rank=#?  net_worth=$276,244.37  realized_pnl=+0.00
+Tick 1541274  rank=#?  net_worth=$276,244.37  realized_pnl=+0.00
+Tick 1541276  rank=#?  net_worth=$276,244.19  realized_pnl=+0.00
+Tick 1541278  rank=#?  net_worth=$276,244.19  realized_pnl=+0.00
+Tick 1541280  rank=#?  net_worth=$276,244.73  realized_pnl=+0.00
+Tick 1541282  rank=#?  net_worth=$276,244.73  realized_pnl=+0.00
+Tick 1541284  rank=#?  net_worth=$276,243.65  realized_pnl=+0.00
+Tick 1541286  rank=#?  net_worth=$276,245.63  realized_pnl=+0.00
+Tick 1541288  rank=#?  net_worth=$276,246.17  realized_pnl=+0.00
+Tick 1541291  rank=#?  net_worth=$276,249.95  realized_pnl=+0.00
+Tick 1541293  rank=#?  net_worth=$276,254.45  realized_pnl=+0.00
+Tick 1541295  rank=#?  net_worth=$276,254.45  realized_pnl=+0.00
+Tick 1541297  rank=#?  net_worth=$276,253.73  realized_pnl=+0.00
+Tick 1541299  rank=#?  net_worth=$276,253.73  realized_pnl=+0.00
+Tick 1541301  rank=#?  net_worth=$276,256.07  realized_pnl=+0.00
+Tick 1541303  rank=#?  net_worth=$276,256.07  realized_pnl=+0.00
+20:30:00  INFO      Session event: SESSION_CLOSED — Trading session is now CLOSED. Flatten positions.
+■  Session closed — flattening positions
+20:30:00  INFO      Session closed: NOT flattening (the venue would reject each order)
+Tick 1541304  rank=#?  net_worth=$276,256.07  realized_pnl=+0.00
+Tick 1541306  rank=#?  net_worth=$274,934.74  realized_pnl=+0.00
+Tick 1541308  rank=#?  net_worth=$274,952.34  realized_pnl=+0.00
+Tick 1541311  rank=#?  net_worth=$274,974.55  realized_pnl=+0.00
+Tick 1541313  rank=#?  net_worth=$274,987.43  realized_pnl=+0.00
+Tick 1541315  rank=#?  net_worth=$274,998.83  realized_pnl=+0.00
+Tick 1541318  rank=#?  net_worth=$275,013.61  realized_pnl=+0.00
+20:30:20  INFO      Session event: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1
+Session: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, 
+opening auction, the ORCA IPO, purchase window 1
+20:30:20  INFO      EVENT WEEK_CHANGED   20:30:20Z | Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1 | {"week":4,"label":"Market making \u2014 shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1","flags":{"shorts_allowed":true,"post_only_allowed":true,"circuit_breakers":false,"cancellation_fees":false,"latency_enabled":false,"multi_venue":true,"futures_enabled":false,"purchase_
+20:30:20  INFO      Session event: CALENDAR — No scheduled events this session
+Session: CALENDAR — No scheduled events this session
+20:30:20  INFO      EVENT CALENDAR       20:30:20Z tick=1541320 | No scheduled events this session | {"tick":1541320,"week":4,"events":[],"imminent":[],"announce_lead":120,"early":false}
+Tick 1541320  rank=#?  net_worth=$275,025.15  realized_pnl=+0.00
+Tick 1541320  rank=#?  net_worth=$275,025.15  realized_pnl=+0.00
+Tick 1541323  rank=#?  net_worth=$275,038.85  realized_pnl=+0.00
+Tick 1541325  rank=#?  net_worth=$275,048.24  realized_pnl=+0.00
+Tick 1541327  rank=#?  net_worth=$275,056.80  realized_pnl=+0.00
+Tick 1541330  rank=#?  net_worth=$275,066.35  realized_pnl=+0.00
+Tick 1541332  rank=#?  net_worth=$275,073.94  realized_pnl=+0.00
+Tick 1541334  rank=#?  net_worth=$275,077.58  realized_pnl=+0.00
+Tick 1541336  rank=#?  net_worth=$275,167.38  realized_pnl=+0.00
+Tick 1541339  rank=#?  net_worth=$275,157.88  realized_pnl=+0.00
+Tick 1541341  rank=#?  net_worth=$275,151.78  realized_pnl=+0.00
+Tick 1541343  rank=#?  net_worth=$275,145.70  realized_pnl=+0.00
+Tick 1541345  rank=#?  net_worth=$275,139.68  realized_pnl=+0.00
+Tick 1541348  rank=#?  net_worth=$275,130.61  realized_pnl=+0.00
+Tick 1541350  rank=#?  net_worth=$275,126.30  realized_pnl=+0.00
+Tick 1541352  rank=#?  net_worth=$275,121.38  realized_pnl=+0.00
+Tick 1541354  rank=#?  net_worth=$275,114.68  realized_pnl=+0.00
+Tick 1541357  rank=#?  net_worth=$275,106.73  realized_pnl=+0.00
+Tick 1541360  rank=#?  net_worth=$275,098.72  realized_pnl=+0.00
+Tick 1541362  rank=#?  net_worth=$275,093.57  realized_pnl=+0.00
+Tick 1541364  rank=#?  net_worth=$275,088.57  realized_pnl=+0.00
+Tick 1541367  rank=#?  net_worth=$275,083.37  realized_pnl=+0.00
+Tick 1541369  rank=#?  net_worth=$275,078.64  realized_pnl=+0.00
+Tick 1541371  rank=#?  net_worth=$275,077.14  realized_pnl=+0.00
+Tick 1541374  rank=#?  net_worth=$275,075.74  realized_pnl=+0.00
+Tick 1541376  rank=#?  net_worth=$275,075.28  realized_pnl=+0.00
+Tick 1541378  rank=#?  net_worth=$275,072.83  realized_pnl=+0.00
+Tick 1541381  rank=#?  net_worth=$275,069.80  realized_pnl=+0.00
+Tick 1541383  rank=#?  net_worth=$275,068.99  realized_pnl=+0.00
+Tick 1541385  rank=#?  net_worth=$275,066.55  realized_pnl=+0.00
+Tick 1541387  rank=#?  net_worth=$275,065.78  realized_pnl=+0.00
+Tick 1541390  rank=#?  net_worth=$275,065.08  realized_pnl=+0.00
+Tick 1541392  rank=#?  net_worth=$275,064.61  realized_pnl=+0.00
+Tick 1541394  rank=#?  net_worth=$275,063.72  realized_pnl=+0.00
+Tick 1541396  rank=#?  net_worth=$275,063.80  realized_pnl=+0.00
+20:31:53  INFO      Session event: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1
+Session: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, 
+opening auction, the ORCA IPO, purchase window 1
+20:31:53  INFO      EVENT WEEK_CHANGED   20:31:53Z | Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1 | {"week":4,"label":"Market making \u2014 shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1","flags":{"shorts_allowed":true,"post_only_allowed":true,"circuit_breakers":false,"cancellation_fees":false,"latency_enabled":false,"multi_venue":true,"futures_enabled":false,"purchase_
+20:31:53  INFO      Session event: CALENDAR — No scheduled events this session
+Session: CALENDAR — No scheduled events this session
+20:31:53  INFO      EVENT CALENDAR       20:31:53Z tick=1541397 | No scheduled events this session | {"tick":1541397,"week":4,"events":[],"imminent":[],"announce_lead":120,"early":false}
+Tick 1541397  rank=#?  net_worth=$275,062.84  realized_pnl=+0.00
+Tick 1541398  rank=#?  net_worth=$275,062.76  realized_pnl=+0.00
+Tick 1541400  rank=#?  net_worth=$275,062.32  realized_pnl=+0.00
+Tick 1541403  rank=#?  net_worth=$275,062.57  realized_pnl=+0.00
+Tick 1541405  rank=#?  net_worth=$275,062.41  realized_pnl=+0.00
+Tick 1541407  rank=#?  net_worth=$275,063.28  realized_pnl=+0.00
+Tick 1541410  rank=#?  net_worth=$275,064.20  realized_pnl=+0.00
+Tick 1541412  rank=#?  net_worth=$275,065.08  realized_pnl=+0.00
+Tick 1541422  rank=#?  net_worth=$275,063.42  realized_pnl=+0.00
+Tick 1541424  rank=#?  net_worth=$275,062.57  realized_pnl=+0.00
+Tick 1541426  rank=#?  net_worth=$275,062.67  realized_pnl=+0.00
+Tick 1541429  rank=#?  net_worth=$275,062.31  realized_pnl=+0.00
+Tick 1541431  rank=#?  net_worth=$275,060.42  realized_pnl=+0.00
+Tick 1541434  rank=#?  net_worth=$275,061.71  realized_pnl=+0.00
+Tick 1541436  rank=#?  net_worth=$275,062.05  realized_pnl=+0.00
+Tick 1541438  rank=#?  net_worth=$275,061.56  realized_pnl=+0.00
+Tick 1541440  rank=#?  net_worth=$275,062.49  realized_pnl=+0.00
+Tick 1541443  rank=#?  net_worth=$275,061.52  realized_pnl=+0.00
+Tick 1541445  rank=#?  net_worth=$275,058.79  realized_pnl=+0.00
+Tick 1541447  rank=#?  net_worth=$275,056.98  realized_pnl=+0.00
+Tick 1541450  rank=#?  net_worth=$275,054.24  realized_pnl=+0.00
+Tick 1541452  rank=#?  net_worth=$275,052.70  realized_pnl=+0.00
+Tick 1541455  rank=#?  net_worth=$275,050.68  realized_pnl=+0.00
+Tick 1541457  rank=#?  net_worth=$275,049.98  realized_pnl=+0.00
+Tick 1541460  rank=#?  net_worth=$275,047.49  realized_pnl=+0.00
+Tick 1541462  rank=#?  net_worth=$275,046.30  realized_pnl=+0.00
+Tick 1541464  rank=#?  net_worth=$275,043.30  realized_pnl=+0.00
+Tick 1541466  rank=#?  net_worth=$275,043.27  realized_pnl=+0.00
+Tick 1541469  rank=#?  net_worth=$275,041.97  realized_pnl=+0.00
+Tick 1541471  rank=#?  net_worth=$275,043.57  realized_pnl=+0.00
+Tick 1541473  rank=#?  net_worth=$275,044.01  realized_pnl=+0.00
+20:33:26  INFO      Session event: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1
+Session: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, 
+opening auction, the ORCA IPO, purchase window 1
+20:33:26  INFO      EVENT WEEK_CHANGED   20:33:26Z | Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1 | {"week":4,"label":"Market making \u2014 shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1","flags":{"shorts_allowed":true,"post_only_allowed":true,"circuit_breakers":false,"cancellation_fees":false,"latency_enabled":false,"multi_venue":true,"futures_enabled":false,"purchase_
+20:33:26  INFO      Session event: CALENDAR — No scheduled events this session
+Session: CALENDAR — No scheduled events this session
+20:33:26  INFO      EVENT CALENDAR       20:33:26Z tick=1541475 | No scheduled events this session | {"tick":1541475,"week":4,"events":[],"imminent":[],"announce_lead":120,"early":false}
+Tick 1541475  rank=#?  net_worth=$275,044.67  realized_pnl=+0.00
+Tick 1541476  rank=#?  net_worth=$275,044.56  realized_pnl=+0.00
+Tick 1541478  rank=#?  net_worth=$275,042.81  realized_pnl=+0.00
+Tick 1541481  rank=#?  net_worth=$275,045.18  realized_pnl=+0.00
+Tick 1541483  rank=#?  net_worth=$275,044.47  realized_pnl=+0.00
+Tick 1541485  rank=#?  net_worth=$275,044.33  realized_pnl=+0.00
+Tick 1541487  rank=#?  net_worth=$275,042.45  realized_pnl=+0.00
+Tick 1541490  rank=#?  net_worth=$275,041.97  realized_pnl=+0.00
+Tick 1541492  rank=#?  net_worth=$275,040.80  realized_pnl=+0.00
+Tick 1541494  rank=#?  net_worth=$275,041.98  realized_pnl=+0.00
+Tick 1541497  rank=#?  net_worth=$275,043.92  realized_pnl=+0.00
+Tick 1541499  rank=#?  net_worth=$275,042.50  realized_pnl=+0.00
+Tick 1541501  rank=#?  net_worth=$275,043.97  realized_pnl=+0.00
+Tick 1541503  rank=#?  net_worth=$275,044.25  realized_pnl=+0.00
+Tick 1541506  rank=#?  net_worth=$275,044.35  realized_pnl=+0.00
+Tick 1541508  rank=#?  net_worth=$275,044.62  realized_pnl=+0.00
+Tick 1541511  rank=#?  net_worth=$275,044.94  realized_pnl=+0.00
+Tick 1541513  rank=#?  net_worth=$275,045.48  realized_pnl=+0.00
+Tick 1541516  rank=#?  net_worth=$275,045.81  realized_pnl=+0.00
+Tick 1541518  rank=#?  net_worth=$275,049.04  realized_pnl=+0.00
+Tick 1541520  rank=#?  net_worth=$275,048.78  realized_pnl=+0.00
+Tick 1541522  rank=#?  net_worth=$275,049.05  realized_pnl=+0.00
+Tick 1541525  rank=#?  net_worth=$275,050.02  realized_pnl=+0.00
+Tick 1541527  rank=#?  net_worth=$275,049.58  realized_pnl=+0.00
+Tick 1541532  rank=#?  net_worth=$275,047.18  realized_pnl=+0.00
+Tick 1541534  rank=#?  net_worth=$275,045.79  realized_pnl=+0.00
+Tick 1541536  rank=#?  net_worth=$275,044.28  realized_pnl=+0.00
+Tick 1541538  rank=#?  net_worth=$275,042.55  realized_pnl=+0.00
+Tick 1541541  rank=#?  net_worth=$275,040.65  realized_pnl=+0.00
+Tick 1541543  rank=#?  net_worth=$275,041.52  realized_pnl=+0.00
+20:34:43  INFO      Session event: SEAT_PURCHASED — SMO hired smo_trader_smo_trader_4 with $50,000 of capital, debited pro-rata from its existing bots
+Session: SEAT_PURCHASED — SMO hired smo_trader_smo_trader_4 with $50,000 of 
+capital, debited pro-rata from its existing bots
+20:34:43  INFO      EVENT SEAT_PURCHASED 20:34:43Z | SMO hired smo_trader_smo_trader_4 with $50,000 of capital, debited pro-rata from its existing bots | {"team":"SMO","kind":"trader","bot_id":"smo_trader_smo_trader_4"}
+Tick 1541544  rank=#?  net_worth=$275,042.02  realized_pnl=+0.00
+Tick 1541545  rank=#?  net_worth=$275,042.22  realized_pnl=+0.00
+Tick 1541547  rank=#?  net_worth=$275,044.84  realized_pnl=+0.00
+Tick 1541550  rank=#?  net_worth=$275,044.13  realized_pnl=+0.00
+Tick 1541552  rank=#?  net_worth=$275,044.96  realized_pnl=+0.00
+Tick 1541554  rank=#?  net_worth=$275,043.59  realized_pnl=+0.00
+Tick 1541556  rank=#?  net_worth=$275,043.62  realized_pnl=+0.00
+20:34:59  INFO      Session event: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1
+Session: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, 
+opening auction, the ORCA IPO, purchase window 1
+20:34:59  INFO      EVENT WEEK_CHANGED   20:34:59Z | Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1 | {"week":4,"label":"Market making \u2014 shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1","flags":{"shorts_allowed":true,"post_only_allowed":true,"circuit_breakers":false,"cancellation_fees":false,"latency_enabled":false,"multi_venue":true,"futures_enabled":false,"purchase_
+20:34:59  INFO      Session event: CALENDAR — No scheduled events this session
+Session: CALENDAR — No scheduled events this session
+20:34:59  INFO      EVENT CALENDAR       20:34:59Z tick=1541558 | No scheduled events this session | {"tick":1541558,"week":4,"events":[],"imminent":[],"announce_lead":120,"early":false}
+Tick 1541558  rank=#?  net_worth=$275,042.18  realized_pnl=+0.00
+Tick 1541559  rank=#?  net_worth=$275,041.81  realized_pnl=+0.00
+Tick 1541561  rank=#?  net_worth=$275,040.44  realized_pnl=+0.00
+Tick 1541563  rank=#?  net_worth=$275,039.54  realized_pnl=+0.00
+Tick 1541566  rank=#?  net_worth=$275,040.19  realized_pnl=+0.00
+Tick 1541568  rank=#?  net_worth=$275,038.18  realized_pnl=+0.00
+Tick 1541570  rank=#?  net_worth=$275,037.54  realized_pnl=+0.00
+Tick 1541572  rank=#?  net_worth=$275,036.95  realized_pnl=+0.00
+Tick 1541575  rank=#?  net_worth=$275,034.82  realized_pnl=+0.00
+Tick 1541577  rank=#?  net_worth=$275,034.14  realized_pnl=+0.00
+Tick 1541579  rank=#?  net_worth=$275,033.58  realized_pnl=+0.00
+Tick 1541581  rank=#?  net_worth=$275,033.11  realized_pnl=+0.00
+Tick 1541584  rank=#?  net_worth=$275,030.48  realized_pnl=+0.00
+Tick 1541586  rank=#?  net_worth=$275,030.82  realized_pnl=+0.00
+Tick 1541588  rank=#?  net_worth=$275,030.44  realized_pnl=+0.00
+Tick 1541590  rank=#?  net_worth=$275,031.26  realized_pnl=+0.00
+Tick 1541592  rank=#?  net_worth=$275,031.17  realized_pnl=+0.00
+Tick 1541595  rank=#?  net_worth=$275,027.76  realized_pnl=+0.00
+Tick 1541597  rank=#?  net_worth=$275,026.88  realized_pnl=+0.00
+Tick 1541599  rank=#?  net_worth=$275,024.68  realized_pnl=+0.00
+Tick 1541611  rank=#?  net_worth=$275,023.00  realized_pnl=+0.00
+Tick 1541621  rank=#?  net_worth=$275,023.18  realized_pnl=+0.00
+20:36:11  DEBUG     Portfolio: net_worth=258319.36
+20:36:11  INFO      Session event: UPGRADE_PURCHASED — Group 8 bought Securities lending desk for $35,000 — +2,000 shares/symbol of private short locate
+Session: UPGRADE_PURCHASED — Group 8 bought Securities lending desk for $35,000 
+— +2,000 shares/symbol of private short locate
+20:36:11  INFO      EVENT UPGRADE_PURCHASED 20:36:11Z | Group 8 bought Securities lending desk for $35,000 — +2,000 shares/symbol of private short locate | {"team":"Group 8","upgrade":"locate_desk","cost":35000.0,"split":{"group_8_broker":17349.46,"group_8_trader_1":17650.54},"effect":"+2,000 shares/symbol of private short locate"}
+Tick 1541622  rank=#?  net_worth=$257,372.01  realized_pnl=+0.00
+Tick 1541623  rank=#?  net_worth=$257,372.08  realized_pnl=+0.00
+Tick 1541626  rank=#?  net_worth=$257,372.14  realized_pnl=+0.00
+Tick 1541628  rank=#?  net_worth=$257,371.59  realized_pnl=+0.00
+Tick 1541630  rank=#?  net_worth=$257,370.75  realized_pnl=+0.00
+Tick 1541632  rank=#?  net_worth=$257,369.17  realized_pnl=+0.00
+Tick 1541635  rank=#?  net_worth=$257,367.14  realized_pnl=+0.00
+Tick 1541637  rank=#?  net_worth=$257,365.78  realized_pnl=+0.00
+Tick 1541639  rank=#?  net_worth=$257,367.01  realized_pnl=+0.00
+20:36:32  INFO      Session event: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1
+Session: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, 
+opening auction, the ORCA IPO, purchase window 1
+20:36:32  INFO      EVENT WEEK_CHANGED   20:36:32Z | Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1 | {"week":4,"label":"Market making \u2014 shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1","flags":{"shorts_allowed":true,"post_only_allowed":true,"circuit_breakers":false,"cancellation_fees":false,"latency_enabled":false,"multi_venue":true,"futures_enabled":false,"purchase_
+20:36:32  INFO      Session event: CALENDAR — No scheduled events this session
+Session: CALENDAR — No scheduled events this session
+20:36:32  INFO      EVENT CALENDAR       20:36:32Z tick=1541640 | No scheduled events this session | {"tick":1541640,"week":4,"events":[],"imminent":[],"announce_lead":120,"early":false}
+Tick 1541640  rank=#?  net_worth=$257,366.53  realized_pnl=+0.00
+Tick 1541641  rank=#?  net_worth=$257,365.84  realized_pnl=+0.00
+Tick 1541643  rank=#?  net_worth=$257,364.33  realized_pnl=+0.00
+Tick 1541645  rank=#?  net_worth=$257,361.97  realized_pnl=+0.00
+Tick 1541648  rank=#?  net_worth=$257,358.52  realized_pnl=+0.00
+Tick 1541650  rank=#?  net_worth=$257,357.79  realized_pnl=+0.00
+Tick 1541652  rank=#?  net_worth=$257,358.01  realized_pnl=+0.00
+Tick 1541655  rank=#?  net_worth=$257,357.70  realized_pnl=+0.00
+Tick 1541657  rank=#?  net_worth=$257,356.64  realized_pnl=+0.00
+Tick 1541659  rank=#?  net_worth=$257,357.34  realized_pnl=+0.00
+Tick 1541661  rank=#?  net_worth=$257,356.28  realized_pnl=+0.00
+Tick 1541663  rank=#?  net_worth=$257,357.09  realized_pnl=+0.00
+Tick 1541665  rank=#?  net_worth=$257,357.46  realized_pnl=+0.00
+Tick 1541668  rank=#?  net_worth=$257,356.33  realized_pnl=+0.00
+Tick 1541670  rank=#?  net_worth=$257,354.50  realized_pnl=+0.00
+Tick 1541672  rank=#?  net_worth=$257,353.45  realized_pnl=+0.00
+Tick 1541674  rank=#?  net_worth=$257,352.79  realized_pnl=+0.00
+Tick 1541677  rank=#?  net_worth=$257,354.09  realized_pnl=+0.00
+Tick 1541679  rank=#?  net_worth=$257,356.30  realized_pnl=+0.00
+Tick 1541681  rank=#?  net_worth=$257,356.70  realized_pnl=+0.00
+Tick 1541683  rank=#?  net_worth=$257,358.19  realized_pnl=+0.00
+Tick 1541685  rank=#?  net_worth=$257,359.21  realized_pnl=+0.00
+Tick 1541688  rank=#?  net_worth=$257,358.07  realized_pnl=+0.00
+Tick 1541690  rank=#?  net_worth=$257,358.60  realized_pnl=+0.00
+Tick 1541694  rank=#?  net_worth=$257,362.98  realized_pnl=+0.00
+Tick 1541696  rank=#?  net_worth=$257,365.12  realized_pnl=+0.00
+Tick 1541698  rank=#?  net_worth=$257,367.09  realized_pnl=+0.00
+Tick 1541700  rank=#?  net_worth=$257,367.25  realized_pnl=+0.00
+Tick 1541702  rank=#?  net_worth=$257,369.43  realized_pnl=+0.00
+Tick 1541705  rank=#?  net_worth=$257,371.26  realized_pnl=+0.00
+Tick 1541707  rank=#?  net_worth=$257,372.43  realized_pnl=+0.00
+Tick 1541709  rank=#?  net_worth=$257,370.16  realized_pnl=+0.00
+Tick 1541712  rank=#?  net_worth=$257,366.56  realized_pnl=+0.00
+Tick 1541714  rank=#?  net_worth=$257,366.85  realized_pnl=+0.00
+Tick 1541716  rank=#?  net_worth=$257,366.57  realized_pnl=+0.00
+Tick 1541719  rank=#?  net_worth=$257,367.02  realized_pnl=+0.00
+20:38:06  INFO      Session event: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1
+Session: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, 
+opening auction, the ORCA IPO, purchase window 1
+20:38:06  INFO      EVENT WEEK_CHANGED   20:38:06Z | Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1 | {"week":4,"label":"Market making \u2014 shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1","flags":{"shorts_allowed":true,"post_only_allowed":true,"circuit_breakers":false,"cancellation_fees":false,"latency_enabled":false,"multi_venue":true,"futures_enabled":false,"purchase_
+20:38:06  INFO      Session event: CALENDAR — No scheduled events this session
+Session: CALENDAR — No scheduled events this session
+20:38:06  INFO      EVENT CALENDAR       20:38:06Z tick=1541720 | No scheduled events this session | {"tick":1541720,"week":4,"events":[],"imminent":[],"announce_lead":120,"early":false}
+Tick 1541720  rank=#?  net_worth=$257,366.77  realized_pnl=+0.00
+Tick 1541722  rank=#?  net_worth=$257,367.87  realized_pnl=+0.00
+Tick 1541724  rank=#?  net_worth=$257,368.32  realized_pnl=+0.00
+Tick 1541726  rank=#?  net_worth=$257,370.22  realized_pnl=+0.00
+Tick 1541728  rank=#?  net_worth=$257,369.58  realized_pnl=+0.00
+Tick 1541731  rank=#?  net_worth=$257,371.40  realized_pnl=+0.00
+Tick 1541733  rank=#?  net_worth=$257,372.09  realized_pnl=+0.00
+Tick 1541735  rank=#?  net_worth=$257,371.56  realized_pnl=+0.00
+Tick 1541738  rank=#?  net_worth=$257,371.05  realized_pnl=+0.00
+Tick 1541740  rank=#?  net_worth=$257,370.18  realized_pnl=+0.00
+Tick 1541742  rank=#?  net_worth=$257,369.77  realized_pnl=+0.00
+Tick 1541745  rank=#?  net_worth=$257,369.56  realized_pnl=+0.00
+Tick 1541747  rank=#?  net_worth=$257,368.45  realized_pnl=+0.00
+Tick 1541749  rank=#?  net_worth=$257,367.04  realized_pnl=+0.00
+Tick 1541752  rank=#?  net_worth=$257,366.41  realized_pnl=+0.00
+Tick 1541754  rank=#?  net_worth=$257,364.36  realized_pnl=+0.00
+Tick 1541756  rank=#?  net_worth=$257,364.71  realized_pnl=+0.00
+Tick 1541758  rank=#?  net_worth=$257,364.75  realized_pnl=+0.00
+Tick 1541761  rank=#?  net_worth=$257,364.62  realized_pnl=+0.00
+Tick 1541763  rank=#?  net_worth=$257,363.48  realized_pnl=+0.00
+Tick 1541765  rank=#?  net_worth=$257,361.54  realized_pnl=+0.00
+Tick 1541767  rank=#?  net_worth=$257,361.62  realized_pnl=+0.00
+Tick 1541769  rank=#?  net_worth=$257,362.40  realized_pnl=+0.00
+Tick 1541772  rank=#?  net_worth=$257,362.80  realized_pnl=+0.00
+Tick 1541775  rank=#?  net_worth=$257,361.96  realized_pnl=+0.00
+Tick 1541777  rank=#?  net_worth=$257,360.88  realized_pnl=+0.00
+Tick 1541779  rank=#?  net_worth=$257,359.95  realized_pnl=+0.00
+Tick 1541782  rank=#?  net_worth=$257,359.99  realized_pnl=+0.00
+Tick 1541784  rank=#?  net_worth=$257,359.84  realized_pnl=+0.00
+Tick 1541786  rank=#?  net_worth=$257,358.94  realized_pnl=+0.00
+Tick 1541788  rank=#?  net_worth=$257,359.52  realized_pnl=+0.00
+Tick 1541791  rank=#?  net_worth=$257,359.12  realized_pnl=+0.00
+Tick 1541793  rank=#?  net_worth=$257,359.65  realized_pnl=+0.00
+Tick 1541795  rank=#?  net_worth=$257,359.10  realized_pnl=+0.00
+Tick 1541797  rank=#?  net_worth=$257,359.31  realized_pnl=+0.00
+Tick 1541799  rank=#?  net_worth=$257,358.08  realized_pnl=+0.00
+20:39:38  INFO      Session event: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1
+Session: WEEK_CHANGED — Week 4: Market making — shorts unlock, post-only, 
+opening auction, the ORCA IPO, purchase window 1
+20:39:38  INFO      EVENT WEEK_CHANGED   20:39:38Z | Week 4: Market making — shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1 | {"week":4,"label":"Market making \u2014 shorts unlock, post-only, opening auction, the ORCA IPO, purchase window 1","flags":{"shorts_allowed":true,"post_only_allowed":true,"circuit_breakers":false,"cancellation_fees":false,"latency_enabled":false,"multi_venue":true,"futures_enabled":false,"purchase_
+20:39:38  INFO      Session event: CALENDAR — No scheduled events this session
+Session: CALENDAR — No scheduled events this session
+20:39:38  INFO      EVENT CALENDAR       20:39:38Z tick=1541801 | No scheduled events this session | {"tick":1541801,"week":4,"events":[],"imminent":[],"announce_lead":120,"early":false}
+Tick 1541801  rank=#?  net_worth=$257,359.33  realized_pnl=+0.00
+Tick 1541801  rank=#?  net_worth=$257,359.33  realized_pnl=+0.00
+Tick 1541804  rank=#?  net_worth=$257,356.00  realized_pnl=+0.00
+Tick 1541806  rank=#?  net_worth=$257,355.31  realized_pnl=+0.00
+Tick 1541808  rank=#?  net_worth=$257,356.63  realized_pnl=+0.00
+Tick 1541810  rank=#?  net_worth=$257,356.84  realized_pnl=+0.00
+Tick 1541813  rank=#?  net_worth=$257,357.17  realized_pnl=+0.00
+Tick 1541815  rank=#?  net_worth=$257,357.84  realized_pnl=+0.00
+Tick 1541817  rank=#?  net_worth=$257,359.55  realized_pnl=+0.00
+20:40:00  DEBUG     Portfolio: net_worth=274926.06
+20:40:00  INFO      Session event: SESSION_PREOPEN — Pre-open: limit orders only — the opening auction crosses in 12 ticks
+◌  Pre-open — auction builds
+20:40:00  INFO      EVENT SESSION_PREOPEN 20:40:00Z | Pre-open: limit orders only — the opening auction crosses in 12 ticks | {"symbols":["AAPL","MSFT","NVDA","TSLA","AMZN","GOOGL","META","NFLX","AMD","INTC","ARENA10"],"ticks":12}
+Tick 1541820  rank=#?  net_worth=$273,936.32  realized_pnl=+0.00
+20:40:04  INFO      Session event: AUCTION_INDICATIVE — Opening cross in 11 ticks
+Session: AUCTION_INDICATIVE — Opening cross in 11 ticks
+Tick 1541821  rank=#?  net_worth=$275,421.88  realized_pnl=+0.00
+20:40:08  INFO      Session event: AUCTION_INDICATIVE — Opening cross in 10 ticks
+Session: AUCTION_INDICATIVE — Opening cross in 10 ticks
+20:40:09  INFO      Session event: AUCTION_INDICATIVE — Opening cross in 9 ticks
+Session: AUCTION_INDICATIVE — Opening cross in 9 ticks
+Tick 1541823  rank=#?  net_worth=$275,439.16  realized_pnl=+0.00
+20:40:11  INFO      Session event: AUCTION_INDICATIVE — Opening cross in 8 ticks
+Session: AUCTION_INDICATIVE — Opening cross in 8 ticks
+20:40:12  INFO      Session event: AUCTION_INDICATIVE — Opening cross in 7 ticks
+Session: AUCTION_INDICATIVE — Opening cross in 7 ticks
+Tick 1541825  rank=#?  net_worth=$275,448.52  realized_pnl=+0.00
+20:40:13  INFO      Session event: AUCTION_INDICATIVE — Opening cross in 6 ticks
+Session: AUCTION_INDICATIVE — Opening cross in 6 ticks
+20:40:14  INFO      Session event: AUCTION_INDICATIVE — Opening cross in 5 ticks
+Session: AUCTION_INDICATIVE — Opening cross in 5 ticks
+Tick 1541827  rank=#?  net_worth=$275,448.52  realized_pnl=+0.00
+20:40:16  INFO      Session event: AUCTION_INDICATIVE — Opening cross in 4 ticks
+Session: AUCTION_INDICATIVE — Opening cross in 4 ticks
+20:40:17  INFO      Session event: AUCTION_INDICATIVE — Opening cross in 3 ticks
+Session: AUCTION_INDICATIVE — Opening cross in 3 ticks
+Tick 1541829  rank=#?  net_worth=$275,448.52  realized_pnl=+0.00
+20:40:18  INFO      Session event: AUCTION_INDICATIVE — Opening cross in 2 ticks
+Session: AUCTION_INDICATIVE — Opening cross in 2 ticks
+20:40:19  INFO      Session event: AUCTION_INDICATIVE — Opening cross in 1 ticks
+Session: AUCTION_INDICATIVE — Opening cross in 1 ticks
+Tick 1541831  rank=#?  net_worth=$275,448.52  realized_pnl=+0.00
+20:40:21  INFO      Fill: bought 1 AAPL @ 221.6000 (fee=0.3324)
+20:40:21  INFO      FILL  buy  20:40:21Z  1 AAPL @ 221.60
+20:40:21  DEBUG     Portfolio: net_worth=274750.85
+Tick 1541832  rank=#?  net_worth=$274,924.84  realized_pnl=+0.00
+20:40:25  INFO      Session event: CALENDAR — No scheduled events this session
+Session: CALENDAR — No scheduled events this session
+20:40:25  INFO      EVENT CALENDAR       20:40:25Z tick=1541832 | No scheduled events this session | {"tick":1541832,"week":4,"events":[],"imminent":[],"announce_lead":120,"early":false}
+20:40:25  INFO      Session event: IPO_ANNOUNCE — IPO: Orca Analytics (ORCA) — 4,000 shares at $24.00–28.00; book opens t150, lists t550
+Session: IPO_ANNOUNCE — IPO: Orca Analytics (ORCA) — 4,000 shares at 
+$24.00–28.00; book opens t150, lists t550
+20:40:25  INFO      EVENT IPO_ANNOUNCE   20:40:25Z | IPO: Orca Analytics (ORCA) — 4,000 shares at $24.00–28.00; book opens t150, lists t550 | {"symbol":"ORCA","name":"Orca Analytics","shares":4000,"offer_range":[24.0,28.0],"window":[150,450],"list_tick":550,"state":"announced","offer_price":null}
+20:40:25  INFO      Session event: SESSION_OPEN — Trading session is now OPEN. Bots activate!
+▶  Session open — trading begins
+20:40:25  INFO      Session event: AUCTION_RESULT — Opening auction complete — continuous trading begins
+Session: AUCTION_RESULT — Opening auction complete — continuous trading begins
+20:40:25  INFO      EVENT AUCTION_RESULT 20:40:25Z | Opening auction complete — continuous trading begins | {"phase":"open","symbols":{"AAPL":{"price":222.59,"volume":80},"MSFT":{"price":418.42,"volume":10},"NVDA":{"price":109.76,"volume":20},"TSLA":{"price":243.97,"volume":32},"AMZN":{"price":176.99,"volume":3},"GOOGL":{"price":167.66,"volume":61},"META":{"price":663.08,"volume":3},"NFLX":{"price":567.82
+Tick 1541832  rank=#?  net_worth=$274,853.73  realized_pnl=+0.00
+20:40:27  INFO      POST-CROSS order 20:40:27Z  buy 1 AAPL @ 219.78 (resting at the bid)
+20:40:27  DEBUG     Placed: buy 1 AAPL @ 219.7800
+20:40:27  DEBUG     Ack: buy 1 AAPL @ 219.7800
+20:40:28  INFO      Fill: bought 1 AAPL @ 219.7800 (fee=0.3297)
+20:40:28  INFO      FILL  buy  20:40:28Z  1 AAPL @ 219.78
+20:40:28  DEBUG     Portfolio: net_worth=274784.18
+Tick 1541834  rank=#?  net_worth=$274,855.63  realized_pnl=+0.00
+Tick 1541836  rank=#?  net_worth=$274,855.75  realized_pnl=+0.00
+Tick 1541838  rank=#?  net_worth=$274,890.90  realized_pnl=+0.00
+Tick 1541840  rank=#?  net_worth=$274,902.77  realized_pnl=+0.00
+Tick 1541842  rank=#?  net_worth=$274,929.76  realized_pnl=+0.00
+Tick 1541844  rank=#?  net_worth=$274,879.47  realized_pnl=+0.00
+Tick 1541846  rank=#?  net_worth=$274,881.26  realized_pnl=+0.00
+Tick 1541848  rank=#?  net_worth=$274,871.28  realized_pnl=+0.00
+Tick 1541851  rank=#?  net_worth=$274,874.45  realized_pnl=+0.00
+Tick 1541853  rank=#?  net_worth=$274,823.86  realized_pnl=+0.00
+Tick 1541855  rank=#?  net_worth=$274,787.73  realized_pnl=+0.00
+Tick 1541857  rank=#?  net_worth=$274,817.36  realized_pnl=+0.00
+Tick 1541861  rank=#?  net_worth=$274,776.77  realized_pnl=+0.00
+Tick 1541863  rank=#?  net_worth=$274,761.04  realized_pnl=+0.00
+Tick 1541865  rank=#?  net_worth=$274,788.51  realized_pnl=+0.00
+Tick 1541867  rank=#?  net_worth=$274,762.70  realized_pnl=+0.00
+Tick 1541869  rank=#?  net_worth=$274,757.05  realized_pnl=+0.00
+Tick 1541871  rank=#?  net_worth=$274,762.92  realized_pnl=+0.00
+Tick 1541873  rank=#?  net_worth=$274,773.59  realized_pnl=+0.00
+Tick 1541876  rank=#?  net_worth=$274,791.87  realized_pnl=+0.00
+Tick 1541878  rank=#?  net_worth=$274,792.70  realized_pnl=+0.00
+Tick 1541880  rank=#?  net_worth=$274,782.73  realized_pnl=+0.00
+Tick 1541882  rank=#?  net_worth=$274,782.36  realized_pnl=+0.00
+Tick 1541884  rank=#?  net_worth=$274,792.07  realized_pnl=+0.00
+Tick 1541886  rank=#?  net_worth=$274,818.58  realized_pnl=+0.00
+Tick 1541888  rank=#?  net_worth=$274,819.41  realized_pnl=+0.00
+Tick 1541890  rank=#?  net_worth=$274,820.72  realized_pnl=+0.00
+Tick 1541892  rank=#?  net_worth=$274,828.75  realized_pnl=+0.00
+Tick 1541894  rank=#?  net_worth=$274,829.58  realized_pnl=+0.00
+Tick 1541896  rank=#?  net_worth=$274,830.41  realized_pnl=+0.00
+Tick 1541899  rank=#?  net_worth=$274,831.65  realized_pnl=+0.00
+Tick 1541901  rank=#?  net_worth=$274,832.24  realized_pnl=+0.00
+Tick 1541903  rank=#?  net_worth=$274,835.47  realized_pnl=+0.00
+Tick 1541905  rank=#?  net_worth=$274,836.54  realized_pnl=+0.00
+Tick 1541908  rank=#?  net_worth=$274,837.54  realized_pnl=+0.00
+Tick 1541910  rank=#?  net_worth=$274,838.37  realized_pnl=+0.00
+Tick 1541912  rank=#?  net_worth=$274,858.88  realized_pnl=+0.00
+Tick 1541914  rank=#?  net_worth=$274,859.71  realized_pnl=+0.00
+Tick 1541925  rank=#?  net_worth=$274,849.39  realized_pnl=+0.00
+Tick 1541927  rank=#?  net_worth=$274,850.94  realized_pnl=+0.00
+Tick 1541929  rank=#?  net_worth=$274,851.77  realized_pnl=+0.00
+Tick 1541931  rank=#?  net_worth=$274,852.84  realized_pnl=+0.00
+Tick 1541933  rank=#?  net_worth=$274,856.79  realized_pnl=+0.00
+Tick 1541936  rank=#?  net_worth=$274,858.03  realized_pnl=+0.00
+Tick 1541938  rank=#?  net_worth=$274,868.46  realized_pnl=+0.00
+Tick 1541940  rank=#?  net_worth=$274,870.73  realized_pnl=+0.00
+Tick 1541942  rank=#?  net_worth=$274,872.76  realized_pnl=+0.00
+Tick 1541944  rank=#?  net_worth=$274,885.83  realized_pnl=+0.00
+Tick 1541947  rank=#?  net_worth=$274,885.15  realized_pnl=+0.00
+Tick 1541949  rank=#?  net_worth=$274,886.70  realized_pnl=+0.00
+Tick 1541951  rank=#?  net_worth=$274,887.53  realized_pnl=+0.00
+Tick 1541953  rank=#?  net_worth=$274,888.60  realized_pnl=+0.00
+Tick 1541956  rank=#?  net_worth=$274,903.52  realized_pnl=+0.00
+Tick 1541958  rank=#?  net_worth=$274,905.79  realized_pnl=+0.00
+Tick 1541961  rank=#?  net_worth=$274,905.12  realized_pnl=+0.00
+Tick 1541963  rank=#?  net_worth=$274,897.07  realized_pnl=+0.00
+Tick 1541974  rank=#?  net_worth=$274,903.22  realized_pnl=+0.00
+Tick 1541976  rank=#?  net_worth=$274,905.79  realized_pnl=+0.00
+Tick 1541978  rank=#?  net_worth=$274,906.62  realized_pnl=+0.00
+Tick 1541980  rank=#?  net_worth=$274,907.20  realized_pnl=+0.00
+20:43:27  INFO      Session event: IPO_OPEN — ORCA book is OPEN — subscribe with quantity and max price ($24.00–28.00) before t450
+Session: IPO_OPEN — ORCA book is OPEN — subscribe with quantity and max price 
+($24.00–28.00) before t450
+20:43:27  INFO      IPO BID ORCA: 200 shares, max price 27.00 (range 24.00-28.00, 4000 shares offered)
+20:43:27  INFO      EVENT IPO_OPEN       20:43:27Z | ORCA book is OPEN — subscribe with quantity and max price ($24.00–28.00) before t450 | {"symbol":"ORCA","name":"Orca Analytics","shares":4000,"offer_range":[24.0,28.0],"window":[150,450],"list_tick":550,"state":"open","offer_price":null}
+20:43:27  INFO      Session event: IPO_SUB_RESULT — indication recorded: 200 ORCA up to $27.00
+Session: IPO_SUB_RESULT — indication recorded: 200 ORCA up to $27.00
+20:43:27  INFO      EVENT IPO_SUB_RESULT 20:43:27Z | indication recorded: 200 ORCA up to $27.00 | {"ok":true,"symbol":"ORCA"}
+Tick 1541983  rank=#?  net_worth=$274,908.45  realized_pnl=+0.00
+Tick 1541985  rank=#?  net_worth=$274,911.92  realized_pnl=+0.00
+Tick 1541987  rank=#?  net_worth=$274,912.75  realized_pnl=+0.00
+Tick 1541989  rank=#?  net_worth=$274,920.30  realized_pnl=+0.00
+Tick 1541992  rank=#?  net_worth=$274,920.10  realized_pnl=+0.00
+Tick 1541994  rank=#?  net_worth=$274,920.93  realized_pnl=+0.00
+Tick 1541996  rank=#?  net_worth=$274,921.76  realized_pnl=+0.00
+Tick 1541999  rank=#?  net_worth=$274,923.00  realized_pnl=+0.00
+Tick 1542001  rank=#?  net_worth=$274,934.63  realized_pnl=+0.00
+Tick 1542004  rank=#?  net_worth=$274,937.80  realized_pnl=+0.00
+Tick 1542006  rank=#?  net_worth=$274,938.63  realized_pnl=+0.00
+Tick 1542008  rank=#?  net_worth=$274,939.46  realized_pnl=+0.00
+Tick 1542010  rank=#?  net_worth=$274,940.29  realized_pnl=+0.00
+Tick 1542013  rank=#?  net_worth=$274,942.73  realized_pnl=+0.00
+Tick 1542015  rank=#?  net_worth=$274,943.56  realized_pnl=+0.00
+Tick 1542017  rank=#?  net_worth=$274,944.15  realized_pnl=+0.00
+Tick 1542019  rank=#?  net_worth=$274,930.64  realized_pnl=+0.00
+Tick 1542021  rank=#?  net_worth=$274,931.47  realized_pnl=+0.00
+Tick 1542023  rank=#?  net_worth=$274,932.30  realized_pnl=+0.00
+Tick 1542026  rank=#?  net_worth=$274,933.54  realized_pnl=+0.00
+Tick 1542028  rank=#?  net_worth=$274,934.37  realized_pnl=+0.00
+Tick 1542030  rank=#?  net_worth=$274,935.20  realized_pnl=+0.00
+Tick 1542032  rank=#?  net_worth=$274,935.79  realized_pnl=+0.00
+Tick 1542035  rank=#?  net_worth=$274,938.71  realized_pnl=+0.00
+Tick 1542037  rank=#?  net_worth=$274,951.78  realized_pnl=+0.00
+Tick 1542039  rank=#?  net_worth=$274,952.61  realized_pnl=+0.00
+Tick 1542041  rank=#?  net_worth=$274,953.44  realized_pnl=+0.00
+Tick 1542043  rank=#?  net_worth=$274,962.43  realized_pnl=+0.00
+Tick 1542045  rank=#?  net_worth=$274,964.22  realized_pnl=+0.00
+Tick 1542048  rank=#?  net_worth=$274,965.46  realized_pnl=+0.00
+Tick 1542050  rank=#?  net_worth=$274,966.29  realized_pnl=+0.00
+Tick 1542052  rank=#?  net_worth=$274,966.83  realized_pnl=+0.00
+Tick 1542054  rank=#?  net_worth=$274,974.38  realized_pnl=+0.00
+Tick 1542057  rank=#?  net_worth=$274,979.47  realized_pnl=+0.00
+Tick 1542059  rank=#?  net_worth=$274,976.94  realized_pnl=+0.00
+Tick 1542061  rank=#?  net_worth=$274,977.16  realized_pnl=+0.00
+20:45:05  INFO      Session event: CALENDAR — Upcoming: earnings AMZN @ t350
+Session: CALENDAR — Upcoming: earnings AMZN @ t350
+20:45:05  INFO      EVENT CALENDAR       20:45:05Z tick=1542062 | Upcoming: earnings AMZN @ t350 | {"tick":1542062,"week":4,"events":[],"imminent":[{"kind":"earnings","tick":350,"symbol":"AMZN","magnitude_range":[0.03,0.08]}],"announce_lead":120,"early":false}
+Tick 1542063  rank=#?  net_worth=$274,980.63  realized_pnl=+0.00
+Tick 1542065  rank=#?  net_worth=$274,983.14  realized_pnl=+0.00
+Tick 1542067  rank=#?  net_worth=$274,983.96  realized_pnl=+0.00
+Tick 1542070  rank=#?  net_worth=$274,985.21  realized_pnl=+0.00
+Tick 1542072  rank=#?  net_worth=$274,986.04  realized_pnl=+0.00
+Tick 1542074  rank=#?  net_worth=$274,986.87  realized_pnl=+0.00
+Tick 1542077  rank=#?  net_worth=$274,988.11  realized_pnl=+0.00
+Tick 1542079  rank=#?  net_worth=$274,989.90  realized_pnl=+0.00
+Tick 1542082  rank=#?  net_worth=$274,993.79  realized_pnl=+0.00
+Tick 1542084  rank=#?  net_worth=$275,001.82  realized_pnl=+0.00
+Tick 1542086  rank=#?  net_worth=$275,005.53  realized_pnl=+0.00
+Tick 1542089  rank=#?  net_worth=$275,006.77  realized_pnl=+0.00
+Tick 1542091  rank=#?  net_worth=$275,012.40  realized_pnl=+0.00
+Tick 1542094  rank=#?  net_worth=$275,017.00  realized_pnl=+0.00
+Tick 1542096  rank=#?  net_worth=$275,017.83  realized_pnl=+0.00
+Tick 1542098  rank=#?  net_worth=$275,018.66  realized_pnl=+0.00
+Tick 1542100  rank=#?  net_worth=$275,019.49  realized_pnl=+0.00
+Tick 1542102  rank=#?  net_worth=$275,020.32  realized_pnl=+0.00
+Tick 1542105  rank=#?  net_worth=$275,022.29  realized_pnl=+0.00
+Tick 1542107  rank=#?  net_worth=$275,024.08  realized_pnl=+0.00
+Tick 1542109  rank=#?  net_worth=$275,026.59  realized_pnl=+0.00
+Tick 1542120  rank=#?  net_worth=$275,032.83  realized_pnl=+0.00
+Tick 1542122  rank=#?  net_worth=$275,034.14  realized_pnl=+0.00
+Tick 1542124  rank=#?  net_worth=$275,034.97  realized_pnl=+0.00
+Tick 1542127  rank=#?  net_worth=$275,036.21  realized_pnl=+0.00
+Tick 1542129  rank=#?  net_worth=$275,033.44  realized_pnl=+0.00
+Tick 1542131  rank=#?  net_worth=$275,038.35  realized_pnl=+0.00
+Tick 1542133  rank=#?  net_worth=$275,039.18  realized_pnl=+0.00
+Tick 1542135  rank=#?  net_worth=$275,039.53  realized_pnl=+0.00
+Tick 1542138  rank=#?  net_worth=$275,040.43  realized_pnl=+0.00
+Tick 1542140  rank=#?  net_worth=$275,040.10  realized_pnl=+0.00
+Tick 1542142  rank=#?  net_worth=$275,041.17  realized_pnl=+0.00
+Tick 1542144  rank=#?  net_worth=$275,042.00  realized_pnl=+0.00
+Tick 1542146  rank=#?  net_worth=$275,043.55  realized_pnl=+0.00
+Tick 1542148  rank=#?  net_worth=$275,045.34  realized_pnl=+0.00
+Tick 1542150  rank=#?  net_worth=$275,046.17  realized_pnl=+0.00
+Tick 1542152  rank=#?  net_worth=$275,047.00  realized_pnl=+0.00
+Tick 1542154  rank=#?  net_worth=$275,054.55  realized_pnl=+0.00
+Tick 1542156  rank=#?  net_worth=$275,055.38  realized_pnl=+0.00
+Tick 1542159  rank=#?  net_worth=$275,056.63  realized_pnl=+0.00
+Tick 1542169  rank=#?  net_worth=$275,061.97  realized_pnl=+0.00
+Tick 1542171  rank=#?  net_worth=$275,063.52  realized_pnl=+0.00
+Tick 1542173  rank=#?  net_worth=$275,071.79  realized_pnl=+0.00
+Tick 1542175  rank=#?  net_worth=$275,070.69  realized_pnl=+0.00
+Tick 1542177  rank=#?  net_worth=$275,071.28  realized_pnl=+0.00
+Tick 1542179  rank=#?  net_worth=$275,072.11  realized_pnl=+0.00
+Tick 1542181  rank=#?  net_worth=$275,056.62  realized_pnl=+0.00
+20:47:42  INFO      Session event: CALENDAR_EVENT — Earnings: AMZN moving -7.9%
+Session: CALENDAR_EVENT — Earnings: AMZN moving -7.9%
+20:47:42  INFO      EVENT CALENDAR_EVENT 20:47:42Z tick=1542182 | Earnings: AMZN moving -7.9% | {"kind":"earnings","symbol":"AMZN","market_wide":false,"pct":-0.079096,"affected":["AMZN"],"ramp_ticks":15,"overshoot":1.3,"tick":1542182}
+20:47:42  INFO      ORDER placed   20:47:42Z  sell 24 AMZN @ 170.16 (plan=fade)
+20:47:42  DEBUG     Placed: sell 24 AMZN @ 170.1600
+20:47:42  DEBUG     Ack: sell 24 AMZN @ 170.1600
+Tick 1542183  rank=#?  net_worth=$274,989.37  realized_pnl=+0.00
+20:47:47  INFO      Fill: sold   5 AMZN @ 170.1600 (fee=1.2762)
+20:47:47  INFO      FILL  sell 20:47:47Z  5 AMZN @ 170.16
+20:47:47  DEBUG     Portfolio: net_worth=274876.67
+Tick 1542185  rank=#?  net_worth=$274,663.00  realized_pnl=+0.00
+20:47:48  INFO      Fill: sold   5 AMZN @ 170.1600 (fee=1.2762)
+20:47:48  INFO      FILL  sell 20:47:48Z  5 AMZN @ 170.16
+20:47:48  DEBUG     Portfolio: net_worth=274850.70
+20:47:48  INFO      Fill: sold   5 AMZN @ 170.1600 (fee=1.2762)
+20:47:48  INFO      FILL  sell 20:47:48Z  5 AMZN @ 170.16
+20:47:48  DEBUG     Portfolio: net_worth=274847.78
+20:47:48  INFO      Fill: sold   5 AMZN @ 170.1600 (fee=1.2762)
+20:47:48  INFO      FILL  sell 20:47:48Z  5 AMZN @ 170.16
+20:47:48  DEBUG     Portfolio: net_worth=274844.90
+20:47:49  INFO      Fill: sold   4 AMZN @ 170.1600 (fee=1.0210)
+20:47:49  INFO      FILL  sell 20:47:49Z  4 AMZN @ 170.16
+20:47:49  DEBUG     Portfolio: net_worth=274843.06
+Tick 1542187  rank=#?  net_worth=$274,892.92  realized_pnl=-1,126.85
+Tick 1542189  rank=#?  net_worth=$274,893.77  realized_pnl=-1,126.85
+20:47:54  INFO      Session event: SSR_ON — AMZN is now under the short-sale rule — shorts must add liquidity above the bid
+Session: SSR_ON — AMZN is now under the short-sale rule — shorts must add 
+liquidity above the bid
+20:47:54  INFO      EVENT SSR_ON         20:47:54Z | AMZN is now under the short-sale rule — shorts must add liquidity above the bid | {"symbol":"AMZN"}
+Tick 1542192  rank=#?  net_worth=$274,895.04  realized_pnl=-1,126.85
+Tick 1542194  rank=#?  net_worth=$274,895.88  realized_pnl=-1,126.85
+20:48:00  INFO      ORDER placed   20:48:00Z  buy 16 AMZN @ 163.15 (plan=fade)
+20:48:00  DEBUG     Placed: buy 16 AMZN @ 163.1500
+20:48:00  DEBUG     Ack: buy 16 AMZN @ 163.1500
+20:48:03  INFO      Fill: bought 15 AMZN @ 163.1500 (fee=3.6709)
+20:48:03  INFO      FILL  buy  20:48:03Z  15 AMZN @ 163.15
+20:48:03  DEBUG     Portfolio: net_worth=274791.13
+Tick 1542197  rank=#?  net_worth=$274,848.88  realized_pnl=-1,126.85
+20:48:05  INFO      Fill: bought 1 AMZN @ 163.1500 (fee=0.2447)
+20:48:05  INFO      FILL  buy  20:48:05Z  1 AMZN @ 163.15
+20:48:05  DEBUG     Portfolio: net_worth=274807.18
+Tick 1542200  rank=#?  net_worth=$274,859.07  realized_pnl=-1,126.85
+20:48:12  INFO      ORDER placed   20:48:12Z  buy 8 AMZN @ 164.56 (plan=fade)
+20:48:12  DEBUG     Placed: buy 8 AMZN @ 164.5600
+20:48:12  DEBUG     Ack: buy 8 AMZN @ 164.5600
+20:48:12  INFO      Fill: bought 8 AMZN @ 161.2200 (fee=1.9346)
+20:48:12  INFO      FILL  buy  20:48:12Z  8 AMZN @ 161.22
+20:48:12  DEBUG     Portfolio: net_worth=274845.10
+Tick 1542209  rank=#?  net_worth=$274,878.31  realized_pnl=-1,126.85
+Tick 1542211  rank=#?  net_worth=$274,896.50  realized_pnl=-1,126.85
+Tick 1542214  rank=#?  net_worth=$274,914.56  realized_pnl=-1,126.85
+Tick 1542216  rank=#?  net_worth=$274,926.67  realized_pnl=-1,126.85
+Tick 1542219  rank=#?  net_worth=$274,939.67  realized_pnl=-1,126.85
+Tick 1542221  rank=#?  net_worth=$274,949.62  realized_pnl=-1,126.85
+Tick 1542223  rank=#?  net_worth=$274,971.57  realized_pnl=-1,126.85
+Tick 1542226  rank=#?  net_worth=$274,989.62  realized_pnl=-1,126.85
+Tick 1542228  rank=#?  net_worth=$275,003.89  realized_pnl=-1,126.85
+Tick 1542231  rank=#?  net_worth=$275,007.77  realized_pnl=-1,126.85
+Tick 1542233  rank=#?  net_worth=$275,007.88  realized_pnl=-1,126.85
+Tick 1542235  rank=#?  net_worth=$275,008.96  realized_pnl=-1,126.85
+Tick 1542237  rank=#?  net_worth=$275,005.71  realized_pnl=-1,126.85
+Tick 1542239  rank=#?  net_worth=$275,006.54  realized_pnl=-1,126.85
+Tick 1542241  rank=#?  net_worth=$275,005.93  realized_pnl=-1,126.85
+Tick 1542244  rank=#?  net_worth=$275,006.93  realized_pnl=-1,126.85
+Tick 1542246  rank=#?  net_worth=$275,006.32  realized_pnl=-1,126.85
+Tick 1542248  rank=#?  net_worth=$275,007.15  realized_pnl=-1,126.85
+Tick 1542251  rank=#?  net_worth=$275,007.29  realized_pnl=-1,126.85
+Tick 1542253  rank=#?  net_worth=$275,001.40  realized_pnl=-1,126.85
+Tick 1542255  rank=#?  net_worth=$275,001.99  realized_pnl=-1,126.85
+Tick 1542257  rank=#?  net_worth=$275,002.82  realized_pnl=-1,126.85
+Tick 1542260  rank=#?  net_worth=$275,005.03  realized_pnl=-1,126.85
+Tick 1542262  rank=#?  net_worth=$275,005.86  realized_pnl=-1,126.85
+Tick 1542264  rank=#?  net_worth=$275,006.69  realized_pnl=-1,126.85
+Tick 1542267  rank=#?  net_worth=$275,007.93  realized_pnl=-1,126.85
+Tick 1542269  rank=#?  net_worth=$275,009.72  realized_pnl=-1,126.85
+Tick 1542271  rank=#?  net_worth=$275,014.63  realized_pnl=-1,126.85
+Tick 1542273  rank=#?  net_worth=$275,010.67  realized_pnl=-1,126.85
+Tick 1542275  rank=#?  net_worth=$275,009.10  realized_pnl=-1,126.85
+Tick 1542277  rank=#?  net_worth=$275,008.01  realized_pnl=-1,126.85
+Tick 1542279  rank=#?  net_worth=$274,995.88  realized_pnl=-1,126.85
+Tick 1542281  rank=#?  net_worth=$275,000.07  realized_pnl=-1,126.85
+20:49:50  INFO      Session event: IPO_PRICED — ORCA priced at $28.00 — 5,917 shares subscribed for 4,000 offered; lists t550
+Session: IPO_PRICED — ORCA priced at $28.00 — 5,917 shares subscribed for 4,000 
+offered; lists t550
+20:49:50  INFO      EVENT IPO_PRICED     20:49:50Z | ORCA priced at $28.00 — 5,917 shares subscribed for 4,000 offered; lists t550 | {"symbol":"ORCA","name":"Orca Analytics","shares":4000,"offer_range":[24.0,28.0],"window":[150,450],"list_tick":550,"state":"priced","offer_price":28.0}
+Tick 1542283  rank=#?  net_worth=$274,998.98  realized_pnl=-1,126.85
+Tick 1542285  rank=#?  net_worth=$275,000.53  realized_pnl=-1,126.85
+Tick 1542287  rank=#?  net_worth=$275,001.84  realized_pnl=-1,126.85
+Tick 1542289  rank=#?  net_worth=$274,998.83  realized_pnl=-1,126.85
+Tick 1542291  rank=#?  net_worth=$274,998.50  realized_pnl=-1,126.85
+Tick 1542293  rank=#?  net_worth=$274,994.05  realized_pnl=-1,126.85
+Tick 1542295  rank=#?  net_worth=$274,989.60  realized_pnl=-1,126.85
+Tick 1542297  rank=#?  net_worth=$274,991.63  realized_pnl=-1,126.85
+Tick 1542299  rank=#?  net_worth=$274,993.62  realized_pnl=-1,126.85
+Tick 1542302  rank=#?  net_worth=$274,989.35  realized_pnl=-1,126.85
+Tick 1542311  rank=#?  net_worth=$274,995.53  realized_pnl=-1,126.85
+20:50:29  INFO      Session event: CALENDAR — Upcoming: dividend AAPL @ t600
+Session: CALENDAR — Upcoming: dividend AAPL @ t600
+20:50:29  INFO      EVENT CALENDAR       20:50:29Z tick=1542312 | Upcoming: dividend AAPL @ t600 | {"tick":1542312,"week":4,"events":[],"imminent":[{"kind":"dividend","tick":600,"symbol":"AAPL","amount_per_share":0.25}],"announce_lead":120,"early":false}
+Tick 1542313  rank=#?  net_worth=$274,997.76  realized_pnl=-1,126.85
+Tick 1542315  rank=#?  net_worth=$274,997.87  realized_pnl=-1,126.85
+Tick 1542317  rank=#?  net_worth=$274,996.06  realized_pnl=-1,126.85
+Tick 1542319  rank=#?  net_worth=$274,995.73  realized_pnl=-1,126.85
+Tick 1542321  rank=#?  net_worth=$274,997.04  realized_pnl=-1,126.85
+Tick 1542323  rank=#?  net_worth=$274,998.83  realized_pnl=-1,126.85
+Tick 1542325  rank=#?  net_worth=$274,999.66  realized_pnl=-1,126.85
+Tick 1542327  rank=#?  net_worth=$275,000.49  realized_pnl=-1,126.85
+Tick 1542330  rank=#?  net_worth=$275,000.87  realized_pnl=-1,126.85
+Tick 1542332  rank=#?  net_worth=$275,005.17  realized_pnl=-1,126.85
+Tick 1542334  rank=#?  net_worth=$275,005.52  realized_pnl=-1,126.85
+Tick 1542336  rank=#?  net_worth=$275,006.35  realized_pnl=-1,126.85
+Tick 1542338  rank=#?  net_worth=$275,008.14  realized_pnl=-1,126.85
+Tick 1542340  rank=#?  net_worth=$275,007.53  realized_pnl=-1,126.85
+Tick 1542342  rank=#?  net_worth=$275,003.08  realized_pnl=-1,126.85
+Tick 1542344  rank=#?  net_worth=$275,004.39  realized_pnl=-1,126.85
+Tick 1542346  rank=#?  net_worth=$275,005.22  realized_pnl=-1,126.85
+Tick 1542348  rank=#?  net_worth=$275,009.17  realized_pnl=-1,126.85
+Tick 1542350  rank=#?  net_worth=$275,010.00  realized_pnl=-1,126.85
+Tick 1542352  rank=#?  net_worth=$275,011.56  realized_pnl=-1,126.85
+Tick 1542355  rank=#?  net_worth=$275,012.80  realized_pnl=-1,126.85
+Tick 1542357  rank=#?  net_worth=$275,011.36  realized_pnl=-1,126.85
+Tick 1542359  rank=#?  net_worth=$275,012.19  realized_pnl=-1,126.85
+Tick 1542361  rank=#?  net_worth=$275,013.02  realized_pnl=-1,126.85
+Tick 1542363  rank=#?  net_worth=$275,013.85  realized_pnl=-1,126.85
+Tick 1542365  rank=#?  net_worth=$275,014.93  realized_pnl=-1,126.85
+Tick 1542367  rank=#?  net_worth=$275,016.05  realized_pnl=-1,126.85
+Tick 1542370  rank=#?  net_worth=$275,017.29  realized_pnl=-1,126.85
+Tick 1542372  rank=#?  net_worth=$275,017.88  realized_pnl=-1,126.85
+Tick 1542375  rank=#?  net_worth=$275,019.13  realized_pnl=-1,126.85
+Tick 1542377  rank=#?  net_worth=$275,019.48  realized_pnl=-1,126.85
+Tick 1542379  rank=#?  net_worth=$275,019.83  realized_pnl=-1,126.85
+Tick 1542381  rank=#?  net_worth=$275,017.54  realized_pnl=-1,126.85
+20:51:58  INFO      Session event: IPO_LISTED — ORCA is now trading — offered at $28.00. Where it belongs is yours to discover.
+Session: IPO_LISTED — ORCA is now trading — offered at $28.00. Where it belongs 
+is yours to discover.
+20:51:58  INFO      EVENT IPO_LISTED     20:51:58Z | ORCA is now trading — offered at $28.00. Where it belongs is yours to discover. | {"symbol":"ORCA","name":"Orca Analytics","shares":4000,"offer_range":[24.0,28.0],"window":[150,450],"list_tick":550,"state":"listed","offer_price":28.0}
+Tick 1542383  rank=#?  net_worth=$275,018.13  realized_pnl=-1,126.85
+Tick 1542393  rank=#?  net_worth=$275,024.93  realized_pnl=-1,126.85
+Tick 1542395  rank=#?  net_worth=$275,025.28  realized_pnl=-1,126.85
+Tick 1542397  rank=#?  net_worth=$275,026.11  realized_pnl=-1,126.85
+Tick 1542400  rank=#?  net_worth=$275,027.35  realized_pnl=-1,126.85
+Tick 1542402  rank=#?  net_worth=$275,029.62  realized_pnl=-1,126.85
+Tick 1542404  rank=#?  net_worth=$275,027.58  realized_pnl=-1,126.85
+Tick 1542406  rank=#?  net_worth=$275,028.41  realized_pnl=-1,126.85
+Tick 1542409  rank=#?  net_worth=$275,030.13  realized_pnl=-1,126.85
+Tick 1542411  rank=#?  net_worth=$275,030.72  realized_pnl=-1,126.85
+Tick 1542413  rank=#?  net_worth=$275,031.55  realized_pnl=-1,126.85
+Tick 1542415  rank=#?  net_worth=$275,031.22  realized_pnl=-1,126.85
+Tick 1542417  rank=#?  net_worth=$275,028.34  realized_pnl=-1,126.85
+Tick 1542419  rank=#?  net_worth=$275,028.93  realized_pnl=-1,126.85
+Tick 1542422  rank=#?  net_worth=$275,030.41  realized_pnl=-1,126.85
+Tick 1542424  rank=#?  net_worth=$275,032.20  realized_pnl=-1,126.85
+Tick 1542426  rank=#?  net_worth=$275,033.27  realized_pnl=-1,126.85
+Tick 1542429  rank=#?  net_worth=$275,030.92  realized_pnl=-1,126.85
+Tick 1542431  rank=#?  net_worth=$275,031.75  realized_pnl=-1,126.85
+20:52:56  DEBUG     Portfolio: net_worth=274957.31
+20:52:56  INFO      Session event: DIVIDEND — AAPL pays $0.25/share — longs credited, shorts debited, price marked down ex-dividend
+Session: DIVIDEND — AAPL pays $0.25/share — longs credited, shorts debited, 
+price marked down ex-dividend
+20:52:56  INFO      EVENT DIVIDEND       20:52:56Z tick=1542432 | AAPL pays $0.25/share — longs credited, shorts debited, price marked down ex-dividend | {"symbol":"AAPL","amount_per_share":0.25,"net_paid":508.0,"tick":1542432}
+Tick 1542433  rank=#?  net_worth=$275,037.95  realized_pnl=-1,126.85
+Tick 1542435  rank=#?  net_worth=$275,040.91  realized_pnl=-1,126.85
+Tick 1542437  rank=#?  net_worth=$275,056.85  realized_pnl=-1,126.85
+Tick 1542439  rank=#?  net_worth=$275,065.56  realized_pnl=-1,126.85
+Tick 1542441  rank=#?  net_worth=$275,066.64  realized_pnl=-1,126.85
+Tick 1542443  rank=#?  net_worth=$275,079.99  realized_pnl=-1,126.85
+Tick 1542445  rank=#?  net_worth=$275,080.82  realized_pnl=-1,126.85
+Tick 1542447  rank=#?  net_worth=$275,080.69  realized_pnl=-1,126.85
+Tick 1542450  rank=#?  net_worth=$275,086.28  realized_pnl=-1,126.85
+Tick 1542452  rank=#?  net_worth=$275,087.99  realized_pnl=-1,126.85
+Tick 1542454  rank=#?  net_worth=$275,088.82  realized_pnl=-1,126.85
+Tick 1542456  rank=#?  net_worth=$275,089.65  realized_pnl=-1,126.85
+Tick 1542458  rank=#?  net_worth=$275,090.48  realized_pnl=-1,126.85
+Tick 1542460  rank=#?  net_worth=$275,095.66  realized_pnl=-1,126.85
+Tick 1542462  rank=#?  net_worth=$275,101.71  realized_pnl=-1,126.85
+Tick 1542464  rank=#?  net_worth=$275,102.54  realized_pnl=-1,126.85
+Tick 1542466  rank=#?  net_worth=$275,103.61  realized_pnl=-1,126.85
+Tick 1542469  rank=#?  net_worth=$275,106.30  realized_pnl=-1,126.85
+Tick 1542471  rank=#?  net_worth=$275,101.85  realized_pnl=-1,126.85
+Tick 1542473  rank=#?  net_worth=$275,102.68  realized_pnl=-1,126.85
+Tick 1542475  rank=#?  net_worth=$275,109.71  realized_pnl=-1,126.85
+Tick 1542478  rank=#?  net_worth=$275,112.88  realized_pnl=-1,126.85
+Tick 1542480  rank=#?  net_worth=$275,113.71  realized_pnl=-1,126.85
+Tick 1542482  rank=#?  net_worth=$275,114.54  realized_pnl=-1,126.85
+Tick 1542485  rank=#?  net_worth=$275,115.79  realized_pnl=-1,126.85
+Tick 1542488  rank=#?  net_worth=$275,118.95  realized_pnl=-1,126.85
+Tick 1542490  rank=#?  net_worth=$275,119.78  realized_pnl=-1,126.85
+Tick 1542492  rank=#?  net_worth=$275,121.09  realized_pnl=-1,126.85
+Tick 1542494  rank=#?  net_worth=$275,121.92  realized_pnl=-1,126.85
+Tick 1542504  rank=#?  net_worth=$275,123.97  realized_pnl=-1,126.85
+Tick 1542506  rank=#?  net_worth=$275,124.80  realized_pnl=-1,126.85
+Tick 1542508  rank=#?  net_worth=$275,125.63  realized_pnl=-1,126.85
+Tick 1542511  rank=#?  net_worth=$275,126.88  realized_pnl=-1,126.85
+20:54:37  INFO      Session event: CALENDAR — Upcoming: earnings GOOGL @ t800
+Session: CALENDAR — Upcoming: earnings GOOGL @ t800
+20:54:37  INFO      EVENT CALENDAR       20:54:37Z tick=1542512 | Upcoming: earnings GOOGL @ t800 | {"tick":1542512,"week":4,"events":[],"imminent":[{"kind":"earnings","tick":800,"symbol":"GOOGL","magnitude_range":[0.03,0.08]}],"announce_lead":120,"early":false}
+Tick 1542513  rank=#?  net_worth=$275,127.71  realized_pnl=-1,126.85
+Tick 1542515  rank=#?  net_worth=$275,131.18  realized_pnl=-1,126.85
+Tick 1542517  rank=#?  net_worth=$275,132.01  realized_pnl=-1,126.85
+Tick 1542519  rank=#?  net_worth=$275,134.00  realized_pnl=-1,126.85
+Tick 1542521  rank=#?  net_worth=$275,134.83  realized_pnl=-1,126.85
+Tick 1542523  rank=#?  net_worth=$275,135.66  realized_pnl=-1,126.85
+Tick 1542525  rank=#?  net_worth=$275,135.34  realized_pnl=-1,126.85
+Tick 1542527  rank=#?  net_worth=$275,137.33  realized_pnl=-1,126.85
+Tick 1542529  rank=#?  net_worth=$275,138.16  realized_pnl=-1,126.85
+Tick 1542539  rank=#?  net_worth=$275,140.82  realized_pnl=-1,126.85
+Tick 1542541  rank=#?  net_worth=$275,141.65  realized_pnl=-1,126.85
+Tick 1542544  rank=#?  net_worth=$275,142.90  realized_pnl=-1,126.85
+Tick 1542555  rank=#?  net_worth=$275,147.23  realized_pnl=-1,126.85
+Tick 1542557  rank=#?  net_worth=$275,149.02  realized_pnl=-1,126.85
+Tick 1542559  rank=#?  net_worth=$275,150.09  realized_pnl=-1,126.85
+Tick 1542561  rank=#?  net_worth=$275,151.21  realized_pnl=-1,126.85
+Tick 1542563  rank=#?  net_worth=$275,152.29  realized_pnl=-1,126.85
+Tick 1542565  rank=#?  net_worth=$275,153.12  realized_pnl=-1,126.85
+Tick 1542567  rank=#?  net_worth=$275,153.95  realized_pnl=-1,126.85
+Tick 1542570  rank=#?  net_worth=$275,155.91  realized_pnl=-1,126.85
+Tick 1542572  rank=#?  net_worth=$275,156.75  realized_pnl=-1,126.85
+Tick 1542574  rank=#?  net_worth=$275,158.78  realized_pnl=-1,126.85
+Tick 1542576  rank=#?  net_worth=$275,160.81  realized_pnl=-1,126.85
+Tick 1542578  rank=#?  net_worth=$275,163.80  realized_pnl=-1,126.85
+Tick 1542580  rank=#?  net_worth=$275,164.63  realized_pnl=-1,126.85
+Tick 1542582  rank=#?  net_worth=$275,165.46  realized_pnl=-1,126.85
+Tick 1542584  rank=#?  net_worth=$275,165.57  realized_pnl=-1,126.85
+Tick 1542587  rank=#?  net_worth=$275,166.82  realized_pnl=-1,126.85
+Tick 1542589  rank=#?  net_worth=$275,167.89  realized_pnl=-1,126.85
+Tick 1542591  rank=#?  net_worth=$275,170.40  realized_pnl=-1,126.85
+Tick 1542594  rank=#?  net_worth=$275,171.65  realized_pnl=-1,126.85
+Tick 1542604  rank=#?  net_worth=$275,176.76  realized_pnl=-1,126.85
+Tick 1542606  rank=#?  net_worth=$275,177.59  realized_pnl=-1,126.85
+Tick 1542608  rank=#?  net_worth=$275,180.35  realized_pnl=-1,126.85
+Tick 1542611  rank=#?  net_worth=$275,183.51  realized_pnl=-1,126.85
+Tick 1542613  rank=#?  net_worth=$275,185.06  realized_pnl=-1,126.85
+Tick 1542615  rank=#?  net_worth=$275,185.89  realized_pnl=-1,126.85
+Tick 1542617  rank=#?  net_worth=$275,186.73  realized_pnl=-1,126.85
+Tick 1542619  rank=#?  net_worth=$275,187.80  realized_pnl=-1,126.85
+Tick 1542622  rank=#?  net_worth=$275,189.04  realized_pnl=-1,126.85
+Tick 1542624  rank=#?  net_worth=$275,189.87  realized_pnl=-1,126.85
+Tick 1542626  rank=#?  net_worth=$275,190.71  realized_pnl=-1,126.85
+Tick 1542629  rank=#?  net_worth=$275,191.95  realized_pnl=-1,126.85
+Tick 1542631  rank=#?  net_worth=$275,192.78  realized_pnl=-1,126.85
+20:57:09  INFO      Session event: CALENDAR_EVENT — Earnings: GOOGL moving -5.7%
+Session: CALENDAR_EVENT — Earnings: GOOGL moving -5.7%
+20:57:09  INFO      EVENT CALENDAR_EVENT 20:57:09Z tick=1542632 | Earnings: GOOGL moving -5.7% | {"kind":"earnings","symbol":"GOOGL","market_wide":false,"pct":-0.056566,"affected":["GOOGL"],"ramp_ticks":15,"overshoot":1.3,"tick":1542632}
+20:57:09  INFO      ORDER placed   20:57:09Z  sell 24 GOOGL @ 169.03 (plan=fade)
+20:57:09  DEBUG     Placed: sell 24 GOOGL @ 169.0300
+20:57:09  DEBUG     Ack: sell 24 GOOGL @ 169.0300
+20:57:09  INFO      Fill: sold   6 GOOGL @ 173.9000 (fee=1.5651)
+20:57:09  INFO      FILL  sell 20:57:09Z  6 GOOGL @ 173.90
+20:57:09  DEBUG     Portfolio: net_worth=275114.35
+20:57:09  INFO      Fill: sold   10 GOOGL @ 173.8200 (fee=2.6073)
+20:57:09  INFO      FILL  sell 20:57:09Z  10 GOOGL @ 173.82
+20:57:09  DEBUG     Portfolio: net_worth=275125.74
+20:57:09  INFO      Fill: sold   8 GOOGL @ 173.8200 (fee=2.0858)
+20:57:09  INFO      FILL  sell 20:57:09Z  8 GOOGL @ 173.82
+20:57:09  DEBUG     Portfolio: net_worth=275135.18
+Tick 1542633  rank=#?  net_worth=$275,179.67  realized_pnl=-1,229.89
+Tick 1542635  rank=#?  net_worth=$275,180.99  realized_pnl=-1,229.89
+Tick 1542637  rank=#?  net_worth=$275,181.12  realized_pnl=-1,229.89
+Tick 1542639  rank=#?  net_worth=$275,181.97  realized_pnl=-1,229.89
+Tick 1542641  rank=#?  net_worth=$275,183.06  realized_pnl=-1,229.89
+Tick 1542643  rank=#?  net_worth=$275,183.91  realized_pnl=-1,229.89
+20:57:25  INFO      ORDER placed   20:57:25Z  buy 10 GOOGL @ 164.11 (plan=fade)
+20:57:25  DEBUG     Placed: buy 10 GOOGL @ 164.1100
+20:57:25  DEBUG     Ack: buy 10 GOOGL @ 164.1100
+20:57:25  INFO      Fill: bought 4 GOOGL @ 164.1100 (fee=0.9847)
+20:57:25  INFO      FILL  buy  20:57:25Z  4 GOOGL @ 164.11
+20:57:25  DEBUG     Portfolio: net_worth=275131.21
+20:57:25  INFO      ORDER placed   20:57:25Z  buy 10 GOOGL @ 164.11 (plan=fade)
+20:57:25  DEBUG     Placed: buy 10 GOOGL @ 164.1100
+20:57:25  DEBUG     Ack: buy 10 GOOGL @ 164.1100
+20:57:25  INFO      Fill: bought 6 GOOGL @ 164.1100 (fee=1.4770)
+20:57:25  INFO      FILL  buy  20:57:25Z  6 GOOGL @ 164.11
+20:57:25  DEBUG     Portfolio: net_worth=275118.57
+20:57:25  INFO      Fill: bought 4 GOOGL @ 164.1100 (fee=0.9847)
+20:57:25  INFO      FILL  buy  20:57:25Z  4 GOOGL @ 164.11
+20:57:25  DEBUG     Portfolio: net_worth=275110.09
+20:57:26  INFO      Fill: bought 6 GOOGL @ 164.1100 (fee=1.4770)
+20:57:26  INFO      FILL  buy  20:57:26Z  6 GOOGL @ 164.11
+20:57:26  DEBUG     Portfolio: net_worth=275081.13
+20:57:26  INFO      ORDER placed   20:57:26Z  buy 18 GOOGL @ 164.11 (plan=fade)
+20:57:26  DEBUG     Placed: buy 18 GOOGL @ 164.1100
+20:57:26  DEBUG     Ack: buy 18 GOOGL @ 164.1100
+20:57:26  INFO      Fill: bought 18 GOOGL @ 163.3300 (fee=4.4099)
+20:57:26  INFO      FILL  buy  20:57:26Z  18 GOOGL @ 163.33
+20:57:26  DEBUG     Portfolio: net_worth=275030.08
+Tick 1542645  rank=#?  net_worth=$275,190.89  realized_pnl=-1,229.89
+20:57:28  INFO      ORDER placed   20:57:28Z  buy 6 GOOGL @ 164.11 (plan=fade)
+20:57:28  DEBUG     Placed: buy 6 GOOGL @ 164.1100
+20:57:28  DEBUG     Ack: buy 6 GOOGL @ 164.1100
+20:57:28  INFO      Fill: bought 6 GOOGL @ 164.1100 (fee=1.4770)
+20:57:28  INFO      FILL  buy  20:57:28Z  6 GOOGL @ 164.11
+20:57:28  DEBUG     Portfolio: net_worth=274976.10
+20:57:29  INFO      ORDER placed   20:57:29Z  buy 55 GOOGL @ 164.11 (plan=fade)
+20:57:29  DEBUG     Placed: buy 55 GOOGL @ 164.1100
+20:57:29  DEBUG     Ack: buy 55 GOOGL @ 164.1100
+20:57:29  INFO      Fill: bought 10 GOOGL @ 164.1100 (fee=2.4617)
+20:57:29  INFO      FILL  buy  20:57:29Z  10 GOOGL @ 164.11
+20:57:29  DEBUG     Portfolio: net_worth=274964.56
+20:57:29  INFO      Fill: bought 30 GOOGL @ 164.1100 (fee=7.3849)
+20:57:29  INFO      FILL  buy  20:57:29Z  30 GOOGL @ 164.11
+20:57:29  DEBUG     Portfolio: net_worth=274864.00
+20:57:29  INFO      Fill: bought 5 GOOGL @ 164.1100 (fee=1.2308)
+20:57:29  INFO      FILL  buy  20:57:29Z  5 GOOGL @ 164.11
+20:57:29  DEBUG     Portfolio: net_worth=274846.65
+20:57:29  INFO      Fill: bought 10 GOOGL @ 164.1100 (fee=2.4617)
+20:57:29  INFO      FILL  buy  20:57:29Z  10 GOOGL @ 164.11
+20:57:29  DEBUG     Portfolio: net_worth=274812.85
+20:57:29  INFO      ORDER placed   20:57:29Z  buy 10 GOOGL @ 164.11 (plan=fade)
+20:57:29  DEBUG     Placed: buy 10 GOOGL @ 164.1100
+20:57:29  DEBUG     Ack: buy 10 GOOGL @ 164.1100
+Tick 1542647  rank=#?  net_worth=$275,196.72  realized_pnl=-1,229.89
+20:57:30  INFO      Fill: bought 10 GOOGL @ 164.1100 (fee=2.4617)
+20:57:30  INFO      FILL  buy  20:57:30Z  10 GOOGL @ 164.11
+20:57:30  DEBUG     Portfolio: net_worth=274824.30
+20:57:31  INFO      ORDER placed   20:57:31Z  buy 30 GOOGL @ 164.11 (plan=fade)
+20:57:31  DEBUG     Placed: buy 30 GOOGL @ 164.1100
+20:57:31  DEBUG     Ack: buy 30 GOOGL @ 164.1100
+20:57:31  INFO      Fill: bought 10 GOOGL @ 162.9900 (fee=2.4449)
+20:57:31  INFO      FILL  buy  20:57:31Z  10 GOOGL @ 162.99
+20:57:31  DEBUG     Portfolio: net_worth=274803.92
+20:57:31  INFO      Fill: bought 20 GOOGL @ 163.6400 (fee=4.9092)
+20:57:31  INFO      FILL  buy  20:57:31Z  20 GOOGL @ 163.64
+20:57:31  DEBUG     Portfolio: net_worth=274744.19
+Tick 1542649  rank=#?  net_worth=$275,029.49  realized_pnl=-1,229.89
+Tick 1542651  rank=#?  net_worth=$275,149.55  realized_pnl=-1,229.89
+Tick 1542654  rank=#?  net_worth=$275,291.31  realized_pnl=-1,229.89
+Tick 1542656  rank=#?  net_worth=$275,403.27  realized_pnl=-1,229.89
+Tick 1542659  rank=#?  net_worth=$275,479.46  realized_pnl=-1,229.89
+Tick 1542661  rank=#?  net_worth=$275,620.61  realized_pnl=-1,229.89
+Tick 1542663  rank=#?  net_worth=$275,678.36  realized_pnl=-1,229.89
+Tick 1542665  rank=#?  net_worth=$275,813.94  realized_pnl=-1,229.89
+Tick 1542667  rank=#?  net_worth=$275,818.78  realized_pnl=-1,229.89
+Tick 1542669  rank=#?  net_worth=$275,865.41  realized_pnl=-1,229.89
+Tick 1542672  rank=#?  net_worth=$275,995.81  realized_pnl=-1,229.89
+Tick 1542674  rank=#?  net_worth=$276,067.46  realized_pnl=-1,229.89
+Tick 1542676  rank=#?  net_worth=$276,064.62  realized_pnl=-1,229.89
+Tick 1542678  rank=#?  net_worth=$276,152.94  realized_pnl=-1,229.89
+Tick 1542680  rank=#?  net_worth=$276,196.79  realized_pnl=-1,229.89
+Tick 1542682  rank=#?  net_worth=$276,210.06  realized_pnl=-1,229.89
+Tick 1542684  rank=#?  net_worth=$276,241.87  realized_pnl=-1,229.89
+Tick 1542687  rank=#?  net_worth=$276,243.97  realized_pnl=-1,229.89
+Tick 1542689  rank=#?  net_worth=$276,244.72  realized_pnl=-1,229.89
+Tick 1542691  rank=#?  net_worth=$276,248.36  realized_pnl=-1,229.89
+Tick 1542693  rank=#?  net_worth=$276,249.12  realized_pnl=-1,229.89
+Tick 1542695  rank=#?  net_worth=$276,250.11  realized_pnl=-1,229.89
+Tick 1542698  rank=#?  net_worth=$276,251.25  realized_pnl=-1,229.89
+Tick 1542700  rank=#?  net_worth=$276,252.01  realized_pnl=-1,229.89
+Tick 1542702  rank=#?  net_worth=$276,255.89  realized_pnl=-1,229.89
+Tick 1542705  rank=#?  net_worth=$276,255.59  realized_pnl=-1,229.89
+20:58:39  INFO      ORDER placed   20:58:39Z  sell 60 GOOGL @ 170.50 (plan=fade)
+20:58:39  DEBUG     Placed: sell 60 GOOGL @ 170.5000
+20:58:39  DEBUG     Ack: sell 60 GOOGL @ 170.5000
+20:58:39  INFO      Fill: sold   10 GOOGL @ 171.3600 (fee=2.5704)
+20:58:39  INFO      FILL  sell 20:58:39Z  10 GOOGL @ 171.36
+20:58:39  DEBUG     Portfolio: net_worth=276041.25
+20:58:39  INFO      Fill: sold   8 GOOGL @ 171.2100 (fee=2.0545)
+20:58:39  INFO      FILL  sell 20:58:39Z  8 GOOGL @ 171.21
+20:58:39  DEBUG     Portfolio: net_worth=276043.00
+20:58:39  INFO      Fill: sold   20 GOOGL @ 171.2000 (fee=5.1360)
+20:58:39  INFO      FILL  sell 20:58:39Z  20 GOOGL @ 171.20
+20:58:39  DEBUG     Portfolio: net_worth=276053.61
+20:58:39  INFO      Fill: sold   22 GOOGL @ 171.0500 (fee=5.6447)
+20:58:39  INFO      FILL  sell 20:58:39Z  22 GOOGL @ 171.05
+20:58:39  DEBUG     Portfolio: net_worth=276062.02
+20:58:40  INFO      ORDER placed   20:58:40Z  sell 55 GOOGL @ 170.22 (plan=fade)
+20:58:40  DEBUG     Placed: sell 55 GOOGL @ 170.2200
+20:58:40  DEBUG     Ack: sell 55 GOOGL @ 170.2200
+20:58:40  INFO      Fill: sold   10 GOOGL @ 171.0800 (fee=2.5662)
+20:58:40  INFO      FILL  sell 20:58:40Z  10 GOOGL @ 171.08
+20:58:40  DEBUG     Portfolio: net_worth=276065.99
+20:58:40  INFO      Fill: sold   10 GOOGL @ 171.0300 (fee=2.5654)
+20:58:40  INFO      FILL  sell 20:58:40Z  10 GOOGL @ 171.03
+20:58:40  DEBUG     Portfolio: net_worth=276069.70
+20:58:40  INFO      Fill: sold   20 GOOGL @ 170.9500 (fee=5.1285)
+20:58:40  INFO      FILL  sell 20:58:40Z  20 GOOGL @ 170.95
+20:58:40  DEBUG     Portfolio: net_worth=276075.93
+20:58:40  INFO      Fill: sold   4 GOOGL @ 170.9300 (fee=1.0256)
+20:58:40  INFO      FILL  sell 20:58:40Z  4 GOOGL @ 170.93
+20:58:40  DEBUG     Portfolio: net_worth=276076.94
+20:58:40  INFO      Fill: sold   11 GOOGL @ 170.8700 (fee=2.8194)
+20:58:40  INFO      FILL  sell 20:58:40Z  11 GOOGL @ 170.87
+20:58:40  DEBUG     Portfolio: net_worth=276079.63
+Tick 1542707  rank=#?  net_worth=$276,146.81  realized_pnl=-400.11
+Tick 1542709  rank=#?  net_worth=$276,143.80  realized_pnl=-400.11
+Tick 1542711  rank=#?  net_worth=$276,137.68  realized_pnl=-400.11
+Tick 1542714  rank=#?  net_worth=$276,134.13  realized_pnl=-400.11
+Tick 1542724  rank=#?  net_worth=$276,138.31  realized_pnl=-400.11
+Tick 1542726  rank=#?  net_worth=$276,139.14  realized_pnl=-400.11
+Tick 1542728  rank=#?  net_worth=$276,142.73  realized_pnl=-400.11
+Tick 1542731  rank=#?  net_worth=$276,149.26  realized_pnl=-400.11
+Tick 1542733  rank=#?  net_worth=$276,153.22  realized_pnl=-400.11
+Tick 1542736  rank=#?  net_worth=$276,147.03  realized_pnl=-400.11
+Tick 1542738  rank=#?  net_worth=$276,148.58  realized_pnl=-400.11
+Tick 1542740  rank=#?  net_worth=$276,146.54  realized_pnl=-400.11
+Tick 1542742  rank=#?  net_worth=$276,147.61  realized_pnl=-400.11
+Tick 1542744  rank=#?  net_worth=$276,148.45  realized_pnl=-400.11
+Tick 1542746  rank=#?  net_worth=$276,149.28  realized_pnl=-400.11
+Tick 1542749  rank=#?  net_worth=$276,155.82  realized_pnl=-400.11
+Tick 1542751  rank=#?  net_worth=$276,157.61  realized_pnl=-400.11
+Tick 1542753  rank=#?  net_worth=$276,149.09  realized_pnl=-400.11
+Tick 1542755  rank=#?  net_worth=$276,152.24  realized_pnl=-400.11
+Tick 1542758  rank=#?  net_worth=$276,152.06  realized_pnl=-400.11
+Tick 1542760  rank=#?  net_worth=$276,165.27  realized_pnl=-400.11
+Tick 1542762  rank=#?  net_worth=$276,166.11  realized_pnl=-400.11
+Tick 1542765  rank=#?  net_worth=$276,181.47  realized_pnl=-400.11
+Tick 1542767  rank=#?  net_worth=$276,182.31  realized_pnl=-400.11
+Tick 1542769  rank=#?  net_worth=$276,183.14  realized_pnl=-400.11
+Tick 1542771  rank=#?  net_worth=$276,186.18  realized_pnl=-400.11
+Tick 1542773  rank=#?  net_worth=$276,187.25  realized_pnl=-400.11
+Tick 1542776  rank=#?  net_worth=$276,188.50  realized_pnl=-400.11
+Tick 1542778  rank=#?  net_worth=$276,189.34  realized_pnl=-400.11
+Tick 1542780  rank=#?  net_worth=$276,191.38  realized_pnl=-400.11
+Tick 1542782  rank=#?  net_worth=$276,191.01  realized_pnl=-400.11
+Tick 1542785  rank=#?  net_worth=$276,186.26  realized_pnl=-400.11
+Tick 1542787  rank=#?  net_worth=$276,186.62  realized_pnl=-400.11
+Tick 1542789  rank=#?  net_worth=$276,198.25  realized_pnl=-400.11
+Tick 1542791  rank=#?  net_worth=$276,199.09  realized_pnl=-400.11
+Tick 1542794  rank=#?  net_worth=$276,200.34  realized_pnl=-400.11
+Tick 1542796  rank=#?  net_worth=$276,203.10  realized_pnl=-400.11
+Tick 1542798  rank=#?  net_worth=$276,204.17  realized_pnl=-400.11
+Tick 1542800  rank=#?  net_worth=$276,205.25  realized_pnl=-400.11
+Tick 1542803  rank=#?  net_worth=$276,209.14  realized_pnl=-400.11
+Tick 1542805  rank=#?  net_worth=$276,210.46  realized_pnl=-400.11
+Tick 1542807  rank=#?  net_worth=$276,211.53  realized_pnl=-400.11
+Tick 1542809  rank=#?  net_worth=$276,212.37  realized_pnl=-400.11
+Tick 1542811  rank=#?  net_worth=$276,213.20  realized_pnl=-400.11
+Tick 1542820  rank=#?  net_worth=$276,216.96  realized_pnl=-400.11
+Tick 1542828  rank=#?  net_worth=$276,213.83  realized_pnl=-400.11
+Tick 1542831  rank=#?  net_worth=$276,213.88  realized_pnl=-400.11
+Tick 1542833  rank=#?  net_worth=$276,214.95  realized_pnl=-400.11
+Tick 1542836  rank=#?  net_worth=$276,220.77  realized_pnl=-400.11
+Tick 1542838  rank=#?  net_worth=$276,225.92  realized_pnl=-400.11
+Tick 1542840  rank=#?  net_worth=$276,230.12  realized_pnl=-400.11
+Tick 1542842  rank=#?  net_worth=$276,230.95  realized_pnl=-400.11
+Tick 1542844  rank=#?  net_worth=$276,232.27  realized_pnl=-400.11
+Tick 1542846  rank=#?  net_worth=$276,234.78  realized_pnl=-400.11
+Tick 1542848  rank=#?  net_worth=$276,235.86  realized_pnl=-400.11
+Tick 1542851  rank=#?  net_worth=$276,236.39  realized_pnl=-400.11
+Tick 1542853  rank=#?  net_worth=$276,236.52  realized_pnl=-400.11
+Tick 1542855  rank=#?  net_worth=$276,238.31  realized_pnl=-400.11
+Tick 1542857  rank=#?  net_worth=$276,239.15  realized_pnl=-400.11
+Tick 1542860  rank=#?  net_worth=$276,241.12  realized_pnl=-400.11
+21:01:51  INFO      Session event: CALENDAR — Upcoming: econ_print MARKET @ t1150
+Session: CALENDAR — Upcoming: econ_print MARKET @ t1150
+21:01:51  INFO      EVENT CALENDAR       21:01:51Z tick=1542862 | Upcoming: econ_print MARKET @ t1150 | {"tick":1542862,"week":4,"events":[],"imminent":[{"kind":"econ_print","tick":1150,"market_wide":true,"magnitude_range":[0.01,0.025]}],"announce_lead":120,"early":false}
+Tick 1542862  rank=#?  net_worth=$276,232.12  realized_pnl=-400.11
+Tick 1542864  rank=#?  net_worth=$276,231.51  realized_pnl=-400.11
+Tick 1542866  rank=#?  net_worth=$276,217.71  realized_pnl=-400.11
+Tick 1542868  rank=#?  net_worth=$276,211.10  realized_pnl=-400.11
+Tick 1542870  rank=#?  net_worth=$276,210.98  realized_pnl=-400.11
+Tick 1542872  rank=#?  net_worth=$276,191.90  realized_pnl=-400.11
+Tick 1542874  rank=#?  net_worth=$276,182.17  realized_pnl=-400.11
+Tick 1542876  rank=#?  net_worth=$276,183.73  realized_pnl=-400.11
+Tick 1542886  rank=#?  net_worth=$276,201.82  realized_pnl=-400.11
+Tick 1542888  rank=#?  net_worth=$276,212.74  realized_pnl=-400.11
+Tick 1542890  rank=#?  net_worth=$276,215.98  realized_pnl=-400.11
+Tick 1542892  rank=#?  net_worth=$276,216.09  realized_pnl=-400.11
+Tick 1542895  rank=#?  net_worth=$276,217.82  realized_pnl=-400.11
+Tick 1542897  rank=#?  net_worth=$276,218.66  realized_pnl=-400.11
+Tick 1542899  rank=#?  net_worth=$276,217.10  realized_pnl=-400.11
+Tick 1542901  rank=#?  net_worth=$276,217.69  realized_pnl=-400.11
+Tick 1542904  rank=#?  net_worth=$276,219.90  realized_pnl=-400.11
+Tick 1542906  rank=#?  net_worth=$276,221.94  realized_pnl=-400.11
+Tick 1542908  rank=#?  net_worth=$276,222.78  realized_pnl=-400.11
+Tick 1542918  rank=#?  net_worth=$276,233.19  realized_pnl=-400.11
+Tick 1542928  rank=#?  net_worth=$276,246.01  realized_pnl=-400.11
+Tick 1542930  rank=#?  net_worth=$276,246.85  realized_pnl=-400.11
+Tick 1542932  rank=#?  net_worth=$276,252.48  realized_pnl=-400.11
+Tick 1542934  rank=#?  net_worth=$276,253.32  realized_pnl=-400.11
+Tick 1542936  rank=#?  net_worth=$276,256.79  realized_pnl=-400.11
+Tick 1542938  rank=#?  net_worth=$276,257.39  realized_pnl=-400.11
+Tick 1542941  rank=#?  net_worth=$276,258.64  realized_pnl=-400.11
+Tick 1542943  rank=#?  net_worth=$276,259.72  realized_pnl=-400.11
+Tick 1542945  rank=#?  net_worth=$276,260.31  realized_pnl=-400.11
+Tick 1542947  rank=#?  net_worth=$276,261.15  realized_pnl=-400.11
+Tick 1542949  rank=#?  net_worth=$276,262.23  realized_pnl=-400.11
+Tick 1542952  rank=#?  net_worth=$276,266.60  realized_pnl=-400.11
+Tick 1542954  rank=#?  net_worth=$276,267.91  realized_pnl=-400.11
+Tick 1542956  rank=#?  net_worth=$276,268.75  realized_pnl=-400.11
+Tick 1542967  rank=#?  net_worth=$276,278.39  realized_pnl=-400.11
+Tick 1542969  rank=#?  net_worth=$276,279.22  realized_pnl=-400.11
+Tick 1542971  rank=#?  net_worth=$276,283.18  realized_pnl=-400.11
+Tick 1542973  rank=#?  net_worth=$276,289.29  realized_pnl=-400.11
+Tick 1542976  rank=#?  net_worth=$276,290.07  realized_pnl=-400.11
+Tick 1542978  rank=#?  net_worth=$276,302.66  realized_pnl=-400.11
+Tick 1542980  rank=#?  net_worth=$276,298.22  realized_pnl=-400.11
+21:04:17  INFO      Session event: CALENDAR_EVENT — Econ Print: market-wide moving -2.5%
+Session: CALENDAR_EVENT — Econ Print: market-wide moving -2.5%
+21:04:17  INFO      EVENT CALENDAR_EVENT 21:04:17Z tick=1542982 | Econ Print: market-wide moving -2.5% | {"kind":"econ_print","symbol":null,"market_wide":true,"pct":-0.02487,"affected":["AAPL","MSFT","NVDA","TSLA","AMZN","GOOGL","META","NFLX","AMD","INTC","ARENA10","ORCA"],"ramp_ticks":15,"overshoot":1.3,"tick":1542982}
+21:04:17  INFO      ORDER placed   21:04:17Z  sell 24 MSFT @ 415.20 (plan=fade)
+21:04:17  DEBUG     Placed: sell 24 MSFT @ 415.2000
+21:04:17  DEBUG     Ack: sell 24 MSFT @ 415.2000
+21:04:17  INFO      Fill: sold   2 MSFT @ 419.6600 (fee=1.2590)
+21:04:17  INFO      FILL  sell 21:04:17Z  2 MSFT @ 419.66
+21:04:17  DEBUG     Portfolio: net_worth=276119.81
+21:04:18  INFO      Fill: sold   10 MSFT @ 419.4700 (fee=6.2920)
+21:04:18  INFO      FILL  sell 21:04:18Z  10 MSFT @ 419.47
+21:04:18  DEBUG     Portfolio: net_worth=276111.49
+21:04:18  INFO      ORDER placed   21:04:18Z  sell 3 AAPL @ 220.43 (plan=fade)
+21:04:18  DEBUG     Placed: sell 3 AAPL @ 220.4300
+21:04:18  INFO      Fill: sold   12 MSFT @ 418.6600 (fee=7.5359)
+21:04:18  INFO      FILL  sell 21:04:18Z  12 MSFT @ 418.66
+21:04:18  DEBUG     Portfolio: net_worth=276092.48
+21:04:18  INFO      ORDER placed   21:04:18Z  sell 20 AAPL @ 220.43 (plan=fade)
+21:04:18  DEBUG     Placed: sell 20 AAPL @ 220.4300
+Tick 1542982  rank=#?  net_worth=$274,547.96  realized_pnl=-295.66
+21:04:19  INFO      ORDER placed   21:04:19Z  sell 6 AAPL @ 220.43 (plan=fade)
+21:04:19  DEBUG     Placed: sell 6 AAPL @ 220.4300
+21:04:19  DEBUG     Ack: sell 3 AAPL @ 220.4300
+21:04:19  DEBUG     Ack: sell 20 AAPL @ 220.4300
+21:04:19  DEBUG     Ack: sell 6 AAPL @ 220.4300
+21:04:19  INFO      ORDER placed   21:04:19Z  sell 24 NVDA @ 111.45 (plan=fade)
+21:04:19  DEBUG     Placed: sell 24 NVDA @ 111.4500
+21:04:20  DEBUG     Ack: sell 24 NVDA @ 111.4500
+21:04:20  INFO      Fill: sold   18 NVDA @ 111.9700 (fee=3.0232)
+21:04:20  INFO      FILL  sell 21:04:20Z  18 NVDA @ 111.97
+21:04:20  DEBUG     Portfolio: net_worth=275849.65
+21:04:20  INFO      ORDER placed   21:04:20Z  sell 24 TSLA @ 235.38 (plan=fade)
+21:04:20  DEBUG     Placed: sell 24 TSLA @ 235.3800
+21:04:20  INFO      Fill: sold   6 NVDA @ 111.5200 (fee=1.0037)
+21:04:20  INFO      FILL  sell 21:04:20Z  6 NVDA @ 111.52
+21:04:20  DEBUG     Portfolio: net_worth=275847.52
+21:04:20  INFO      ORDER placed   21:04:20Z  sell 24 GOOGL @ 167.67 (plan=fade)
+21:04:20  DEBUG     Placed: sell 24 GOOGL @ 167.6700
+21:04:21  INFO      ORDER placed   21:04:21Z  sell 24 NFLX @ 541.73 (plan=fade)
+21:04:21  DEBUG     Placed: sell 24 NFLX @ 541.7300
+21:04:21  DEBUG     Ack: sell 24 TSLA @ 235.3800
+21:04:21  INFO      Fill: sold   10 TSLA @ 235.6800 (fee=3.5352)
+21:04:21  INFO      FILL  sell 21:04:21Z  10 TSLA @ 235.68
+21:04:21  DEBUG     Portfolio: net_worth=275726.02
+21:04:21  INFO      ORDER placed   21:04:21Z  sell 24 INTC @ 24.08 (plan=fade)
+21:04:21  DEBUG     Placed: sell 24 INTC @ 24.0800
+Tick 1542985  rank=#?  net_worth=$275,673.54  realized_pnl=-1,877.08
+21:04:23  DEBUG     Ack: sell 24 GOOGL @ 167.6700
+21:04:23  DEBUG     Ack: sell 24 NFLX @ 541.7300
+21:04:23  DEBUG     Ack: sell 24 INTC @ 24.0800
+21:04:23  INFO      Fill: sold   16 INTC @ 24.3200 (fee=0.5837)
+21:04:23  INFO      FILL  sell 21:04:23Z  16 INTC @ 24.32
+21:04:23  DEBUG     Portfolio: net_worth=275622.15
+21:04:23  INFO      ORDER placed   21:04:23Z  sell 24 META @ 655.19 (plan=fade)
+21:04:23  DEBUG     Placed: sell 24 META @ 655.1900
+21:04:23  INFO      Fill: sold   8 INTC @ 24.3100 (fee=0.2917)
+21:04:23  INFO      FILL  sell 21:04:23Z  8 INTC @ 24.31
+21:04:23  DEBUG     Portfolio: net_worth=275626.00
+21:04:24  DEBUG     Ack: sell 24 META @ 655.1900
+Tick 1542987  rank=#?  net_worth=$275,477.55  realized_pnl=-1,834.38
+21:04:26  INFO      Fill: sold   6 GOOGL @ 167.6700 (fee=1.5090)
+21:04:26  INFO      FILL  sell 21:04:26Z  6 GOOGL @ 167.67
+21:04:26  DEBUG     Portfolio: net_worth=275304.46
+Tick 1542989  rank=#?  net_worth=$275,128.11  realized_pnl=-1,811.53
+21:04:29  INFO      Fill: sold   10 TSLA @ 235.3800 (fee=3.5307)
+21:04:29  INFO      FILL  sell 21:04:29Z  10 TSLA @ 235.38
+21:04:29  DEBUG     Portfolio: net_worth=275224.28
+21:04:29  INFO      Fill: sold   4 TSLA @ 235.3800 (fee=1.4123)
+21:04:29  INFO      FILL  sell 21:04:29Z  4 TSLA @ 235.38
+21:04:29  DEBUG     Portfolio: net_worth=275235.04
+21:04:29  INFO      Fill: sold   20 NFLX @ 541.7300 (fee=16.2519)
+21:04:29  INFO      FILL  sell 21:04:29Z  20 NFLX @ 541.73
+21:04:29  DEBUG     Portfolio: net_worth=275155.54
+21:04:30  INFO      Fill: sold   10 GOOGL @ 167.6700 (fee=2.5151)
+21:04:30  INFO      FILL  sell 21:04:30Z  10 GOOGL @ 167.67
+21:04:30  DEBUG     Portfolio: net_worth=275180.92
+Tick 1542991  rank=#?  net_worth=$275,232.54  realized_pnl=-5,205.17
+21:04:31  INFO      Fill: sold   8 GOOGL @ 167.6700 (fee=2.0120)
+21:04:31  INFO      FILL  sell 21:04:31Z  8 GOOGL @ 167.67
+21:04:31  DEBUG     Portfolio: net_worth=275130.10
+21:04:31  INFO      Fill: sold   22 META @ 655.1900 (fee=21.6213)
+21:04:31  INFO      FILL  sell 21:04:31Z  22 META @ 655.19
+21:04:31  DEBUG     Portfolio: net_worth=275282.24
+21:04:31  INFO      Fill: sold   4 NFLX @ 541.7300 (fee=3.2504)
+21:04:31  INFO      FILL  sell 21:04:31Z  4 NFLX @ 541.73
+21:04:31  DEBUG     Portfolio: net_worth=275291.32
+Tick 1542993  rank=#?  net_worth=$275,554.24  realized_pnl=-4,695.95
+21:04:34  INFO      ORDER placed   21:04:34Z  buy 10 NFLX @ 534.91 (plan=fade)
+21:04:34  DEBUG     Placed: buy 10 NFLX @ 534.9100
+21:04:34  DEBUG     Ack: buy 10 NFLX @ 534.9100
+21:04:35  INFO      Fill: sold   2 META @ 655.1900 (fee=1.9656)
+21:04:35  INFO      FILL  sell 21:04:35Z  2 META @ 655.19
+21:04:35  DEBUG     Portfolio: net_worth=275209.56
+Tick 1542995  rank=#?  net_worth=$275,324.35  realized_pnl=-4,601.01
+21:04:37  INFO      Session event: SSR_ON — NFLX is now under the short-sale rule — shorts must add liquidity above the bid
+Session: SSR_ON — NFLX is now under the short-sale rule — shorts must add 
+liquidity above the bid
+21:04:37  INFO      EVENT SSR_ON         21:04:37Z | NFLX is now under the short-sale rule — shorts must add liquidity above the bid | {"symbol":"NFLX"}
+Tick 1542997  rank=#?  net_worth=$275,313.79  realized_pnl=-4,601.01
+21:04:39  INFO      Fill: sold   3 AAPL @ 220.4300 (fee=0.9919)
+21:04:39  INFO      FILL  sell 21:04:39Z  3 AAPL @ 220.43
+21:04:39  DEBUG     Portfolio: net_worth=275226.00
+21:04:39  INFO      Fill: sold   20 AAPL @ 220.4300 (fee=6.6129)
+21:04:39  INFO      FILL  sell 21:04:39Z  20 AAPL @ 220.43
+21:04:39  DEBUG     Portfolio: net_worth=275323.78
+21:04:39  INFO      Fill: sold   6 AAPL @ 220.4300 (fee=1.9839)
+21:04:39  INFO      FILL  sell 21:04:39Z  6 AAPL @ 220.43
+21:04:39  DEBUG     Portfolio: net_worth=275353.09
+Tick 1542999  rank=#?  net_worth=$275,339.21  realized_pnl=-6,400.35
+Tick 1543002  rank=#?  net_worth=$275,512.66  realized_pnl=-6,400.35
+Tick 1543004  rank=#?  net_worth=$275,505.32  realized_pnl=-6,400.35
+21:04:47  INFO      Fill: bought 2 NFLX @ 534.9100 (fee=1.6047)
+21:04:47  INFO      FILL  buy  21:04:47Z  2 NFLX @ 534.91
+21:04:47  DEBUG     Portfolio: net_worth=275440.83
+21:04:48  INFO      ORDER placed   21:04:48Z  buy 24 MSFT @ 411.30 (plan=fade)
+21:04:48  DEBUG     Placed: buy 24 MSFT @ 411.3000
+21:04:48  DEBUG     Ack: buy 24 MSFT @ 411.3000
+21:04:48  INFO      Fill: bought 6 MSFT @ 410.0700 (fee=3.6906)
+21:04:48  INFO      FILL  buy  21:04:48Z  6 MSFT @ 410.07
+21:04:48  DEBUG     Portfolio: net_worth=275448.10
+21:04:48  INFO      Fill: bought 18 MSFT @ 410.1700 (fee=11.0746)
+21:04:48  INFO      FILL  buy  21:04:48Z  18 MSFT @ 410.17
+21:04:48  DEBUG     Portfolio: net_worth=275422.72
+21:04:48  INFO      ORDER placed   21:04:48Z  buy 24 NVDA @ 111.22 (plan=fade)
+21:04:48  DEBUG     Placed: buy 24 NVDA @ 111.2200
+21:04:48  DEBUG     Ack: buy 24 NVDA @ 111.2200
+21:04:48  INFO      Fill: bought 24 NVDA @ 110.8900 (fee=3.9920)
+21:04:48  INFO      FILL  buy  21:04:48Z  24 NVDA @ 110.89
+21:04:48  DEBUG     Portfolio: net_worth=275394.30
+Tick 1543006  rank=#?  net_worth=$275,427.29  realized_pnl=-6,400.35
+21:04:49  INFO      ORDER placed   21:04:49Z  buy 24 TSLA @ 233.50 (plan=fade)
+21:04:49  DEBUG     Placed: buy 24 TSLA @ 233.5000
+21:04:49  DEBUG     Ack: buy 24 TSLA @ 233.5000
+21:04:49  INFO      Fill: bought 2 TSLA @ 232.8000 (fee=0.6984)
+21:04:49  INFO      FILL  buy  21:04:49Z  2 TSLA @ 232.80
+21:04:49  DEBUG     Portfolio: net_worth=275392.30
+21:04:49  INFO      ORDER placed   21:04:49Z  buy 22 TSLA @ 233.91 (plan=fade)
+21:04:49  DEBUG     Placed: buy 22 TSLA @ 233.9100
+21:04:49  INFO      Fill: bought 10 TSLA @ 232.9100 (fee=3.4937)
+21:04:49  INFO      FILL  buy  21:04:49Z  10 TSLA @ 232.91
+21:04:49  DEBUG     Portfolio: net_worth=275402.01
+21:04:50  INFO      Fill: bought 12 TSLA @ 233.2100 (fee=4.1978)
+21:04:50  INFO      FILL  buy  21:04:50Z  12 TSLA @ 233.21
+21:04:50  DEBUG     Portfolio: net_worth=275387.51
+21:04:50  DEBUG     Ack: buy 22 TSLA @ 233.9100
+21:04:50  INFO      Fill: bought 20 TSLA @ 232.6900 (fee=6.9807)
+21:04:50  INFO      FILL  buy  21:04:50Z  20 TSLA @ 232.69
+21:04:50  DEBUG     Portfolio: net_worth=275373.77
+21:04:50  INFO      Fill: bought 2 TSLA @ 233.2100 (fee=0.6996)
+21:04:50  INFO      FILL  buy  21:04:50Z  2 TSLA @ 233.21
+21:04:50  DEBUG     Portfolio: net_worth=275371.64
+21:04:50  INFO      ORDER placed   21:04:50Z  buy 20 GOOGL @ 166.16 (plan=fade)
+21:04:50  DEBUG     Placed: buy 20 GOOGL @ 166.1600
+21:04:50  DEBUG     Ack: buy 20 GOOGL @ 166.1600
+21:04:50  INFO      Fill: bought 10 GOOGL @ 165.6600 (fee=2.4849)
+21:04:50  INFO      FILL  buy  21:04:50Z  10 GOOGL @ 165.66
+21:04:50  DEBUG     Portfolio: net_worth=275364.80
+21:04:50  INFO      Fill: bought 10 GOOGL @ 166.0200 (fee=2.4903)
+21:04:50  INFO      FILL  buy  21:04:50Z  10 GOOGL @ 166.02
+21:04:50  DEBUG     Portfolio: net_worth=275354.30
+21:04:50  INFO      ORDER placed   21:04:50Z  buy 4 GOOGL @ 166.82 (plan=fade)
+21:04:50  DEBUG     Placed: buy 4 GOOGL @ 166.8200
+21:04:50  DEBUG     Ack: buy 4 GOOGL @ 166.8200
+21:04:50  INFO      Fill: bought 4 GOOGL @ 166.3200 (fee=0.9979)
+21:04:50  INFO      FILL  buy  21:04:50Z  4 GOOGL @ 166.32
+21:04:50  DEBUG     Portfolio: net_worth=275376.95
+21:04:51  INFO      ORDER placed   21:04:51Z  buy 22 META @ 646.64 (plan=fade)
+21:04:51  DEBUG     Placed: buy 22 META @ 646.6400
+21:04:51  DEBUG     Ack: buy 22 META @ 646.6400
+21:04:51  INFO      Fill: bought 10 META @ 644.7100 (fee=9.6707)
+21:04:51  INFO      FILL  buy  21:04:51Z  10 META @ 644.71
+21:04:51  DEBUG     Portfolio: net_worth=275361.31
+21:04:51  INFO      Fill: bought 10 META @ 645.4100 (fee=9.6812)
+21:04:51  INFO      FILL  buy  21:04:51Z  10 META @ 645.41
+21:04:51  DEBUG     Portfolio: net_worth=275339.31
+21:04:51  INFO      ORDER placed   21:04:51Z  buy 2 META @ 647.94 (plan=fade)
+21:04:51  DEBUG     Placed: buy 2 META @ 647.9400
+Tick 1543008  rank=#?  net_worth=$275,331.55  realized_pnl=-6,400.35
+21:04:52  INFO      Fill: bought 2 META @ 645.7100 (fee=1.9371)
+21:04:52  INFO      FILL  buy  21:04:52Z  2 META @ 645.71
+21:04:52  DEBUG     Portfolio: net_worth=275334.45
+21:04:52  DEBUG     Ack: buy 2 META @ 647.9400
+21:04:52  INFO      Fill: bought 2 META @ 646.0000 (fee=1.9380)
+21:04:52  INFO      FILL  buy  21:04:52Z  2 META @ 646.00
+21:04:52  DEBUG     Portfolio: net_worth=275343.81
+21:04:52  INFO      ORDER placed   21:04:52Z  buy 22 NFLX @ 537.40 (plan=fade)
+21:04:52  DEBUG     Placed: buy 22 NFLX @ 537.4000
+21:04:52  DEBUG     Ack: buy 22 NFLX @ 537.4000
+21:04:52  INFO      Fill: bought 22 NFLX @ 535.6000 (fee=17.6748)
+21:04:52  INFO      FILL  buy  21:04:52Z  22 NFLX @ 535.60
+21:04:52  DEBUG     Portfolio: net_worth=275310.23
+21:04:52  INFO      ORDER placed   21:04:52Z  buy 24 INTC @ 23.92 (plan=fade)
+21:04:52  DEBUG     Placed: buy 24 INTC @ 23.9200
+21:04:52  DEBUG     Ack: buy 24 INTC @ 23.9200
+21:04:52  INFO      Fill: bought 10 INTC @ 23.8500 (fee=0.3578)
+21:04:52  INFO      FILL  buy  21:04:52Z  10 INTC @ 23.85
+21:04:52  DEBUG     Portfolio: net_worth=275307.19
+21:04:53  INFO      Fill: bought 14 INTC @ 23.8800 (fee=0.5015)
+21:04:53  INFO      FILL  buy  21:04:53Z  14 INTC @ 23.88
+21:04:53  DEBUG     Portfolio: net_worth=275302.61
+Tick 1543010  rank=#?  net_worth=$275,271.22  realized_pnl=-6,400.35
+Tick 1543012  rank=#?  net_worth=$275,291.50  realized_pnl=-6,400.35
+Tick 1543014  rank=#?  net_worth=$275,308.30  realized_pnl=-6,400.35
+Tick 1543016  rank=#?  net_worth=$275,325.97  realized_pnl=-6,400.35
+Tick 1543019  rank=#?  net_worth=$275,374.33  realized_pnl=-6,400.35
+Tick 1543021  rank=#?  net_worth=$275,398.45  realized_pnl=-6,400.35
+Tick 1543023  rank=#?  net_worth=$275,403.62  realized_pnl=-6,400.35
+Tick 1543025  rank=#?  net_worth=$275,420.78  realized_pnl=-6,400.35
+Tick 1543027  rank=#?  net_worth=$275,433.14  realized_pnl=-6,400.35
+Tick 1543038  rank=#?  net_worth=$275,462.50  realized_pnl=-6,400.35
+Tick 1543040  rank=#?  net_worth=$275,505.80  realized_pnl=-6,400.35
+Tick 1543042  rank=#?  net_worth=$275,487.93  realized_pnl=-6,400.35
+Tick 1543044  rank=#?  net_worth=$275,489.49  realized_pnl=-6,400.35
+Tick 1543047  rank=#?  net_worth=$275,508.03  realized_pnl=-6,400.35
+Tick 1543049  rank=#?  net_worth=$275,508.64  realized_pnl=-6,400.35
+Tick 1543051  rank=#?  net_worth=$275,524.56  realized_pnl=-6,400.35
+Tick 1543053  rank=#?  net_worth=$275,529.00  realized_pnl=-6,400.35
+21:05:47  INFO      Fill: bought 8 NFLX @ 534.9100 (fee=6.4189)
+21:05:47  INFO      FILL  buy  21:05:47Z  8 NFLX @ 534.91
+21:05:47  DEBUG     Portfolio: net_worth=275531.84
+Tick 1543055  rank=#?  net_worth=$275,426.55  realized_pnl=-6,400.35
+Tick 1543057  rank=#?  net_worth=$275,349.29  realized_pnl=-6,400.35
+Tick 1543059  rank=#?  net_worth=$275,337.80  realized_pnl=-6,400.35
+Tick 1543069  rank=#?  net_worth=$275,346.97  realized_pnl=-6,400.35
+Tick 1543071  rank=#?  net_worth=$275,384.91  realized_pnl=-6,400.35
+Tick 1543073  rank=#?  net_worth=$275,392.94  realized_pnl=-6,400.35
+Tick 1543075  rank=#?  net_worth=$275,396.65  realized_pnl=-6,400.35
+Tick 1543077  rank=#?  net_worth=$275,399.39  realized_pnl=-6,400.35
+Tick 1543080  rank=#?  net_worth=$275,401.95  realized_pnl=-6,400.35
+Tick 1543082  rank=#?  net_worth=$275,400.86  realized_pnl=-6,400.35
+Tick 1543084  rank=#?  net_worth=$275,404.08  realized_pnl=-6,400.35
+Tick 1543086  rank=#?  net_worth=$275,422.91  realized_pnl=-6,400.35
+Tick 1543088  rank=#?  net_worth=$275,435.50  realized_pnl=-6,400.35
+Tick 1543091  rank=#?  net_worth=$275,441.53  realized_pnl=-6,400.35
+Tick 1543093  rank=#?  net_worth=$275,447.64  realized_pnl=-6,400.35
+Tick 1543095  rank=#?  net_worth=$275,492.73  realized_pnl=-6,400.35
+Tick 1543097  rank=#?  net_worth=$275,478.37  realized_pnl=-6,400.35
+Tick 1543100  rank=#?  net_worth=$275,488.97  realized_pnl=-6,400.35
+Tick 1543102  rank=#?  net_worth=$275,493.78  realized_pnl=-6,400.35
+Tick 1543104  rank=#?  net_worth=$275,499.40  realized_pnl=-6,400.35
+Tick 1543106  rank=#?  net_worth=$275,551.59  realized_pnl=-6,400.35
+Tick 1543108  rank=#?  net_worth=$275,554.10  realized_pnl=-6,400.35
+Tick 1543110  rank=#?  net_worth=$275,557.08  realized_pnl=-6,400.35
+Tick 1543112  rank=#?  net_worth=$275,490.15  realized_pnl=-6,400.35
+Tick 1543114  rank=#?  net_worth=$275,479.37  realized_pnl=-6,400.35
+Tick 1543117  rank=#?  net_worth=$275,457.89  realized_pnl=-6,400.35
+Tick 1543119  rank=#?  net_worth=$275,432.16  realized_pnl=-6,400.35
+Tick 1543122  rank=#?  net_worth=$275,411.72  realized_pnl=-6,400.35
+Tick 1543124  rank=#?  net_worth=$275,366.87  realized_pnl=-6,400.35
+Tick 1543126  rank=#?  net_worth=$275,369.37  realized_pnl=-6,400.35
+Tick 1543128  rank=#?  net_worth=$275,360.68  realized_pnl=-6,400.35
+Tick 1543130  rank=#?  net_worth=$275,360.14  realized_pnl=-6,400.35
+Tick 1543132  rank=#?  net_worth=$275,368.15  realized_pnl=-6,400.35
+Tick 1543135  rank=#?  net_worth=$275,379.95  realized_pnl=-6,400.35
+Tick 1543137  rank=#?  net_worth=$275,380.78  realized_pnl=-6,400.35
+Tick 1543140  rank=#?  net_worth=$275,388.23  realized_pnl=-6,400.35
+Tick 1543142  rank=#?  net_worth=$275,409.36  realized_pnl=-6,400.35
+Tick 1543144  rank=#?  net_worth=$275,441.67  realized_pnl=-6,400.35
+Tick 1543146  rank=#?  net_worth=$275,431.93  realized_pnl=-6,400.35
+Tick 1543148  rank=#?  net_worth=$275,433.00  realized_pnl=-6,400.35
+Tick 1543150  rank=#?  net_worth=$275,434.30  realized_pnl=-6,400.35
+Tick 1543153  rank=#?  net_worth=$275,444.66  realized_pnl=-6,400.35
+Tick 1543155  rank=#?  net_worth=$275,452.21  realized_pnl=-6,400.35
+Tick 1543157  rank=#?  net_worth=$275,449.52  realized_pnl=-6,400.35
+Tick 1543160  rank=#?  net_worth=$275,478.84  realized_pnl=-6,400.35
+Tick 1543162  rank=#?  net_worth=$275,479.66  realized_pnl=-6,400.35
+Tick 1543164  rank=#?  net_worth=$275,472.57  realized_pnl=-6,400.35
+Tick 1543167  rank=#?  net_worth=$275,473.81  realized_pnl=-6,400.35
+Tick 1543169  rank=#?  net_worth=$275,474.63  realized_pnl=-6,400.35
+Tick 1543171  rank=#?  net_worth=$275,496.34  realized_pnl=-6,400.35
+Tick 1543174  rank=#?  net_worth=$275,476.46  realized_pnl=-6,400.35
+21:08:18  INFO      Session event: UPGRADE_PURCHASED — STT_11 bought Prime brokerage terms for $40,000 — margin haircut 0.50 → 0.65, cheaper carry on borrowed cash
+Session: UPGRADE_PURCHASED — STT_11 bought Prime brokerage terms for $40,000 — 
+margin haircut 0.50 → 0.65, cheaper carry on borrowed cash
+21:08:18  INFO      EVENT UPGRADE_PURCHASED 21:08:18Z | STT_11 bought Prime brokerage terms for $40,000 — margin haircut 0.50 → 0.65, cheaper carry on borrowed cash | {"team":"STT_11","upgrade":"margin_plus","cost":40000.0,"split":{"stt_11_broker_1":15123.92,"stt_11_broker_2":6305.41,"stt_11_trader_1":6429.84,"stt_11_trader_2":6045.82,"stt_11_trader_3":6095.01},"effect":"margin haircut 0.50 \u2192 0.65, cheaper carry on borrowed cash"}
+Tick 1543176  rank=#?  net_worth=$275,477.53  realized_pnl=-6,400.35
+Tick 1543176  rank=#?  net_worth=$275,477.53  realized_pnl=-6,400.35
+Tick 1543179  rank=#?  net_worth=$275,482.84  realized_pnl=-6,400.35
+Tick 1543181  rank=#?  net_worth=$275,489.99  realized_pnl=-6,400.35
+Tick 1543183  rank=#?  net_worth=$275,487.72  realized_pnl=-6,400.35
+Tick 1543185  rank=#?  net_worth=$275,490.38  realized_pnl=-6,400.35
+Tick 1543187  rank=#?  net_worth=$275,509.59  realized_pnl=-6,400.35
+Tick 1543189  rank=#?  net_worth=$275,510.42  realized_pnl=-6,400.35
+Tick 1543191  rank=#?  net_worth=$275,503.66  realized_pnl=-6,400.35
+Tick 1543194  rank=#?  net_worth=$275,512.34  realized_pnl=-6,400.35
+Tick 1543197  rank=#?  net_worth=$275,519.58  realized_pnl=-6,400.35
+Tick 1543199  rank=#?  net_worth=$275,538.73  realized_pnl=-6,400.35
+Tick 1543201  rank=#?  net_worth=$275,524.65  realized_pnl=-6,400.35
+Tick 1543203  rank=#?  net_worth=$275,550.44  realized_pnl=-6,400.35
+Tick 1543205  rank=#?  net_worth=$275,547.11  realized_pnl=-6,400.35
+Tick 1543207  rank=#?  net_worth=$275,548.89  realized_pnl=-6,400.35
+Tick 1543210  rank=#?  net_worth=$275,549.89  realized_pnl=-6,400.35
+Tick 1543212  rank=#?  net_worth=$275,550.72  realized_pnl=-6,400.35
+Tick 1543214  rank=#?  net_worth=$275,551.54  realized_pnl=-6,400.35
+Tick 1543217  rank=#?  net_worth=$275,552.78  realized_pnl=-6,400.35
+Tick 1543219  rank=#?  net_worth=$275,553.61  realized_pnl=-6,400.35
+Tick 1543221  rank=#?  net_worth=$275,559.24  realized_pnl=-6,400.35
+Tick 1543223  rank=#?  net_worth=$275,564.38  realized_pnl=-6,400.35
+Tick 1543225  rank=#?  net_worth=$275,564.99  realized_pnl=-6,400.35
+Tick 1543227  rank=#?  net_worth=$275,565.81  realized_pnl=-6,400.35
+Tick 1543229  rank=#?  net_worth=$275,568.48  realized_pnl=-6,400.35
+Tick 1543231  rank=#?  net_worth=$275,569.79  realized_pnl=-6,400.35
+Tick 1543233  rank=#?  net_worth=$275,582.37  realized_pnl=-6,400.35
+Tick 1543235  rank=#?  net_worth=$275,583.20  realized_pnl=-6,400.35
+Tick 1543237  rank=#?  net_worth=$275,584.03  realized_pnl=-6,400.35
+Tick 1543240  rank=#?  net_worth=$275,588.15  realized_pnl=-6,400.35
+Tick 1543242  rank=#?  net_worth=$275,593.45  realized_pnl=-6,400.35
+Tick 1543244  rank=#?  net_worth=$275,593.80  realized_pnl=-6,400.35
+Tick 1543246  rank=#?  net_worth=$275,614.30  realized_pnl=-6,400.35
+Tick 1543248  rank=#?  net_worth=$275,619.69  realized_pnl=-6,400.35
+Tick 1543250  rank=#?  net_worth=$275,621.24  realized_pnl=-6,400.35
+Tick 1543252  rank=#?  net_worth=$275,622.06  realized_pnl=-6,400.35
+Tick 1543254  rank=#?  net_worth=$275,622.89  realized_pnl=-6,400.35
+Tick 1543256  rank=#?  net_worth=$275,623.72  realized_pnl=-6,400.35
+Tick 1543259  rank=#?  net_worth=$275,624.96  realized_pnl=-6,400.35
+Tick 1543262  rank=#?  net_worth=$275,626.44  realized_pnl=-6,400.35
+Tick 1543264  rank=#?  net_worth=$275,628.46  realized_pnl=-6,400.35
+Tick 1543266  rank=#?  net_worth=$275,629.29  realized_pnl=-6,400.35
+Tick 1543269  rank=#?  net_worth=$275,632.45  realized_pnl=-6,400.35
+Tick 1543271  rank=#?  net_worth=$275,644.31  realized_pnl=-6,400.35
+Tick 1543273  rank=#?  net_worth=$275,645.62  realized_pnl=-6,400.35
+Tick 1543275  rank=#?  net_worth=$275,646.45  realized_pnl=-6,400.35
+Tick 1543277  rank=#?  net_worth=$275,651.59  realized_pnl=-6,400.35
+Tick 1543279  rank=#?  net_worth=$275,652.42  realized_pnl=-6,400.35
+Tick 1543282  rank=#?  net_worth=$275,660.38  realized_pnl=-6,400.35
+Tick 1543284  rank=#?  net_worth=$275,662.64  realized_pnl=-6,400.35
+Tick 1543286  rank=#?  net_worth=$275,664.11  realized_pnl=-6,400.35
+Tick 1543289  rank=#?  net_worth=$275,677.19  realized_pnl=-6,400.35
+Tick 1543291  rank=#?  net_worth=$275,682.82  realized_pnl=-6,400.35
+Tick 1543293  rank=#?  net_worth=$275,683.64  realized_pnl=-6,400.35
+Tick 1543295  rank=#?  net_worth=$275,685.43  realized_pnl=-6,400.35
+Tick 1543298  rank=#?  net_worth=$275,686.67  realized_pnl=-6,400.35
+Tick 1543300  rank=#?  net_worth=$275,687.50  realized_pnl=-6,400.35
+Tick 1543302  rank=#?  net_worth=$275,688.32  realized_pnl=-6,400.35
+Tick 1543304  rank=#?  net_worth=$275,689.15  realized_pnl=-6,400.35
+Tick 1543306  rank=#?  net_worth=$275,698.14  realized_pnl=-6,400.35
+Tick 1543309  rank=#?  net_worth=$275,699.37  realized_pnl=-6,400.35
+Tick 1543311  rank=#?  net_worth=$275,701.40  realized_pnl=-6,400.35
+Tick 1543313  rank=#?  net_worth=$275,702.23  realized_pnl=-6,400.35
+Tick 1543315  rank=#?  net_worth=$275,711.81  realized_pnl=-6,400.35
+Tick 1543317  rank=#?  net_worth=$275,714.32  realized_pnl=-6,400.35
+Tick 1543319  rank=#?  net_worth=$275,714.91  realized_pnl=-6,400.35
+Tick 1543326  rank=#?  net_worth=$275,718.76  realized_pnl=-6,400.35
+Tick 1543328  rank=#?  net_worth=$275,727.51  realized_pnl=-6,400.35
+Tick 1543330  rank=#?  net_worth=$275,727.13  realized_pnl=-6,400.35
+Tick 1543333  rank=#?  net_worth=$275,738.61  realized_pnl=-6,400.35
+Tick 1543335  rank=#?  net_worth=$275,744.00  realized_pnl=-6,400.35
+Tick 1543337  rank=#?  net_worth=$275,747.71  realized_pnl=-6,400.35
+Tick 1543340  rank=#?  net_worth=$275,747.50  realized_pnl=-6,400.35
+Tick 1543342  rank=#?  net_worth=$275,748.57  realized_pnl=-6,400.35
+Tick 1543345  rank=#?  net_worth=$275,749.81  realized_pnl=-6,400.35
+Tick 1543347  rank=#?  net_worth=$275,749.44  realized_pnl=-6,400.35
+Tick 1543349  rank=#?  net_worth=$275,750.26  realized_pnl=-6,400.35
+Tick 1543351  rank=#?  net_worth=$275,754.93  realized_pnl=-6,400.35
+Tick 1543353  rank=#?  net_worth=$275,753.36  realized_pnl=-6,400.35
+Tick 1543364  rank=#?  net_worth=$275,756.46  realized_pnl=-6,400.35
+Tick 1543366  rank=#?  net_worth=$275,754.89  realized_pnl=-6,400.35
+Tick 1543368  rank=#?  net_worth=$275,755.00  realized_pnl=-6,400.35
+Tick 1543370  rank=#?  net_worth=$275,741.18  realized_pnl=-6,400.35
+Tick 1543373  rank=#?  net_worth=$275,742.42  realized_pnl=-6,400.35
+Tick 1543383  rank=#?  net_worth=$275,766.31  realized_pnl=-6,400.35
+Tick 1543385  rank=#?  net_worth=$275,776.74  realized_pnl=-6,400.35
+Tick 1543387  rank=#?  net_worth=$275,777.57  realized_pnl=-6,400.35
+Tick 1543390  rank=#?  net_worth=$275,779.05  realized_pnl=-6,400.35
+Tick 1543392  rank=#?  net_worth=$275,779.87  realized_pnl=-6,400.35
+Tick 1543394  rank=#?  net_worth=$275,780.70  realized_pnl=-6,400.35
+Tick 1543397  rank=#?  net_worth=$275,793.70  realized_pnl=-6,400.35
+Tick 1543399  rank=#?  net_worth=$275,794.05  realized_pnl=-6,400.35
+Tick 1543401  rank=#?  net_worth=$275,805.19  realized_pnl=-6,400.35
+Tick 1543404  rank=#?  net_worth=$275,807.87  realized_pnl=-6,400.35
+Tick 1543406  rank=#?  net_worth=$275,815.18  realized_pnl=-6,400.35
+Tick 1543408  rank=#?  net_worth=$275,823.21  realized_pnl=-6,400.35
+Tick 1543410  rank=#?  net_worth=$275,824.95  realized_pnl=-6,400.35
+Tick 1543412  rank=#?  net_worth=$275,831.30  realized_pnl=-6,400.35
+Tick 1543414  rank=#?  net_worth=$275,842.69  realized_pnl=-6,400.35
+Tick 1543416  rank=#?  net_worth=$275,845.67  realized_pnl=-6,400.35
+Tick 1543418  rank=#?  net_worth=$275,851.06  realized_pnl=-6,400.35
+Tick 1543420  rank=#?  net_worth=$275,854.05  realized_pnl=-6,400.35
+Tick 1543423  rank=#?  net_worth=$275,855.29  realized_pnl=-6,400.35
+Tick 1543425  rank=#?  net_worth=$275,856.11  realized_pnl=-6,400.35
+Tick 1543427  rank=#?  net_worth=$275,856.94  realized_pnl=-6,400.35
+Tick 1543430  rank=#?  net_worth=$275,880.58  realized_pnl=-6,400.35
+Tick 1543432  rank=#?  net_worth=$275,881.41  realized_pnl=-6,400.35
+Tick 1543434  rank=#?  net_worth=$275,882.47  realized_pnl=-6,400.35
+Tick 1543436  rank=#?  net_worth=$275,881.14  realized_pnl=-6,400.35
+Tick 1543438  rank=#?  net_worth=$275,884.85  realized_pnl=-6,400.35
+Tick 1543440  rank=#?  net_worth=$275,885.67  realized_pnl=-6,400.35
+Tick 1543442  rank=#?  net_worth=$275,883.62  realized_pnl=-6,400.35
+Tick 1543445  rank=#?  net_worth=$275,893.26  realized_pnl=-6,400.35
+Tick 1543447  rank=#?  net_worth=$275,891.93  realized_pnl=-6,400.35
+Tick 1543449  rank=#?  net_worth=$275,892.75  realized_pnl=-6,400.35
+Tick 1543452  rank=#?  net_worth=$275,893.99  realized_pnl=-6,400.35
+Tick 1543454  rank=#?  net_worth=$275,897.34  realized_pnl=-6,400.35
+Tick 1543456  rank=#?  net_worth=$275,899.85  realized_pnl=-6,400.35
+Tick 1543458  rank=#?  net_worth=$275,901.87  realized_pnl=-6,400.35
+Tick 1543461  rank=#?  net_worth=$275,906.71  realized_pnl=-6,400.35
+Tick 1543463  rank=#?  net_worth=$275,907.54  realized_pnl=-6,400.35
+Tick 1543465  rank=#?  net_worth=$275,911.73  realized_pnl=-6,400.35
+Tick 1543467  rank=#?  net_worth=$275,915.91  realized_pnl=-6,400.35
+Tick 1543469  rank=#?  net_worth=$275,916.74  realized_pnl=-6,400.35
+Tick 1543472  rank=#?  net_worth=$275,926.86  realized_pnl=-6,400.35
+Tick 1543474  rank=#?  net_worth=$275,931.29  realized_pnl=-6,400.35
+Tick 1543476  rank=#?  net_worth=$275,932.59  realized_pnl=-6,400.35
+Tick 1543479  rank=#?  net_worth=$275,933.83  realized_pnl=-6,400.35
+Tick 1543481  rank=#?  net_worth=$275,934.66  realized_pnl=-6,400.35
+Tick 1543483  rank=#?  net_worth=$275,935.49  realized_pnl=-6,400.35
+Tick 1543486  rank=#?  net_worth=$275,936.73  realized_pnl=-6,400.35
+Tick 1543488  rank=#?  net_worth=$275,937.55  realized_pnl=-6,400.35
+Tick 1543490  rank=#?  net_worth=$275,944.86  realized_pnl=-6,400.35
+Tick 1543493  rank=#?  net_worth=$275,952.10  realized_pnl=-6,400.35
+Tick 1543495  rank=#?  net_worth=$275,952.69  realized_pnl=-6,400.35
+Tick 1543499  rank=#?  net_worth=$275,951.12  realized_pnl=-6,400.35
+Tick 1543501  rank=#?  net_worth=$275,951.95  realized_pnl=-6,400.35
+Tick 1543503  rank=#?  net_worth=$275,953.73  realized_pnl=-6,400.35
+Tick 1543505  rank=#?  net_worth=$275,954.56  realized_pnl=-6,400.35
+Tick 1543507  rank=#?  net_worth=$275,962.11  realized_pnl=-6,400.35
+Tick 1543509  rank=#?  net_worth=$275,963.89  realized_pnl=-6,400.35
+Tick 1543511  rank=#?  net_worth=$275,965.36  realized_pnl=-6,400.35
+Tick 1543513  rank=#?  net_worth=$275,966.19  realized_pnl=-6,400.35
+Tick 1543515  rank=#?  net_worth=$275,973.49  realized_pnl=-6,400.35
+Tick 1543518  rank=#?  net_worth=$275,974.73  realized_pnl=-6,400.35
+Tick 1543520  rank=#?  net_worth=$275,981.32  realized_pnl=-6,400.35
+Tick 1543522  rank=#?  net_worth=$275,982.15  realized_pnl=-6,400.35
+Tick 1543525  rank=#?  net_worth=$275,988.51  realized_pnl=-6,400.35
+Tick 1543527  rank=#?  net_worth=$275,989.33  realized_pnl=-6,400.35
+Tick 1543529  rank=#?  net_worth=$275,990.16  realized_pnl=-6,400.35
+Tick 1543532  rank=#?  net_worth=$275,997.40  realized_pnl=-6,400.35
+Tick 1543534  rank=#?  net_worth=$275,997.51  realized_pnl=-6,400.35
+Tick 1543536  rank=#?  net_worth=$275,997.86  realized_pnl=-6,400.35
+Tick 1543539  rank=#?  net_worth=$276,000.94  realized_pnl=-6,400.35
+Tick 1543541  rank=#?  net_worth=$276,002.00  realized_pnl=-6,400.35
+Tick 1543543  rank=#?  net_worth=$276,003.31  realized_pnl=-6,400.35
+Tick 1543545  rank=#?  net_worth=$276,004.14  realized_pnl=-6,400.35
+Tick 1543548  rank=#?  net_worth=$276,005.38  realized_pnl=-6,400.35
+Tick 1543550  rank=#?  net_worth=$276,011.48  realized_pnl=-6,400.35
+Tick 1543552  rank=#?  net_worth=$276,015.43  realized_pnl=-6,400.35
+Tick 1543554  rank=#?  net_worth=$276,016.26  realized_pnl=-6,400.35
+Tick 1543556  rank=#?  net_worth=$276,020.68  realized_pnl=-6,400.35
+Tick 1543559  rank=#?  net_worth=$276,021.92  realized_pnl=-6,400.35
+Tick 1543561  rank=#?  net_worth=$276,022.75  realized_pnl=-6,400.35
+Tick 1543563  rank=#?  net_worth=$276,023.58  realized_pnl=-6,400.35
+Tick 1543567  rank=#?  net_worth=$276,025.23  realized_pnl=-6,400.35
+Tick 1543576  rank=#?  net_worth=$276,030.15  realized_pnl=-6,400.35
+Tick 1543578  rank=#?  net_worth=$276,030.26  realized_pnl=-6,400.35
+Tick 1543580  rank=#?  net_worth=$276,031.81  realized_pnl=-6,400.35
+Tick 1543582  rank=#?  net_worth=$276,034.93  realized_pnl=-6,400.35
+Tick 1543584  rank=#?  net_worth=$276,035.04  realized_pnl=-6,400.35
+Tick 1543586  rank=#?  net_worth=$276,035.63  realized_pnl=-6,400.35
+Tick 1543588  rank=#?  net_worth=$276,040.05  realized_pnl=-6,400.35
+Tick 1543590  rank=#?  net_worth=$276,037.76  realized_pnl=-6,400.35
+Tick 1543593  rank=#?  net_worth=$276,034.92  realized_pnl=-6,400.35
+Tick 1543595  rank=#?  net_worth=$276,035.75  realized_pnl=-6,400.35
+Tick 1543597  rank=#?  net_worth=$276,036.57  realized_pnl=-6,400.35
+Tick 1543599  rank=#?  net_worth=$276,042.44  realized_pnl=-6,400.35
+Tick 1543601  rank=#?  net_worth=$276,045.79  realized_pnl=-6,400.35
+Tick 1543603  rank=#?  net_worth=$276,044.69  realized_pnl=-6,400.35
+Tick 1543605  rank=#?  net_worth=$276,045.52  realized_pnl=-6,400.35
+Tick 1543607  rank=#?  net_worth=$276,046.35  realized_pnl=-6,400.35
+Tick 1543609  rank=#?  net_worth=$276,047.18  realized_pnl=-6,400.35
+Tick 1543611  rank=#?  net_worth=$276,048.00  realized_pnl=-6,400.35
+Tick 1543613  rank=#?  net_worth=$276,048.83  realized_pnl=-6,400.35
+Tick 1543615  rank=#?  net_worth=$276,048.70  realized_pnl=-6,400.35
+Tick 1543618  rank=#?  net_worth=$276,049.94  realized_pnl=-6,400.35
+Tick 1543620  rank=#?  net_worth=$276,058.12  realized_pnl=-6,400.35
+Tick 1543622  rank=#?  net_worth=$276,064.67  realized_pnl=-6,400.35
+Tick 1543624  rank=#?  net_worth=$276,057.86  realized_pnl=-6,400.35
+Tick 1543627  rank=#?  net_worth=$276,059.10  realized_pnl=-6,400.35
+Tick 1543629  rank=#?  net_worth=$276,059.92  realized_pnl=-6,400.35
+Tick 1543631  rank=#?  net_worth=$276,048.51  realized_pnl=-6,400.35
+Tick 1543635  rank=#?  net_worth=$276,052.41  realized_pnl=-6,400.35
+Tick 1543637  rank=#?  net_worth=$276,053.23  realized_pnl=-6,400.35
+Tick 1543640  rank=#?  net_worth=$276,058.07  realized_pnl=-6,400.35
+Tick 1543642  rank=#?  net_worth=$276,060.10  realized_pnl=-6,400.35
+Tick 1543644  rank=#?  net_worth=$276,060.93  realized_pnl=-6,400.35
+Tick 1543646  rank=#?  net_worth=$276,061.75  realized_pnl=-6,400.35
+Tick 1543649  rank=#?  net_worth=$276,062.99  realized_pnl=-6,400.35
+Tick 1543651  rank=#?  net_worth=$276,063.82  realized_pnl=-6,400.35
+Tick 1543653  rank=#?  net_worth=$276,060.33  realized_pnl=-6,400.35
+Tick 1543656  rank=#?  net_worth=$276,061.57  realized_pnl=-6,400.35
+Tick 1543658  rank=#?  net_worth=$276,069.92  realized_pnl=-6,400.35
+Tick 1543661  rank=#?  net_worth=$276,081.74  realized_pnl=-6,400.35
+Tick 1543663  rank=#?  net_worth=$276,082.56  realized_pnl=-6,400.35
+Tick 1543665  rank=#?  net_worth=$276,080.75  realized_pnl=-6,400.35
+Tick 1543667  rank=#?  net_worth=$276,081.58  realized_pnl=-6,400.35
+Tick 1543669  rank=#?  net_worth=$276,083.68  realized_pnl=-6,400.35
+Tick 1543672  rank=#?  net_worth=$276,082.76  realized_pnl=-6,400.35
+Tick 1543674  rank=#?  net_worth=$276,076.15  realized_pnl=-6,400.35
+Tick 1543685  rank=#?  net_worth=$276,090.78  realized_pnl=-6,400.35
+Tick 1543687  rank=#?  net_worth=$276,091.85  realized_pnl=-6,400.35
+Tick 1543689  rank=#?  net_worth=$276,092.67  realized_pnl=-6,400.35
+Tick 1543691  rank=#?  net_worth=$276,093.50  realized_pnl=-6,400.35
+Tick 1543694  rank=#?  net_worth=$276,094.10  realized_pnl=-6,400.35
+Tick 1543696  rank=#?  net_worth=$276,094.93  realized_pnl=-6,400.35
+Tick 1543698  rank=#?  net_worth=$276,093.12  realized_pnl=-6,400.35
+Tick 1543701  rank=#?  net_worth=$276,093.40  realized_pnl=-6,400.35
+Tick 1543703  rank=#?  net_worth=$276,094.22  realized_pnl=-6,400.35
+Tick 1543706  rank=#?  net_worth=$276,093.06  realized_pnl=-6,400.35
+Tick 1543708  rank=#?  net_worth=$276,086.07  realized_pnl=-6,400.35
+Tick 1543711  rank=#?  net_worth=$276,095.13  realized_pnl=-6,400.35
+Tick 1543713  rank=#?  net_worth=$276,095.88  realized_pnl=-6,400.35
+Tick 1543715  rank=#?  net_worth=$276,096.71  realized_pnl=-6,400.35
+Tick 1543717  rank=#?  net_worth=$276,103.77  realized_pnl=-6,400.35
+Tick 1543719  rank=#?  net_worth=$276,100.76  realized_pnl=-6,400.35
+Tick 1543721  rank=#?  net_worth=$276,094.63  realized_pnl=-6,400.35
+Tick 1543723  rank=#?  net_worth=$276,101.53  realized_pnl=-6,400.35
+Tick 1543725  rank=#?  net_worth=$276,102.36  realized_pnl=-6,400.35
+Tick 1543727  rank=#?  net_worth=$276,111.11  realized_pnl=-6,400.35
+Tick 1543729  rank=#?  net_worth=$276,114.18  realized_pnl=-6,400.35
+Tick 1543731  rank=#?  net_worth=$276,115.48  realized_pnl=-6,400.35
+Tick 1543733  rank=#?  net_worth=$276,106.47  realized_pnl=-6,400.35
+Tick 1543736  rank=#?  net_worth=$276,100.43  realized_pnl=-6,400.35
+Tick 1543738  rank=#?  net_worth=$276,101.26  realized_pnl=-6,400.35
+Tick 1543740  rank=#?  net_worth=$276,094.17  realized_pnl=-6,400.35
+Tick 1543742  rank=#?  net_worth=$276,095.47  realized_pnl=-6,400.35
+Tick 1543744  rank=#?  net_worth=$276,095.10  realized_pnl=-6,400.35
+Tick 1543747  rank=#?  net_worth=$276,096.34  realized_pnl=-6,400.35
+Tick 1543749  rank=#?  net_worth=$276,106.37  realized_pnl=-6,400.35
+Tick 1543751  rank=#?  net_worth=$276,078.63  realized_pnl=-6,400.35
+Tick 1543761  rank=#?  net_worth=$276,080.61  realized_pnl=-6,400.35
+Tick 1543763  rank=#?  net_worth=$276,076.88  realized_pnl=-6,400.35
+Tick 1543765  rank=#?  net_worth=$276,075.06  realized_pnl=-6,400.35
+Tick 1543767  rank=#?  net_worth=$275,940.93  realized_pnl=-6,400.35
+Tick 1543769  rank=#?  net_worth=$276,050.24  realized_pnl=-6,400.35
+Tick 1543771  rank=#?  net_worth=$276,051.07  realized_pnl=-6,400.35
+Tick 1543773  rank=#?  net_worth=$276,061.97  realized_pnl=-6,400.35
+Tick 1543775  rank=#?  net_worth=$276,060.24  realized_pnl=-6,400.35
+Tick 1543778  rank=#?  net_worth=$276,061.48  realized_pnl=-6,400.35
+Tick 1543780  rank=#?  net_worth=$276,062.31  realized_pnl=-6,400.35
+Tick 1543783  rank=#?  net_worth=$276,063.55  realized_pnl=-6,400.35
+Tick 1543785  rank=#?  net_worth=$276,063.42  realized_pnl=-6,400.35
+Tick 1543788  rank=#?  net_worth=$276,059.38  realized_pnl=-6,400.35
+Tick 1543790  rank=#?  net_worth=$276,058.82  realized_pnl=-6,400.35
+Tick 1543792  rank=#?  net_worth=$276,059.65  realized_pnl=-6,400.35
+Tick 1543794  rank=#?  net_worth=$276,061.86  realized_pnl=-6,400.35
+Tick 1543797  rank=#?  net_worth=$276,053.50  realized_pnl=-6,400.35
+Tick 1543799  rank=#?  net_worth=$276,053.61  realized_pnl=-6,400.35
+Tick 1543801  rank=#?  net_worth=$276,053.23  realized_pnl=-6,400.35
+Tick 1543803  rank=#?  net_worth=$276,056.36  realized_pnl=-6,400.35
+Tick 1543805  rank=#?  net_worth=$276,057.19  realized_pnl=-6,400.35
+Tick 1543808  rank=#?  net_worth=$276,057.71  realized_pnl=-6,400.35
+Tick 1543810  rank=#?  net_worth=$276,058.32  realized_pnl=-6,400.35
+Tick 1543812  rank=#?  net_worth=$276,066.10  realized_pnl=-6,400.35
+Tick 1543814  rank=#?  net_worth=$276,066.93  realized_pnl=-6,400.35
+Tick 1543824  rank=#?  net_worth=$276,062.03  realized_pnl=-6,400.35
+Tick 1543826  rank=#?  net_worth=$276,062.86  realized_pnl=-6,400.35
+Tick 1543828  rank=#?  net_worth=$276,063.68  realized_pnl=-6,400.35
+Tick 1543830  rank=#?  net_worth=$276,060.91  realized_pnl=-6,400.35
+Tick 1543832  rank=#?  net_worth=$276,053.58  realized_pnl=-6,400.35
+Tick 1543834  rank=#?  net_worth=$276,058.00  realized_pnl=-6,400.35
+Tick 1543837  rank=#?  net_worth=$276,057.41  realized_pnl=-6,400.35
+Tick 1543839  rank=#?  net_worth=$276,063.99  realized_pnl=-6,400.35
+Tick 1543841  rank=#?  net_worth=$276,079.54  realized_pnl=-6,400.35
+Tick 1543843  rank=#?  net_worth=$276,080.37  realized_pnl=-6,400.35
+Tick 1543846  rank=#?  net_worth=$276,077.53  realized_pnl=-6,400.35
+Tick 1543848  rank=#?  net_worth=$276,078.36  realized_pnl=-6,400.35
+Tick 1543850  rank=#?  net_worth=$276,079.18  realized_pnl=-6,400.35
+Tick 1543852  rank=#?  net_worth=$276,078.09  realized_pnl=-6,400.35
+Tick 1543854  rank=#?  net_worth=$276,077.72  realized_pnl=-6,400.35
+Tick 1543856  rank=#?  net_worth=$276,074.38  realized_pnl=-6,400.35
+Tick 1543859  rank=#?  net_worth=$276,058.99  realized_pnl=-6,400.35
+Tick 1543861  rank=#?  net_worth=$276,062.21  realized_pnl=-6,400.35
+Tick 1543863  rank=#?  net_worth=$276,063.04  realized_pnl=-6,400.35
+Tick 1543865  rank=#?  net_worth=$276,061.95  realized_pnl=-6,400.35
+Tick 1543868  rank=#?  net_worth=$276,063.43  realized_pnl=-6,400.35
+Tick 1543870  rank=#?  net_worth=$276,064.26  realized_pnl=-6,400.35
+Tick 1543872  rank=#?  net_worth=$276,065.08  realized_pnl=-6,400.35
+Tick 1543875  rank=#?  net_worth=$276,066.32  realized_pnl=-6,400.35
+Tick 1543877  rank=#?  net_worth=$276,067.15  realized_pnl=-6,400.35
+Tick 1543879  rank=#?  net_worth=$276,062.22  realized_pnl=-6,400.35
+Tick 1543882  rank=#?  net_worth=$276,063.46  realized_pnl=-6,400.35
+Tick 1543884  rank=#?  net_worth=$276,064.29  realized_pnl=-6,400.35
+Tick 1543886  rank=#?  net_worth=$276,075.24  realized_pnl=-6,400.35
+Tick 1543888  rank=#?  net_worth=$276,076.30  realized_pnl=-6,400.35
+Tick 1543890  rank=#?  net_worth=$276,076.65  realized_pnl=-6,400.35
+Tick 1543892  rank=#?  net_worth=$276,077.48  realized_pnl=-6,400.35
+Tick 1543895  rank=#?  net_worth=$276,078.72  realized_pnl=-6,400.35
+Tick 1543897  rank=#?  net_worth=$276,079.55  realized_pnl=-6,400.35
+Tick 1543899  rank=#?  net_worth=$276,074.13  realized_pnl=-6,400.35
+Tick 1543902  rank=#?  net_worth=$276,071.53  realized_pnl=-6,400.35
+Tick 1543904  rank=#?  net_worth=$276,061.80  realized_pnl=-6,400.35
+Tick 1543908  rank=#?  net_worth=$276,069.22  realized_pnl=-6,400.35
+Tick 1543910  rank=#?  net_worth=$276,071.96  realized_pnl=-6,400.35
+Tick 1543912  rank=#?  net_worth=$276,072.79  realized_pnl=-6,400.35
+Tick 1543914  rank=#?  net_worth=$276,073.62  realized_pnl=-6,400.35
+Tick 1543916  rank=#?  net_worth=$276,074.45  realized_pnl=-6,400.35
+Tick 1543919  rank=#?  net_worth=$276,075.69  realized_pnl=-6,400.35
+Tick 1543921  rank=#?  net_worth=$276,076.51  realized_pnl=-6,400.35
+Tick 1543923  rank=#?  net_worth=$276,074.70  realized_pnl=-6,400.35
+Tick 1543925  rank=#?  net_worth=$276,068.09  realized_pnl=-6,400.35
+Tick 1543928  rank=#?  net_worth=$276,069.57  realized_pnl=-6,400.35
+Tick 1543930  rank=#?  net_worth=$276,070.40  realized_pnl=-6,400.35
+Tick 1543932  rank=#?  net_worth=$276,071.69  realized_pnl=-6,400.35
+Tick 1543936  rank=#?  net_worth=$276,073.34  realized_pnl=-6,400.35
+Tick 1543938  rank=#?  net_worth=$276,074.17  realized_pnl=-6,400.35
+Tick 1543940  rank=#?  net_worth=$276,079.08  realized_pnl=-6,400.35
+Tick 1543942  rank=#?  net_worth=$276,079.90  realized_pnl=-6,400.35
+Tick 1543945  rank=#?  net_worth=$276,078.02  realized_pnl=-6,400.35
+Tick 1543947  rank=#?  net_worth=$276,077.17  realized_pnl=-6,400.35
+Tick 1543949  rank=#?  net_worth=$276,071.28  realized_pnl=-6,400.35
+Tick 1543951  rank=#?  net_worth=$276,076.91  realized_pnl=-6,400.35
+Tick 1543953  rank=#?  net_worth=$276,083.25  realized_pnl=-6,400.35
+Tick 1543956  rank=#?  net_worth=$276,079.70  realized_pnl=-6,400.35
+Tick 1543958  rank=#?  net_worth=$276,080.76  realized_pnl=-6,400.35
+Tick 1543960  rank=#?  net_worth=$276,081.59  realized_pnl=-6,400.35
+Tick 1543962  rank=#?  net_worth=$276,082.42  realized_pnl=-6,400.35
+Tick 1543965  rank=#?  net_worth=$276,083.66  realized_pnl=-6,400.35
+Tick 1543967  rank=#?  net_worth=$276,084.49  realized_pnl=-6,400.35
+Tick 1543969  rank=#?  net_worth=$276,083.39  realized_pnl=-6,400.35
+Tick 1543980  rank=#?  net_worth=$276,096.79  realized_pnl=-6,400.35
+Tick 1543982  rank=#?  net_worth=$276,097.61  realized_pnl=-6,400.35
+Tick 1543984  rank=#?  net_worth=$276,098.44  realized_pnl=-6,400.35
+Tick 1543987  rank=#?  net_worth=$276,099.68  realized_pnl=-6,400.35
+Tick 1543989  rank=#?  net_worth=$276,100.51  realized_pnl=-6,400.35
+Tick 1543992  rank=#?  net_worth=$276,101.75  realized_pnl=-6,400.35
+Tick 1543994  rank=#?  net_worth=$276,102.58  realized_pnl=-6,400.35
+Tick 1543996  rank=#?  net_worth=$276,100.21  realized_pnl=-6,400.35
+Tick 1543998  rank=#?  net_worth=$276,092.71  realized_pnl=-6,400.35
+Tick 1544000  rank=#?  net_worth=$276,095.46  realized_pnl=-6,400.35
+Tick 1544003  rank=#?  net_worth=$276,096.70  realized_pnl=-6,400.35
+Tick 1544005  rank=#?  net_worth=$276,097.77  realized_pnl=-6,400.35
+Tick 1544007  rank=#?  net_worth=$276,098.60  realized_pnl=-6,400.35
+Tick 1544010  rank=#?  net_worth=$276,099.84  realized_pnl=-6,400.35
+Tick 1544012  rank=#?  net_worth=$276,100.67  realized_pnl=-6,400.35
+Tick 1544015  rank=#?  net_worth=$276,101.91  realized_pnl=-6,400.35
+Tick 1544017  rank=#?  net_worth=$276,102.02  realized_pnl=-6,400.35
+Tick 1544019  rank=#?  net_worth=$276,102.84  realized_pnl=-6,400.35
+Tick 1544021  rank=#?  net_worth=$276,103.67  realized_pnl=-6,400.35
+Tick 1544023  rank=#?  net_worth=$276,104.50  realized_pnl=-6,400.35
+Tick 1544026  rank=#?  net_worth=$276,111.72  realized_pnl=-6,400.35
+Tick 1544028  rank=#?  net_worth=$276,112.55  realized_pnl=-6,400.35
+Tick 1544030  rank=#?  net_worth=$276,113.13  realized_pnl=-6,400.35
+Tick 1544032  rank=#?  net_worth=$276,100.70  realized_pnl=-6,400.35
+Tick 1544035  rank=#?  net_worth=$276,101.94  realized_pnl=-6,400.35
+Tick 1544037  rank=#?  net_worth=$276,094.89  realized_pnl=-6,400.35
+Tick 1544039  rank=#?  net_worth=$276,085.60  realized_pnl=-6,400.35
+Tick 1544041  rank=#?  net_worth=$276,064.65  realized_pnl=-6,400.35
+Tick 1544043  rank=#?  net_worth=$276,051.63  realized_pnl=-6,400.35
+Tick 1544045  rank=#?  net_worth=$276,050.00  realized_pnl=-6,400.35
+Tick 1544047  rank=#?  net_worth=$276,045.51  realized_pnl=-6,400.35
+Tick 1544049  rank=#?  net_worth=$276,045.62  realized_pnl=-6,400.35
+Tick 1544051  rank=#?  net_worth=$276,046.44  realized_pnl=-6,400.35
+Tick 1544053  rank=#?  net_worth=$276,045.59  realized_pnl=-6,400.35
+Tick 1544056  rank=#?  net_worth=$276,046.83  realized_pnl=-6,400.35
+Tick 1544058  rank=#?  net_worth=$276,047.66  realized_pnl=-6,400.35
+Tick 1544060  rank=#?  net_worth=$276,054.35  realized_pnl=-6,400.35
+Tick 1544062  rank=#?  net_worth=$276,065.46  realized_pnl=-6,400.35
+Tick 1544064  rank=#?  net_worth=$276,073.24  realized_pnl=-6,400.35
+Tick 1544067  rank=#?  net_worth=$276,079.55  realized_pnl=-6,400.35
+Tick 1544069  rank=#?  net_worth=$276,080.37  realized_pnl=-6,400.35
+Tick 1544071  rank=#?  net_worth=$276,084.56  realized_pnl=-6,400.35
+Tick 1544073  rank=#?  net_worth=$276,085.39  realized_pnl=-6,400.35
+Tick 1544075  rank=#?  net_worth=$276,086.22  realized_pnl=-6,400.35
+Tick 1544077  rank=#?  net_worth=$276,086.08  realized_pnl=-6,400.35
+Tick 1544079  rank=#?  net_worth=$276,086.91  realized_pnl=-6,400.35
+Tick 1544082  rank=#?  net_worth=$276,088.15  realized_pnl=-6,400.35
+Tick 1544084  rank=#?  net_worth=$276,080.02  realized_pnl=-6,400.35
+Tick 1544095  rank=#?  net_worth=$276,085.27  realized_pnl=-6,400.35
+Tick 1544097  rank=#?  net_worth=$276,087.04  realized_pnl=-6,400.35
+Tick 1544099  rank=#?  net_worth=$276,087.55  realized_pnl=-6,400.35
+Tick 1544101  rank=#?  net_worth=$276,088.38  realized_pnl=-6,400.35
+Tick 1544104  rank=#?  net_worth=$276,089.62  realized_pnl=-6,400.35
+Tick 1544106  rank=#?  net_worth=$276,089.25  realized_pnl=-6,400.35
+Tick 1544108  rank=#?  net_worth=$276,095.59  realized_pnl=-6,400.35
+Tick 1544110  rank=#?  net_worth=$276,102.18  realized_pnl=-6,400.35
+Tick 1544112  rank=#?  net_worth=$276,103.01  realized_pnl=-6,400.35
+Tick 1544114  rank=#?  net_worth=$276,115.20  realized_pnl=-6,400.35
+Tick 1544117  rank=#?  net_worth=$276,117.40  realized_pnl=-6,400.35
+Tick 1544119  rank=#?  net_worth=$276,121.83  realized_pnl=-6,400.35
+Tick 1544121  rank=#?  net_worth=$276,122.89  realized_pnl=-6,400.35
+Tick 1544123  rank=#?  net_worth=$276,123.72  realized_pnl=-6,400.35
+Tick 1544126  rank=#?  net_worth=$276,124.96  realized_pnl=-6,400.35
+Tick 1544128  rank=#?  net_worth=$276,125.79  realized_pnl=-6,400.35
+Tick 1544131  rank=#?  net_worth=$276,136.95  realized_pnl=-6,400.35
+Tick 1544133  rank=#?  net_worth=$276,136.58  realized_pnl=-6,400.35
+Tick 1544135  rank=#?  net_worth=$276,137.17  realized_pnl=-6,400.35
+Tick 1544137  rank=#?  net_worth=$276,135.84  realized_pnl=-6,400.35
+Tick 1544139  rank=#?  net_worth=$276,136.90  realized_pnl=-6,400.35
+Tick 1544141  rank=#?  net_worth=$276,138.93  realized_pnl=-6,400.35
+Tick 1544144  rank=#?  net_worth=$276,140.17  realized_pnl=-6,400.35
+Tick 1544146  rank=#?  net_worth=$276,141.00  realized_pnl=-6,400.35
+Tick 1544148  rank=#?  net_worth=$276,141.83  realized_pnl=-6,400.35
+Tick 1544151  rank=#?  net_worth=$276,138.99  realized_pnl=-6,400.35
+Tick 1544153  rank=#?  net_worth=$276,142.94  realized_pnl=-6,400.35
+Tick 1544155  rank=#?  net_worth=$276,143.77  realized_pnl=-6,400.35
+Tick 1544157  rank=#?  net_worth=$276,151.03  realized_pnl=-6,400.35
+Tick 1544159  rank=#?  net_worth=$276,151.86  realized_pnl=-6,400.35
+Tick 1544162  rank=#?  net_worth=$276,151.18  realized_pnl=-6,400.35
+Tick 1544164  rank=#?  net_worth=$276,152.01  realized_pnl=-6,400.35
+Tick 1544166  rank=#?  net_worth=$276,152.36  realized_pnl=-6,400.35
+Tick 1544169  rank=#?  net_worth=$276,153.60  realized_pnl=-6,400.35
+Tick 1544180  rank=#?  net_worth=$276,154.63  realized_pnl=-6,400.35
+Tick 1544182  rank=#?  net_worth=$276,152.34  realized_pnl=-6,400.35
+Tick 1544184  rank=#?  net_worth=$276,155.09  realized_pnl=-6,400.35
+Tick 1544186  rank=#?  net_worth=$276,155.92  realized_pnl=-6,400.35
+Tick 1544188  rank=#?  net_worth=$276,156.51  realized_pnl=-6,400.35
+Tick 1544190  rank=#?  net_worth=$276,157.33  realized_pnl=-6,400.35
+Tick 1544192  rank=#?  net_worth=$276,158.16  realized_pnl=-6,400.35
+Tick 1544194  rank=#?  net_worth=$276,155.63  realized_pnl=-6,400.35
+Tick 1544196  rank=#?  net_worth=$276,158.78  realized_pnl=-6,400.35
+Tick 1544198  rank=#?  net_worth=$276,159.85  realized_pnl=-6,400.35
+Tick 1544200  rank=#?  net_worth=$276,157.47  realized_pnl=-6,400.35
+Tick 1544203  rank=#?  net_worth=$276,155.66  realized_pnl=-6,400.35
+Tick 1544205  rank=#?  net_worth=$276,156.24  realized_pnl=-6,400.35
+Tick 1544207  rank=#?  net_worth=$276,154.59  realized_pnl=-6,400.35
+Tick 1544210  rank=#?  net_worth=$276,155.11  realized_pnl=-6,400.35
+Tick 1544212  rank=#?  net_worth=$276,155.94  realized_pnl=-6,400.35
+Tick 1544215  rank=#?  net_worth=$276,156.22  realized_pnl=-6,400.35
+Tick 1544217  rank=#?  net_worth=$276,157.13  realized_pnl=-6,400.35
+Tick 1544219  rank=#?  net_worth=$276,157.96  realized_pnl=-6,400.35
+Tick 1544221  rank=#?  net_worth=$276,158.79  realized_pnl=-6,400.35
+Tick 1544223  rank=#?  net_worth=$276,151.93  realized_pnl=-6,400.35
+21:30:00  INFO      Session event: SESSION_CLOSED — Trading session is now CLOSED. Flatten positions.
+■  Session closed — flattening positions
+21:30:00  INFO      Session closed: NOT flattening (the venue would reject each order)
+Tick 1544225  rank=#?  net_worth=$276,050.91  realized_pnl=-6,400.35
+Tick 1544229  rank=#?  net_worth=$276,006.45  realized_pnl=-6,400.35
+Tick 1544230  rank=#?  net_worth=$276,002.73  realized_pnl=-6,400.35
+21:30:12  INFO      Session event: SESSION_CLOSED — Trading session is now CLOSED. Flatten positions.
+■  Session closed — flattening positions
+21:30:12  INFO      Session closed: NOT flattening (the venue would reject each order)
+Tick 1544231  rank=#?  net_worth=$275,999.35  realized_pnl=-6,400.35
+Tick 1544232  rank=#?  net_worth=$275,996.21  realized_pnl=-6,400.35
