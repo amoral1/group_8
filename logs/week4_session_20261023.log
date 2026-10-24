@@ -1,7 +1,3 @@
-║  Exchange: wss://feed.algoarena-st.duckdns.org║
-║  Cash:     set at connect  Tick: 0.5s        ║
-╚══════════════════════════════════════════════╝
-
 20:28:25  INFO      Connecting to wss://feed.algoarena-st.duckdns.org (EXCHANGE_URL from the shell)
 20:28:25  INFO      Connected to wss://feed.algoarena-st.duckdns.org as group_8_trader_1 (trader)
 Tick 1541221  rank=#?  net_worth=$276,238.97  realized_pnl=+0.00
@@ -1754,3 +1750,4 @@ Tick 1544230  rank=#?  net_worth=$276,002.73  realized_pnl=-6,400.35
 21:30:12  INFO      Session closed: NOT flattening (the venue would reject each order)
 Tick 1544231  rank=#?  net_worth=$275,999.35  realized_pnl=-6,400.35
 Tick 1544232  rank=#?  net_worth=$275,996.21  realized_pnl=-6,400.35
+Tick 1544234  rank=#?  net_worth=$275,990.57  realized_pnl=-6,400.35

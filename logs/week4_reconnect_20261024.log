@@ -1,0 +1,15 @@
+Tick 1554139  rank=#?  net_worth=$292,793.59  realized_pnl=-6,400.35
+Tick 1554141  rank=#?  net_worth=$292,818.71  realized_pnl=-6,400.35
+Tick 1554143  rank=#?  net_worth=$292,827.55  realized_pnl=-6,400.35
+Tick 1554145  rank=#?  net_worth=$292,819.57  realized_pnl=-6,400.35
+Tick 1554148  rank=#?  net_worth=$292,825.39  realized_pnl=-6,400.35
+Tick 1554150  rank=#?  net_worth=$292,827.73  realized_pnl=-6,400.35
+00:30:21  WARNING   Exchange connection closed: no close frame received or sent — reconnecting in 3s
+00:30:24  INFO      Connected to wss://feed.algoarena-st.duckdns.org as group_8_trader_1 (trader)
+Tick 1544232  rank=#?  net_worth=$300,861.23  realized_pnl=-6,400.35
+00:30:24  INFO      Session event: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+Session: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+00:30:24  INFO      EVENT FEE_SCHEDULE   00:30:24Z | Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps | {"port":8765,"taker":0.003,"rebate":0.0005,"net":0.0025,"old":{"taker":0.003,"rebate":0.0005},"new":{"taker":0.003,"rebate":0.0005}}
+00:30:24  INFO      Session event: SESSION_OPEN — Session already open — you joined mid-session.
+▶  Session open — trading begins
+Tick 1544232  rank=#?  net_worth=$300,844.35  realized_pnl=-6,400.35
