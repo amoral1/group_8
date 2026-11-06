@@ -1,6 +1,5 @@
 """
-group_8 trader — Week 4 (market making: shorts unlock, post-only, opening auction,
-the ORCA IPO, purchase window 1).
+group_8 trader — Week 6 (scenario tournament: every feature on, the VLTA IPO).
 
 Base: ShockSwitchTrader (team/shock_bot.py), still long-only in practice: it never
 shorts. On top of the Week 3 shock handling this file adds the three Week 4 checks:
@@ -23,7 +22,7 @@ import logging
 
 from arena.trader import _AdaptedTraderBot
 from shared.messages import Signal
-from team.shock_bot import ShockSwitchTrader
+from team.shock_bot import ShockSwitchTrader, _net_worth
 
 log = logging.getLogger("team")
 
@@ -32,9 +31,16 @@ REACT_DEADLINE_S = 15.0     # ~15 venue ticks, well inside the 60-tick window
 GIVE_UP_S = 45.0
 
 # ── ORCA bookbuild ────────────────────────────────────────────────────────
-IPO_QTY = 200               # shares we indicate for (cut pro-rata if oversubscribed)
+IPO_QTY = 150               # shares we indicate for (cut pro-rata if oversubscribed)
 IPO_CASH_FRAC = 0.03        # ...but never more than 3 % of our cash at the top price
-IPO_CAP_FRAC = 0.75         # max price = lo + 0.75*(hi-lo): 27.00 on a 24-28 range
+IPO_CAP_FRAC = 1.0          # bid the TOP of the range: Week 4's 27.00 cap on a 24-28 range was never allocated
+
+# ── Week 5 risk limits: HARD limits, enforced in code on every order ──────────
+POSITION_LIMIT = 1000       # the scenario's per-symbol cap (season/week06.json)
+HARD_POSITION_CAP = 750     # we never go above this: 75 % of the limit leaves room for in-flight fills
+PENDING_TTL_S = 5.0         # a buy we sent counts toward the cap until it fills or this many seconds pass
+LIQ_FLOOR_FRAC = 0.80       # liquidation is at 50 % of starting cash; we stop BUYING below 80 % of our starting net worth
+RESUME_DEADLINE_S = REACT_DEADLINE_S   # after TRADING_RESUMED: an order within this many seconds
 
 # ── opening cross / rejects ───────────────────────────────────────────────
 POST_CROSS_DELAY_S = 2.0    # let the first continuous quotes appear
@@ -81,7 +87,15 @@ class MyTrader(ShockSwitchTrader):
         self._in_auction = False              # True between SESSION_PREOPEN and the cross
         self._ready_t: float | None = None    # when continuous trading began (for us)
         self._probe_sent = False
-        self._halted = False
+        self._halted = False                  # reject budget exhausted
+        self._halted_syms: set[str] = set()   # symbols under a TRADING_HALT right now
+        self._halt_t: dict[str, float] = {}   # when each halt began (bot clock)
+        self._market_halt = False             # MARKET_HALT: everything is halted
+        self._risk_off = False                # MARGIN_CALL seen: no more buying
+        self._liquidated = False              # LIQUIDATION seen: stop trading
+        self._start_nw: float | None = None
+        self._pending: dict[str, list[tuple[float, int]]] = {}   # symbol -> [(sent_at, qty)] unconfirmed buys
+        self.gate_log: list[str] = []         # every order the gate trimmed or dropped, and why
         self.rejects = _RejectCounter()
         logging.getLogger("trader.trader").addHandler(self.rejects)
 
@@ -107,6 +121,7 @@ class MyTrader(ShockSwitchTrader):
         elif event == "AUCTION_RESULT" and data.get("phase") == "open":
             self._in_auction = False
             self._ready_t = self.now()        # continuous trading starts now
+        self._risk_events(event, data)
         if event in ("CALENDAR_EVENT", "SHOCK"):
             syms = list(data.get("affected") or [])
             if not syms and data.get("symbol"):
@@ -116,6 +131,93 @@ class MyTrader(ShockSwitchTrader):
             log.info("EVENT %-14s %s | %s | %s", event, self._stamp(data), message,
                      json.dumps(data, separators=(",", ":"), default=str)[:300])
         super().on_event(event, message, data)
+
+    # ── Week 5: halts, margin calls, liquidation ───────────────────────
+
+    def _risk_events(self, event: str, data: dict) -> None:
+        sym = data.get("symbol")
+        if event == "TRADING_HALT" and sym:
+            self._halted_syms.add(sym)
+            self._halt_t[sym] = self.now()
+        elif event == "TRADING_RESUMED" and sym:
+            self._halted_syms.discard(sym)
+            dt = self.now() - self._halt_t.pop(sym, self.now())
+            p = self.plans.get(sym)
+            if p:
+                p.t0 += dt                    # the halt must not eat the plan's time windows
+            # prove activity resumes: if no order goes out soon, send a tiny one
+            self._owed = {"t": self.now(), "syms": [sym]}
+            log.info("RESUMED %s after %.0fs halt; plan %s", sym, dt, "kept" if p else "none")
+        elif event == "MARKET_HALT":
+            self._market_halt = True
+            self._halt_t["*"] = self.now()
+        elif event == "MARKET_RESUMED":
+            dt = self.now() - self._halt_t.pop("*", self.now())
+            self._market_halt = False
+            for p in self.plans.values():
+                p.t0 += dt
+            self._owed = {"t": self.now(), "syms": list(self.plans) or list(self._mids)[:3]}
+            log.info("MARKET RESUMED after %.0fs halt", dt)
+        elif event == "MARGIN_CALL":
+            self._risk_off = True
+            log.warning("MARGIN_CALL: buying disabled, de-risking only")
+        elif event == "LIQUIDATION":
+            self._liquidated = True
+            log.warning("LIQUIDATION: trading stopped")
+
+    def _is_halted(self, sym: str) -> bool:
+        return self._market_halt or sym in self._halted_syms
+
+    def _cap_room(self, sym: str, pos: int) -> int:
+        """Shares we may still BUY in sym: the hard cap minus holdings minus fresh unconfirmed buys."""
+        now = self.now()
+        live = [(t, q) for t, q in self._pending.get(sym, []) if now - t < PENDING_TTL_S]
+        self._pending[sym] = live
+        return max(0, HARD_POSITION_CAP - max(pos, 0) - sum(q for _, q in live))
+
+    def _gate(self, sig: Signal | None, market, portfolio) -> Signal | None:
+        """The last line of defence: nothing leaves the bot unless it passes every hard rule."""
+        if sig is None:
+            return None
+        sym, side, qty = sig.symbol, sig.side, int(sig.quantity)
+        pos = int(portfolio.positions.get(sym, 0))
+        reason = None
+        if self._liquidated:
+            reason = "liquidated"
+        elif self._is_halted(sym):
+            reason = "symbol halted"
+        elif side == "sell":
+            qty = min(qty, max(pos, 0))                   # long-only: never sell what we do not hold
+            if qty <= 0:
+                reason = "nothing to sell"
+        else:
+            if self._risk_off:
+                reason = "margin call: no buying"
+            elif self._start_nw and _net_worth(portfolio, market) < LIQ_FLOOR_FRAC * self._start_nw:
+                reason = "below liquidation-safety floor: no buying"
+            else:
+                qty = min(qty, self._cap_room(sym, pos))   # hard per-symbol position cap
+                if qty <= 0:
+                    reason = f"position cap {HARD_POSITION_CAP} (limit {POSITION_LIMIT})"
+        if reason:
+            self.gate_log.append(f"DROP {side} {sig.quantity} {sym}: {reason}")
+            log.info("GATE dropped %s %d %s: %s", side, sig.quantity, sym, reason)
+            self._undo_plan_count(sig, int(sig.quantity))
+            return None
+        if qty != int(sig.quantity):
+            self.gate_log.append(f"TRIM {side} {sig.quantity}->{qty} {sym}")
+            log.info("GATE trimmed %s %d->%d %s", side, sig.quantity, qty, sym)
+            self._undo_plan_count(sig, int(sig.quantity) - qty)
+            sig = Signal(symbol=sym, side=side, quantity=qty, price=sig.price)
+        if side == "buy":
+            self._pending.setdefault(sym, []).append((self.now(), qty))
+        return sig
+
+    def _undo_plan_count(self, sig: Signal, qty: int) -> None:
+        """The base class counted this order when it made it; take back what the gate removed."""
+        p = self.plans.get(sig.symbol)
+        if p and sig.side == "sell" and p.state in ("derisk", "wait"):
+            p.core_sent = max(0, p.core_sent - qty)
 
     # ── ORCA IPO ────────────────────────────────────────────────────────
 
@@ -133,23 +235,36 @@ class MyTrader(ShockSwitchTrader):
 
     def on_tick(self, market, portfolio):
         self._cash = float(getattr(portfolio, "cash", self._cash) or self._cash)
+        nw = _net_worth(portfolio, market)
+        if self._start_nw is None and nw > 0:
+            self._start_nw = nw
         if self.rejects.n >= MAX_REJECTS:
             if not self._halted:
                 self._halted = True
                 log.warning("REJECT BUDGET reached (%d): trading halted. Last: %s",
                             self.rejects.n, self.rejects.last)
             return None
+        if self._liquidated:
+            return None
         if self._ready_t is None and not self._in_auction:
             self._ready_t = self.now()        # joined after the cross: already continuous
 
-        sig = super().on_tick(market, portfolio)
+        # a halted symbol's plan is paused, not advanced: its clocks must not run
+        hidden = {s: self.plans.pop(s) for s in list(self.plans) if self._is_halted(s)}
+        try:
+            sig = super().on_tick(market, portfolio)
+        finally:
+            self.plans.update(hidden)
+        sig = self._gate(sig, market, portfolio)
         if sig is not None:
             self._owed = None
             log.info("ORDER placed   %s  %s %d %s @ %.2f (plan=%s)", self._stamp({}), sig.side,
                      sig.quantity, sig.symbol, sig.price,
                      self.plans[sig.symbol].mode if sig.symbol in self.plans else "-")
             return sig
-        return self._fallback(market, portfolio) or self._post_cross(market, portfolio)
+        sig = self._gate(self._fallback(market, portfolio) or self._post_cross(market, portfolio),
+                         market, portfolio)
+        return sig
 
     def _fallback(self, market, portfolio):
         """One 1-share buy if a shock went unanswered past the deadline."""
