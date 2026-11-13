@@ -1,15 +1,24 @@
 #!/usr/bin/env bash
-# usage: scripts/bot_ctl.sh start|stop|status [BOT_ID]
+# usage: WEEK=5 scripts/bot_ctl.sh start [BOT_ID]   |   scripts/bot_ctl.sh stop|status
+# Each week logs to logs/live_week<WEEK>.log. start REQUIRES WEEK; status/stop follow the file start chose.
 set -u
 cd "$(dirname "$0")/.."
-[ -f .env ] && { set -a; . ./.env; set +a; }
 ACTION="${1:-status}"
 BOT="${2:-group_8_trader_1}"
-LOG="logs/live_week3.log"      # rename per week if you like
+STATE="logs/.current_log"      # start records which log it is writing; status reads it back
 PROBE="logs/port_probe.log"
 mkdir -p logs
+if [ "$ACTION" = "start" ]; then
+  case "${WEEK:-}" in
+    ''|*[!0-9]*) echo "set the week: WEEK=5 scripts/bot_ctl.sh start"; exit 1 ;;
+  esac
+  LOG="logs/live_week${WEEK}.log"
+  echo "$LOG" > "$STATE"
+else
+  LOG="$(cat "$STATE" 2>/dev/null || ls -t logs/live_week*.log 2>/dev/null | head -n 1)"
+fi
 
-bots()  { pgrep -f "python -m team.trader" | wc -l; }
+bots()  { pgrep -f "^python.* -m team.trader" | wc -l; }
 loops() { pgrep -f "while true; do make trader" | wc -l; }
 
 case "$ACTION" in
@@ -40,7 +49,7 @@ while True:
     print(f"{u:%H:%M:%SZ} / {c:%H:%M:%S} CDT  {URL} {s}", flush=True)
     time.sleep(10)
 PY
-    sleep 2; "$0" status ;;
+    echo "logging to $LOG"; sleep 2; "$0" status ;;
   stop)
     pkill -f "while true; do make trader"
     pkill -f "python -m team.trader"
@@ -48,6 +57,7 @@ PY
     pkill -f "python3 -$" 2>/dev/null
     sleep 1; "$0" status ;;
   status)
+    echo "log file      : ${LOG:-none}"
     echo "bot processes : $(bots)   (want 1 while running)"
     echo "restart loops : $(loops)  (want 1 while running)"
     echo "--- last probe:";  tail -n 2 "$PROBE" 2>/dev/null || echo "(no probe log)"
