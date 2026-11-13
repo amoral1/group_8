@@ -1,5 +1,5 @@
 """
-group_8 trader — Week 6 (scenario tournament: every feature on, the VLTA IPO).
+group_8 trader — Week 7 (execution in a fast market: quotas, latency, cancel fees, FLASH events).
 
 Base: ShockSwitchTrader (team/shock_bot.py), still long-only in practice: it never
 shorts. On top of the Week 3 shock handling this file adds the three Week 4 checks:
@@ -18,6 +18,7 @@ from __future__ import annotations
 import asyncio
 import datetime as _dt
 import json
+import time
 import logging
 
 from arena.trader import _AdaptedTraderBot
@@ -34,6 +35,11 @@ GIVE_UP_S = 45.0
 IPO_QTY = 150               # shares we indicate for (cut pro-rata if oversubscribed)
 IPO_CASH_FRAC = 0.03        # ...but never more than 3 % of our cash at the top price
 IPO_CAP_FRAC = 1.0          # bid the TOP of the range: Week 4's 27.00 cap on a 24-28 range was never allocated
+
+# ── Week 7: flashes, quotas, hot-path timing ───────────────────────────────────
+FLASH_QTY = 20              # shares we fade per flash: small, the edge per flash is ~1 % of a small size
+FLASH_MAX_AGE_S = 4.0       # drop a queued flash after this long (the scored window is 5 s)
+STATS_EVERY = 600           # ticks between hot-path timing log lines (~5 min)
 
 # ── Week 5 risk limits: HARD limits, enforced in code on every order ──────────
 POSITION_LIMIT = 1000       # the scenario's per-symbol cap (season/week06.json)
@@ -95,6 +101,13 @@ class MyTrader(ShockSwitchTrader):
         self._liquidated = False              # LIQUIDATION seen: stop trading
         self._start_nw: float | None = None
         self._pending: dict[str, list[tuple[float, int]]] = {}   # symbol -> [(sent_at, qty)] unconfirmed buys
+        self._flashes: list[dict] = []        # FLASH events not yet answered (at most a few, O(1) to scan)
+        self.flash_seen = 0
+        self.flash_answered = 0
+        self.flash_react: list[float] = []    # seconds from FLASH event to our order, one per answered flash
+        self._tk_n = 0                        # hot-path timing: running count / sum / max of on_tick duration (µs)
+        self._tk_sum = 0.0
+        self._tk_max = 0.0
         self.gate_log: list[str] = []         # every order the gate trimmed or dropped, and why
         self.rejects = _RejectCounter()
         logging.getLogger("trader.trader").addHandler(self.rejects)
@@ -116,12 +129,17 @@ class MyTrader(ShockSwitchTrader):
             self._ready_t = None
             self.rejects.n = 0
             self.rejects.last = []
+            self._flashes.clear()
+            self.flash_seen = self.flash_answered = 0
+            self.flash_react.clear()
         if event == "SESSION_PREOPEN" or event == "AUCTION_INDICATIVE":
             self._in_auction = True
         elif event == "AUCTION_RESULT" and data.get("phase") == "open":
             self._in_auction = False
             self._ready_t = self.now()        # continuous trading starts now
         self._risk_events(event, data)
+        if event == "FLASH":
+            self._flash_event(data)
         if event in ("CALENDAR_EVENT", "SHOCK"):
             syms = list(data.get("affected") or [])
             if not syms and data.get("symbol"):
@@ -164,6 +182,70 @@ class MyTrader(ShockSwitchTrader):
         elif event == "LIQUIDATION":
             self._liquidated = True
             log.warning("LIQUIDATION: trading stopped")
+
+    # ── Week 7: FLASH = unannounced 1.5-2.5 % jump that walks back in ~2 s ──
+
+    def _flash_event(self, data: dict) -> None:
+        sym = data.get("symbol")
+        if not sym:
+            return
+        self.flash_seen += 1
+        self._flashes.append({"sym": sym, "pct": float(data.get("pct") or 0.0), "t": self.now()})
+        del self._flashes[:-5]                # bounded: never more than 5 pending
+        log.info("FLASH %s %s pct=%s revert_ticks=%s (#%d)", self._stamp(data), sym,
+                 data.get("pct"), data.get("revert_ticks"), self.flash_seen)
+
+    def _flash_signal(self, market, portfolio):
+        """Answer the oldest pending flash with one order on that symbol: FADE the spike.
+
+        Price jumped up (pct > 0): sell what we hold (limit at the bid, marketable).
+        Price jumped down: buy FLASH_QTY at the ask. If the fade cannot be formed (nothing to sell,
+        gated, no book), a 1-share resting buy at the bid still counts as 'an order on the flashed symbol'."""
+        now = self.now()
+        while self._flashes and now - self._flashes[0]["t"] > FLASH_MAX_AGE_S:
+            dead = self._flashes.pop(0)
+            log.warning("FLASH %s expired unanswered after %.1fs", dead["sym"], now - dead["t"])
+        if not self._flashes:
+            return None
+        fl = self._flashes[0]
+        sym = fl["sym"]
+        bid, ask = market.best_bid(sym), market.best_ask(sym)
+        if not (bid and ask):
+            return None                       # no book yet: try again next tick, within the age limit
+        sig = None
+        if fl["pct"] > 0:
+            sig = self._gate(Signal(symbol=sym, side="sell", quantity=FLASH_QTY, price=round(bid, 2)),
+                             market, portfolio)
+        elif fl["pct"] < 0:
+            sig = self._gate(Signal(symbol=sym, side="buy", quantity=FLASH_QTY, price=round(ask, 2)),
+                             market, portfolio)
+        if sig is None:
+            sig = self._gate(Signal(symbol=sym, side="buy", quantity=1, price=round(bid, 2)),
+                             market, portfolio)
+        self._flashes.pop(0)
+        if sig is not None:
+            r = now - fl["t"]
+            self.flash_answered += 1
+            self.flash_react.append(r)
+            log.info("FLASH ORDER %s  %s %d %s @ %.2f  react=%.2fs (%d/%d flashes answered)",
+                     self._stamp({}), sig.side, sig.quantity, sym, sig.price, r,
+                     self.flash_answered, self.flash_seen)
+        else:
+            log.warning("FLASH %s: no order possible (gated)", sym)
+        return sig
+
+    def _tick_stats(self, dt_us: float) -> None:
+        """O(1) rolling hot-path timing: count, mean, max of on_tick in microseconds."""
+        self._tk_n += 1
+        self._tk_sum += dt_us
+        self._tk_max = max(self._tk_max, dt_us)
+        if self._tk_n % STATS_EVERY == 0:
+            rr = sorted(self.flash_react)
+            med = rr[len(rr) // 2] if rr else float("nan")
+            log.info("HOTPATH on_tick n=%d mean=%.0fus max=%.0fus | flashes %d seen, %d answered, "
+                     "react median=%.2fs slowest=%.2fs | rejects=%d",
+                     self._tk_n, self._tk_sum / self._tk_n, self._tk_max, self.flash_seen,
+                     self.flash_answered, med, rr[-1] if rr else float("nan"), self.rejects.n)
 
     def _is_halted(self, sym: str) -> bool:
         return self._market_halt or sym in self._halted_syms
@@ -234,6 +316,13 @@ class MyTrader(ShockSwitchTrader):
     # ── trading ─────────────────────────────────────────────────────────
 
     def on_tick(self, market, portfolio):
+        t0 = time.perf_counter()
+        try:
+            return self._tick_core(market, portfolio)
+        finally:
+            self._tick_stats((time.perf_counter() - t0) * 1e6)
+
+    def _tick_core(self, market, portfolio):
         self._cash = float(getattr(portfolio, "cash", self._cash) or self._cash)
         nw = _net_worth(portfolio, market)
         if self._start_nw is None and nw > 0:
@@ -246,6 +335,10 @@ class MyTrader(ShockSwitchTrader):
             return None
         if self._liquidated:
             return None
+        if self._flashes and not self._in_auction:
+            sig = self._flash_signal(market, portfolio)
+            if sig is not None:
+                return sig                    # a flash lives ~2 s: it goes before any plan order
         if self._ready_t is None and not self._in_auction:
             self._ready_t = self.now()        # joined after the cross: already continuous
 
