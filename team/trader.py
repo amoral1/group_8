@@ -1,5 +1,5 @@
 """
-group_8 trader — Week 7 (execution in a fast market: quotas, latency, cancel fees, FLASH events).
+group_8 trader — Week 8 (multi-venue: NBBO routing, hidden lead-lag links, the LUNA IPO).
 
 Base: ShockSwitchTrader (team/shock_bot.py), still long-only in practice: it never
 shorts. On top of the Week 3 shock handling this file adds the three Week 4 checks:
@@ -18,11 +18,14 @@ from __future__ import annotations
 import asyncio
 import datetime as _dt
 import json
+import os
 import time
 import logging
 
 from arena.trader import _AdaptedTraderBot
+import trader.trader as _tt
 from shared.messages import Signal
+from team.links import LinkLearner
 from team.shock_bot import ShockSwitchTrader, _net_worth
 
 log = logging.getLogger("team")
@@ -37,7 +40,17 @@ IPO_CASH_FRAC = 0.03        # ...but never more than 3 % of our cash at the top 
 IPO_CAP_FRAC = 1.0          # bid the TOP of the range: Week 4's 27.00 cap on a 24-28 range was never allocated
 
 # ── Week 7: flashes, quotas, hot-path timing ───────────────────────────────────
-FLASH_QTY = 20              # shares we fade per flash: small, the edge per flash is ~1 % of a small size
+LINK_QTY = 40               # shares per lead-lag order (marketable limit on the routed venue)
+SHORT_CAP = 150             # a link order may leave us at most this short in one symbol (locate cap is 1,000)
+# found in the 1,000-session week-8 history with find_links.py (events +/-60 ticks removed, ~2M pairs per lag):
+#   AMD->GOOGL lag 6 corr +0.61, NFLX->AMZN lag 8 corr -0.33, MSFT->TSLA lag 4 corr -0.17
+DEFAULT_LINKS = [
+    {"leader": "AMD", "follower": "GOOGL", "lag": 6, "sign": 1, "corr": 0.6115},
+    {"leader": "NFLX", "follower": "AMZN", "lag": 8, "sign": -1, "corr": -0.3326},
+    {"leader": "MSFT", "follower": "TSLA", "lag": 4, "sign": -1, "corr": -0.1713},
+]
+LINKS_FILE = "links.json"   # optional seed: [{"leader":..,"follower":..,"lag":5,"sign":1}] from the week-8 history
+FLASH_QTY = 1               # taker fee is 200 bps this block: a 20-share fade pays ~$90 in fees per flash, more than the move earns
 FLASH_MAX_AGE_S = 4.0       # drop a queued flash after this long (the scored window is 5 s)
 STATS_EVERY = 600           # ticks between hot-path timing log lines (~5 min)
 
@@ -51,6 +64,39 @@ RESUME_DEADLINE_S = REACT_DEADLINE_S   # after TRADING_RESUMED: an order within 
 # ── opening cross / rejects ───────────────────────────────────────────────
 POST_CROSS_DELAY_S = 2.0    # let the first continuous quotes appear
 MAX_REJECTS = 8             # stop trading here; the check fails at 10
+
+
+
+def _load_links() -> list[dict] | None:
+    """Optional seed from the week-8 history: a links.json next to where the bot is started."""
+    try:
+        with open(LINKS_FILE) as f:
+            links = json.load(f)
+        log.info("seeded %d lead-lag links from %s", len(links), LINKS_FILE)
+        return links
+    except (OSError, ValueError):
+        log.info("seeded %d lead-lag links from the week-8 history (built in)", len(DEFAULT_LINKS))
+        return DEFAULT_LINKS
+
+
+class MarkMarketData(_tt.MarketData):
+    """MarketData that also keeps each symbol's venue MARK (BookSnapshot.ref_price). The week-8 links live on
+    the mark, not on the book mid, and the stock MarketData throws ref_price away."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._marks: dict[str, float] = {}
+
+    def update_book(self, snapshot) -> None:
+        super().update_book(snapshot)
+        if snapshot.ref_price and snapshot.ref_price > 0:
+            self._marks[snapshot.symbol] = float(snapshot.ref_price)
+
+    def mark(self, symbol: str) -> float | None:
+        return self._marks.get(symbol)
+
+
+_tt.MarketData = MarkMarketData     # the SDK builds its MarketData from this name, at start and on every reconnect
 
 
 class _RejectCounter(logging.Handler):
@@ -82,8 +128,25 @@ class _NoFlattenBot(_AdaptedTraderBot):
 
 class MyTrader(ShockSwitchTrader):
     def run(self) -> None:
-        """Same as Trader.run(), but with the flatten-on-close behaviour removed."""
-        asyncio.run(_NoFlattenBot(self).run())
+        """Self-test, then trade: one venue as before, or every venue in EXCHANGE_URLS (house venue first)."""
+        from team.selftest import selftest
+        selftest()
+        try:
+            from shared.exchange_url import exchange_urls
+            urls, _ = exchange_urls()
+        except Exception:
+            urls = []
+        if len(urls) >= 2:
+            from team.venues import run_venues
+            log.info("MULTI-VENUE: %d venues: %s", len(urls), ", ".join(urls))
+            asyncio.run(run_venues(self, urls))
+        else:
+            log.info("single venue (set EXCHANGE_URLS=<house>,<second> for two)")
+            asyncio.run(_NoFlattenBot(self).run())
+
+    def take_venue(self) -> str | None:
+        v, self._sig_venue = self._sig_venue, None
+        return v
 
     def __init__(self) -> None:
         super().__init__()
@@ -108,6 +171,13 @@ class MyTrader(ShockSwitchTrader):
         self._tk_n = 0                        # hot-path timing: running count / sum / max of on_tick duration (µs)
         self._tk_sum = 0.0
         self._tk_max = 0.0
+        self.hub = None                       # set by venues.run_venues when two or more venues are configured
+        self._sig_venue: str | None = None    # venue the signal from the last tick should go to (None = primary)
+        self._last_nw = 0.0
+        self._last_sample = -1e9
+        self._trig: list = []                 # lead-lag triggers waiting for an order (bounded)
+        self.link_orders = 0
+        self.learner = LinkLearner(seed=_load_links())
         self.gate_log: list[str] = []         # every order the gate trimmed or dropped, and why
         self.rejects = _RejectCounter()
         logging.getLogger("trader.trader").addHandler(self.rejects)
@@ -246,6 +316,7 @@ class MyTrader(ShockSwitchTrader):
                      "react median=%.2fs slowest=%.2fs | rejects=%d",
                      self._tk_n, self._tk_sum / self._tk_n, self._tk_max, self.flash_seen,
                      self.flash_answered, med, rr[-1] if rr else float("nan"), self.rejects.n)
+            log.info("LINKS %s | link orders=%d", self.learner.summary(), self.link_orders)
 
     def _is_halted(self, sym: str) -> bool:
         return self._market_halt or sym in self._halted_syms
@@ -255,30 +326,39 @@ class MyTrader(ShockSwitchTrader):
         now = self.now()
         live = [(t, q) for t, q in self._pending.get(sym, []) if now - t < PENDING_TTL_S]
         self._pending[sym] = live
-        return max(0, HARD_POSITION_CAP - max(pos, 0) - sum(q for _, q in live))
+        return max(0, HARD_POSITION_CAP - max(pos, 0) - sum(q for _, q in live if q > 0))
 
-    def _gate(self, sig: Signal | None, market, portfolio) -> Signal | None:
+    def _pending_sells(self, sym: str) -> int:
+        now = self.now()
+        return sum(-q for t, q in self._pending.get(sym, []) if q < 0 and now - t < PENDING_TTL_S)
+
+    def _gate(self, sig: Signal | None, market, portfolio, allow_short: bool = False,
+              venue: str | None = None) -> Signal | None:
         """The last line of defence: nothing leaves the bot unless it passes every hard rule."""
         if sig is None:
             return None
         sym, side, qty = sig.symbol, sig.side, int(sig.quantity)
-        pos = int(portfolio.positions.get(sym, 0))
+        pos = int(portfolio.positions.get(sym, 0))          # on THIS venue: what we can sell
+        total = self._total_pos(sym, pos)                     # across venues: what the cap counts
+        nw = _net_worth(portfolio, market) if venue is None else self._last_nw
         reason = None
         if self._liquidated:
             reason = "liquidated"
         elif self._is_halted(sym):
             reason = "symbol halted"
         elif side == "sell":
-            qty = min(qty, max(pos, 0))                   # long-only: never sell what we do not hold
+            low = nw and self._start_nw and nw < LIQ_FLOOR_FRAC * self._start_nw
+            room = max(pos, 0) if not allow_short or low else max(pos, 0) + max(0, SHORT_CAP + min(total, 0) - self._pending_sells(sym))
+            qty = min(qty, room)          # plain orders: only what we hold. Link orders: up to SHORT_CAP short.
             if qty <= 0:
-                reason = "nothing to sell"
+                reason = "nothing to sell" if not allow_short else f"short cap {SHORT_CAP}"
         else:
             if self._risk_off:
                 reason = "margin call: no buying"
-            elif self._start_nw and _net_worth(portfolio, market) < LIQ_FLOOR_FRAC * self._start_nw:
+            elif self._start_nw and nw and nw < LIQ_FLOOR_FRAC * self._start_nw:
                 reason = "below liquidation-safety floor: no buying"
             else:
-                qty = min(qty, self._cap_room(sym, pos))   # hard per-symbol position cap
+                qty = min(qty, self._cap_room(sym, total))   # hard per-symbol position cap
                 if qty <= 0:
                     reason = f"position cap {HARD_POSITION_CAP} (limit {POSITION_LIMIT})"
         if reason:
@@ -291,9 +371,88 @@ class MyTrader(ShockSwitchTrader):
             log.info("GATE trimmed %s %d->%d %s", side, sig.quantity, qty, sym)
             self._undo_plan_count(sig, int(sig.quantity) - qty)
             sig = Signal(symbol=sym, side=side, quantity=qty, price=sig.price)
-        if side == "buy":
-            self._pending.setdefault(sym, []).append((self.now(), qty))
+        self._pending.setdefault(sym, []).append((self.now(), qty if side == "buy" else -qty))
         return sig
+
+    def _total_pos(self, sym: str, own: int) -> int:
+        if self.hub is None:
+            return own
+        return sum(int(v.portfolio.positions.get(sym, 0)) for v in self.hub.venues.values() if v.portfolio is not None) or own
+
+    # ── Week 8: lead-lag links and two-venue routing ─────────────────────
+
+    def _sample(self, market) -> None:
+        """Once per second (one exchange tick): feed every symbol's mid to the learner."""
+        now = self.now()
+        if now - self._last_sample < 1.0:
+            return
+        self._last_sample = now
+        mids = {}
+        for sym in market.symbols():
+            if market.best_bid(sym) and market.best_ask(sym):
+                mk = market.mark(sym) if hasattr(market, "mark") else None
+                mids[sym] = mk or market.mid_price(sym)     # the links are on the venue mark; fall back to the mid
+        for tr in self.learner.update(now, mids):
+            self._trig.append((now, tr))
+            log.info("LINK trigger %s -> %s dir=%+d lag=%d z=%.1f corr=%+.2f", tr.leader, tr.follower,
+                     tr.direction, tr.lag, tr.z, tr.corr)
+        del self._trig[:-8]
+
+    def _venue_view(self, name: str | None, market, portfolio):
+        if self.hub is None or name is None:
+            return market, portfolio
+        v = self.hub.venues[name]
+        return (v.market or market), (v.portfolio or portfolio)
+
+    def _route(self, sym: str, side: str) -> str | None:
+        if self.hub is None:
+            return None
+        from team.venues import best_route
+        return best_route(self.hub.venues, sym, side)
+
+    def _link_signal(self, market, portfolio):
+        """After a big leader move: one order on the follower, in the predicted direction, on the cheapest venue."""
+        while self._trig and self.now() - self._trig[0][0] > 6.0:
+            self._trig.pop(0)                 # past the lag window: too late to be a prediction
+        if not self._trig:
+            return None
+        _, tr = self._trig.pop(0)
+        sym = tr.follower
+        side = "buy" if tr.direction > 0 else "sell"
+        venue = self._route(sym, side)
+        vm, vp = self._venue_view(venue, market, portfolio)
+        bid, ask = vm.best_bid(sym), vm.best_ask(sym)
+        if not (bid and ask):
+            return None
+        sig = self._gate(Signal(symbol=sym, side=side, quantity=LINK_QTY,
+                                price=round(ask if side == "buy" else bid, 2)),
+                         vm, vp, allow_short=True, venue=venue or "-")
+        if sig is None:
+            return None
+        self._sig_venue = venue
+        self.link_orders += 1
+        log.info("LINK ORDER %s  %s %d %s @ %.2f on %s (%s->%s lag %d; #%d)", self._stamp({}), side,
+                 sig.quantity, sym, sig.price, venue or "single", tr.leader, sym, tr.lag, self.link_orders)
+        return sig
+
+    def _venue_probe(self, market, portfolio):
+        """Every connected venue gets at least one order: a 1-share resting buy at its best bid."""
+        if self.hub is None or self._ready_t is None or self.now() - self._ready_t < POST_CROSS_DELAY_S:
+            return None
+        for v in self.hub.venues.values():
+            if v.probed or not v.connected or v.market is None:
+                continue
+            for sym in v.market.symbols():
+                bid, ask = v.market.best_bid(sym), v.market.best_ask(sym)
+                if bid and ask:
+                    sig = self._gate(Signal(symbol=sym, side="buy", quantity=1, price=round(bid, 2)),
+                                     v.market, v.portfolio or portfolio, venue=v.name)
+                    if sig is not None:
+                        v.probed = True
+                        self._sig_venue = v.name
+                        log.info("VENUE PROBE %s: buy 1 %s @ %.2f (resting at the bid)", v.name, sym, sig.price)
+                        return sig
+        return None
 
     def _undo_plan_count(self, sig: Signal, qty: int) -> None:
         """The base class counted this order when it made it; take back what the gate removed."""
@@ -323,8 +482,10 @@ class MyTrader(ShockSwitchTrader):
             self._tick_stats((time.perf_counter() - t0) * 1e6)
 
     def _tick_core(self, market, portfolio):
+        self._sig_venue = None
         self._cash = float(getattr(portfolio, "cash", self._cash) or self._cash)
         nw = _net_worth(portfolio, market)
+        self._last_nw = nw
         if self._start_nw is None and nw > 0:
             self._start_nw = nw
         if self.rejects.n >= MAX_REJECTS:
@@ -341,6 +502,11 @@ class MyTrader(ShockSwitchTrader):
                 return sig                    # a flash lives ~2 s: it goes before any plan order
         if self._ready_t is None and not self._in_auction:
             self._ready_t = self.now()        # joined after the cross: already continuous
+        if not self._in_auction:
+            self._sample(market)
+            sig = self._link_signal(market, portfolio)
+            if sig is not None:
+                return sig                    # the echo is 3-8 s away: it goes before slower plans
 
         # a halted symbol's plan is paused, not advanced: its clocks must not run
         hidden = {s: self.plans.pop(s) for s in list(self.plans) if self._is_halted(s)}
@@ -357,6 +523,8 @@ class MyTrader(ShockSwitchTrader):
             return sig
         sig = self._gate(self._fallback(market, portfolio) or self._post_cross(market, portfolio),
                          market, portfolio)
+        if sig is None:
+            sig = self._venue_probe(market, portfolio)
         return sig
 
     def _fallback(self, market, portfolio):
@@ -409,3 +577,4 @@ if __name__ == "__main__":
                         datefmt="%H:%M:%S")
     logging.getLogger("trader.trader").setLevel(logging.DEBUG)   # shows "Ack: ..." lines
     MyTrader().run()
+
