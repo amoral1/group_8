@@ -149,6 +149,8 @@ class VenueBot(_AdaptedTraderBot):
     async def _on_session_event(self, msg) -> None:
         if msg.event == "FEE_SCHEDULE":
             self.hub.set_fee(self.name, msg.data or {})
+            if self.name != self.hub.primary:
+                return        # the strategy's fee-aware plans must see the HOUSE fee only, not the last venue to speak
         await super()._on_session_event(msg)
 
     async def _place_order(self, signal) -> None:

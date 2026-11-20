@@ -40,6 +40,9 @@ IPO_CASH_FRAC = 0.03        # ...but never more than 3 % of our cash at the top 
 IPO_CAP_FRAC = 1.0          # bid the TOP of the range: Week 4's 27.00 cap on a 24-28 range was never allocated
 
 # ── Week 7: flashes, quotas, hot-path timing ───────────────────────────────────
+LINK_FEE_BUDGET = 8.0        # $ of taker fee we accept per link order: the size shrinks as the venue gets dearer
+LINK_MAX_ORDERS = 80        # per block
+LINK_MAX_DEAR = 25          # ...and only this many on a venue charging >= 50 bps taker
 LINK_QTY = 40               # shares per lead-lag order (marketable limit on the routed venue)
 SHORT_CAP = 150             # a link order may leave us at most this short in one symbol (locate cap is 1,000)
 # found in the 1,000-session week-8 history with find_links.py (events +/-60 ticks removed, ~2M pairs per lag):
@@ -177,6 +180,7 @@ class MyTrader(ShockSwitchTrader):
         self._last_sample = -1e9
         self._trig: list = []                 # lead-lag triggers waiting for an order (bounded)
         self.link_orders = 0
+        self.link_dear = 0
         self.learner = LinkLearner(seed=_load_links())
         self.gate_log: list[str] = []         # every order the gate trimmed or dropped, and why
         self.rejects = _RejectCounter()
@@ -424,13 +428,18 @@ class MyTrader(ShockSwitchTrader):
         bid, ask = vm.best_bid(sym), vm.best_ask(sym)
         if not (bid and ask):
             return None
-        sig = self._gate(Signal(symbol=sym, side=side, quantity=LINK_QTY,
-                                price=round(ask if side == "buy" else bid, 2)),
+        px = ask if side == "buy" else bid
+        taker = self.hub.venues[venue].taker if (self.hub and venue) else self.taker
+        if self.link_orders >= LINK_MAX_ORDERS or (taker >= 0.005 and self.link_dear >= LINK_MAX_DEAR):
+            return None
+        qty = max(1, min(LINK_QTY, int(LINK_FEE_BUDGET / max(px * taker, 1e-9))))   # 400 bps house fee -> 1 share; 8 bps -> full size
+        sig = self._gate(Signal(symbol=sym, side=side, quantity=qty, price=round(px, 2)),
                          vm, vp, allow_short=True, venue=venue or "-")
         if sig is None:
             return None
         self._sig_venue = venue
         self.link_orders += 1
+        self.link_dear += taker >= 0.005
         log.info("LINK ORDER %s  %s %d %s @ %.2f on %s (%s->%s lag %d; #%d)", self._stamp({}), side,
                  sig.quantity, sym, sig.price, venue or "single", tr.leader, sym, tr.lag, self.link_orders)
         return sig
