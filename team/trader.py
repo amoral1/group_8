@@ -7,8 +7,8 @@ shorts. On top of the Week 3 shock handling this file adds the three Week 4 chec
   1. on_ipo      -> submit an indication in the ORCA bookbuild.
   2. post-cross  -> one small resting order AFTER the opening cross (continuous
                     trading), so we are not only active during the pre-open.
-  3. rejects     -> count the venue's "Exchange error" replies and stop trading
-                    at MAX_REJECTS (the check allows fewer than 10 rejected orders).
+  3. rejects     -> count the venue's "Exchange error" replies; the risk guard trips the kill switch at 8
+                    (RiskConfig.rej_total: the check allows fewer than 10 rejected orders).
 
 Run live:    TEAM_ID=group_8_trader_1 python -m team.trader
 """
@@ -26,6 +26,8 @@ from arena.trader import _AdaptedTraderBot
 import trader.trader as _tt
 from shared.messages import Signal
 from team.links import LinkLearner
+from team.risk import RiskGuard, install_signal_switch
+from team.venues import GuardedRisk
 from team.shock_bot import ShockSwitchTrader, _net_worth
 
 log = logging.getLogger("team")
@@ -57,16 +59,11 @@ FLASH_QTY = 1               # taker fee is 200 bps this block: a 20-share fade p
 FLASH_MAX_AGE_S = 4.0       # drop a queued flash after this long (the scored window is 5 s)
 STATS_EVERY = 600           # ticks between hot-path timing log lines (~5 min)
 
-# ── Week 5 risk limits: HARD limits, enforced in code on every order ──────────
-POSITION_LIMIT = 1000       # the scenario's per-symbol cap (season/week06.json)
-HARD_POSITION_CAP = 750     # we never go above this: 75 % of the limit leaves room for in-flight fills
-PENDING_TTL_S = 5.0         # a buy we sent counts toward the cap until it fills or this many seconds pass
-LIQ_FLOOR_FRAC = 0.80       # liquidation is at 50 % of starting cash; we stop BUYING below 80 % of our starting net worth
+# ── Phase 3: every limit, stop and switch lives in team/risk.py (RiskConfig). Only the resume deadline is here ──
 RESUME_DEADLINE_S = REACT_DEADLINE_S   # after TRADING_RESUMED: an order within this many seconds
 
 # ── opening cross / rejects ───────────────────────────────────────────────
 POST_CROSS_DELAY_S = 2.0    # let the first continuous quotes appear
-MAX_REJECTS = 8             # stop trading here; the check fails at 10
 
 
 
@@ -125,6 +122,20 @@ class _NoFlattenBot(_AdaptedTraderBot):
     symbols held that is ~10 rejects at once, and the check allows fewer than 10. Our
     score is net worth at the close, so there is nothing to gain: skip it."""
 
+    def __init__(self, owner) -> None:
+        super().__init__(owner)
+        self.risk = GuardedRisk(owner.guard, "V1")
+
+    async def connect(self) -> None:
+        await super().connect()
+        self._owner.guard.on_connect("V1")
+
+    async def listen(self) -> None:
+        try:
+            await super().listen()
+        finally:
+            self._owner.guard.on_disconnect("V1")
+
     async def flatten_all_positions(self) -> None:
         log.info("Session closed: NOT flattening (the venue would reject each order)")
 
@@ -134,6 +145,7 @@ class MyTrader(ShockSwitchTrader):
         """Self-test, then trade: one venue as before, or every venue in EXCHANGE_URLS (house venue first)."""
         from team.selftest import selftest
         selftest()
+        install_signal_switch(self.guard)
         try:
             from shared.exchange_url import exchange_urls
             urls, _ = exchange_urls()
@@ -159,14 +171,8 @@ class MyTrader(ShockSwitchTrader):
         self._in_auction = False              # True between SESSION_PREOPEN and the cross
         self._ready_t: float | None = None    # when continuous trading began (for us)
         self._probe_sent = False
-        self._halted = False                  # reject budget exhausted
-        self._halted_syms: set[str] = set()   # symbols under a TRADING_HALT right now
-        self._halt_t: dict[str, float] = {}   # when each halt began (bot clock)
-        self._market_halt = False             # MARKET_HALT: everything is halted
-        self._risk_off = False                # MARGIN_CALL seen: no more buying
-        self._liquidated = False              # LIQUIDATION seen: stop trading
-        self._start_nw: float | None = None
-        self._pending: dict[str, list[tuple[float, int]]] = {}   # symbol -> [(sent_at, qty)] unconfirmed buys
+        self.guard = RiskGuard(clock=lambda: self.now())   # Phase 3: limits, stops, kill switch, halt handling
+        self._halt_t: dict[str, float] = {}   # when each halt began (bot clock), to shift the plans' clocks
         self._flashes: list[dict] = []        # FLASH events not yet answered (at most a few, O(1) to scan)
         self.flash_seen = 0
         self.flash_answered = 0
@@ -199,7 +205,6 @@ class MyTrader(ShockSwitchTrader):
         if event == "SESSION_PREOPEN":
             # a new block is starting: forget anything left over from open play
             self._probe_sent = False
-            self._halted = False
             self._ready_t = None
             self.rejects.n = 0
             self.rejects.last = []
@@ -211,6 +216,7 @@ class MyTrader(ShockSwitchTrader):
         elif event == "AUCTION_RESULT" and data.get("phase") == "open":
             self._in_auction = False
             self._ready_t = self.now()        # continuous trading starts now
+        self.guard.on_event(event, data)      # halts, shocks, SSR, margin call, liquidation: the guard acts first
         self._risk_events(event, data)
         if event == "FLASH":
             self._flash_event(data)
@@ -224,38 +230,29 @@ class MyTrader(ShockSwitchTrader):
                      json.dumps(data, separators=(",", ":"), default=str)[:300])
         super().on_event(event, message, data)
 
-    # ── Week 5: halts, margin calls, liquidation ───────────────────────
+    # ── halts: the guard blocks the orders; this only keeps the shock plans' clocks honest ──
 
     def _risk_events(self, event: str, data: dict) -> None:
         sym = data.get("symbol")
         if event == "TRADING_HALT" and sym:
-            self._halted_syms.add(sym)
             self._halt_t[sym] = self.now()
         elif event == "TRADING_RESUMED" and sym:
-            self._halted_syms.discard(sym)
             dt = self.now() - self._halt_t.pop(sym, self.now())
             p = self.plans.get(sym)
             if p:
                 p.t0 += dt                    # the halt must not eat the plan's time windows
-            # prove activity resumes: if no order goes out soon, send a tiny one
+            # re-entry is deliberate: the guard enforces a cooldown and a reduced size, then this tiny order
+            # (sent REACT_DEADLINE_S after the resume) proves we are trading again
             self._owed = {"t": self.now(), "syms": [sym]}
             log.info("RESUMED %s after %.0fs halt; plan %s", sym, dt, "kept" if p else "none")
         elif event == "MARKET_HALT":
-            self._market_halt = True
             self._halt_t["*"] = self.now()
         elif event == "MARKET_RESUMED":
             dt = self.now() - self._halt_t.pop("*", self.now())
-            self._market_halt = False
             for p in self.plans.values():
                 p.t0 += dt
             self._owed = {"t": self.now(), "syms": list(self.plans) or list(self._mids)[:3]}
             log.info("MARKET RESUMED after %.0fs halt", dt)
-        elif event == "MARGIN_CALL":
-            self._risk_off = True
-            log.warning("MARGIN_CALL: buying disabled, de-risking only")
-        elif event == "LIQUIDATION":
-            self._liquidated = True
-            log.warning("LIQUIDATION: trading stopped")
 
     # ── Week 7: FLASH = unannounced 1.5-2.5 % jump that walks back in ~2 s ──
 
@@ -323,65 +320,77 @@ class MyTrader(ShockSwitchTrader):
             log.info("LINKS %s | link orders=%d", self.learner.summary(), self.link_orders)
 
     def _is_halted(self, sym: str) -> bool:
-        return self._market_halt or sym in self._halted_syms
-
-    def _cap_room(self, sym: str, pos: int) -> int:
-        """Shares we may still BUY in sym: the hard cap minus holdings minus fresh unconfirmed buys."""
-        now = self.now()
-        live = [(t, q) for t, q in self._pending.get(sym, []) if now - t < PENDING_TTL_S]
-        self._pending[sym] = live
-        return max(0, HARD_POSITION_CAP - max(pos, 0) - sum(q for _, q in live if q > 0))
-
-    def _pending_sells(self, sym: str) -> int:
-        now = self.now()
-        return sum(-q for t, q in self._pending.get(sym, []) if q < 0 and now - t < PENDING_TTL_S)
+        return self.guard.is_halted(sym)
 
     def _gate(self, sig: Signal | None, market, portfolio, allow_short: bool = False,
-              venue: str | None = None) -> Signal | None:
-        """The last line of defence: nothing leaves the bot unless it passes every hard rule."""
+              venue: str | None = None, closing: bool = False) -> Signal | None:
+        """Every order passes through RiskGuard.check_order BEFORE it is emitted: trimmed or dropped, never sent
+        over a limit. `market`/`portfolio` are those of the venue the order will go to."""
         if sig is None:
             return None
-        sym, side, qty = sig.symbol, sig.side, int(sig.quantity)
-        pos = int(portfolio.positions.get(sym, 0))          # on THIS venue: what we can sell
-        total = self._total_pos(sym, pos)                     # across venues: what the cap counts
-        nw = _net_worth(portfolio, market) if venue is None else self._last_nw
-        reason = None
-        if self._liquidated:
-            reason = "liquidated"
-        elif self._is_halted(sym):
-            reason = "symbol halted"
-        elif side == "sell":
-            low = nw and self._start_nw and nw < LIQ_FLOOR_FRAC * self._start_nw
-            room = max(pos, 0) if not allow_short or low else max(pos, 0) + max(0, SHORT_CAP + min(total, 0) - self._pending_sells(sym))
-            qty = min(qty, room)          # plain orders: only what we hold. Link orders: up to SHORT_CAP short.
-            if qty <= 0:
-                reason = "nothing to sell" if not allow_short else f"short cap {SHORT_CAP}"
-        else:
-            if self._risk_off:
-                reason = "margin call: no buying"
-            elif self._start_nw and nw and nw < LIQ_FLOOR_FRAC * self._start_nw:
-                reason = "below liquidation-safety floor: no buying"
-            else:
-                qty = min(qty, self._cap_room(sym, total))   # hard per-symbol position cap
-                if qty <= 0:
-                    reason = f"position cap {HARD_POSITION_CAP} (limit {POSITION_LIMIT})"
-        if reason:
-            self.gate_log.append(f"DROP {side} {sig.quantity} {sym}: {reason}")
-            log.info("GATE dropped %s %d %s: %s", side, sig.quantity, sym, reason)
-            self._undo_plan_count(sig, int(sig.quantity))
+        sym, side, want = sig.symbol, sig.side, int(sig.quantity)
+        vname = venue if venue and venue != "-" else (self.hub.primary if self.hub else "V1")
+        d = self.guard.check_order(sym, side, want, float(sig.price), bid=market.best_bid(sym),
+                                   ask=market.best_ask(sym), venue=vname, closing=closing,
+                                   allow_short=allow_short, short_cap=SHORT_CAP,
+                                   venue_pos=int(portfolio.positions.get(sym, 0)))
+        if not d.ok:
+            if d.guard != "HALT":             # a halted symbol is silent by design
+                self.gate_log.append(f"DROP {side} {want} {sym}: {d.guard} {d.why}")
+            self._undo_plan_count(sig, want)
             return None
-        if qty != int(sig.quantity):
-            self.gate_log.append(f"TRIM {side} {sig.quantity}->{qty} {sym}")
-            log.info("GATE trimmed %s %d->%d %s", side, sig.quantity, qty, sym)
-            self._undo_plan_count(sig, int(sig.quantity) - qty)
-            sig = Signal(symbol=sym, side=side, quantity=qty, price=sig.price)
-        self._pending.setdefault(sym, []).append((self.now(), qty if side == "buy" else -qty))
+        if d.qty != want:
+            self.gate_log.append(f"TRIM {side} {want}->{d.qty} {sym}: {d.guard}")
+            self._undo_plan_count(sig, want - d.qty)
+            sig = Signal(symbol=sym, side=side, quantity=d.qty, price=sig.price)
+        self.guard.reserve(sym, side, sig.quantity, vname)
         return sig
 
-    def _total_pos(self, sym: str, own: int) -> int:
-        if self.hub is None:
-            return own
-        return sum(int(v.portfolio.positions.get(sym, 0)) for v in self.hub.venues.values() if v.portfolio is not None) or own
+    def _feed_guard(self, market, portfolio, nw: float) -> None:
+        """Give the guard this tick's facts: positions and equity per venue, marks, the reject count."""
+        g = self.guard
+        if self.hub is not None:
+            for name, v in self.hub.venues.items():
+                if v.portfolio is not None and v.market is not None and v.connected:
+                    g.sync_positions(name, v.portfolio.positions)
+                    g.on_equity(name, nw if name == self.hub.primary else _net_worth(v.portfolio, v.market))
+        else:
+            g.sync_positions("V1", portfolio.positions)
+            g.on_equity("V1", nw)
+        g.on_marks({s: market.mid_price(s) for s in market.symbols()
+                    if market.best_bid(s) and market.best_ask(s) and market.mid_price(s)})
+        g.on_reject_total(self.rejects.n)
+
+    def _guard_exit(self, market, portfolio) -> Signal | None:
+        """The guard's own orders: stop-loss exits and the kill switch's flatten. One per tick, largest first."""
+        for f in self.guard.poll():
+            venue, vm, vp = None, market, portfolio
+            if self.hub is not None:
+                names = [self.hub.primary] + [n for n in self.hub.venues if n != self.hub.primary]
+                for n in names:
+                    v = self.hub.venues[n]
+                    if v.portfolio is not None and v.market is not None and v.connected \
+                            and v.portfolio.positions.get(f.symbol, 0) != 0:
+                        venue, vm, vp = n, v.market, v.portfolio
+                        break
+            held = int(vp.positions.get(f.symbol, 0))
+            if not held:
+                continue
+            bid, ask = vm.best_bid(f.symbol), vm.best_ask(f.symbol)
+            slip = self.guard.cfg.stop_slip              # price the exit THROUGH the touch (the mark is a mid: in a gapped
+            px = f.px_hint                               # book a limit 1 % below it can still sit above every bid)
+            if f.side == "sell" and bid:
+                px = round(bid * (1 - slip), 2)
+            elif f.side == "buy" and ask:
+                px = round(ask * (1 + slip), 2)
+            sig = self._gate(Signal(symbol=f.symbol, side=f.side, quantity=min(f.qty, abs(held)), price=px),
+                             vm, vp, allow_short=True, venue=venue, closing=True)
+            if sig is not None:
+                self._sig_venue = venue if venue != (self.hub.primary if self.hub else None) else None
+                log.info("GUARD EXIT %s  %s %d %s @ %.2f | %s", self._stamp({}), sig.side, sig.quantity,
+                         sig.symbol, sig.price, f.why)
+                return sig
+        return None
 
     # ── Week 8: lead-lag links and two-venue routing ─────────────────────
 
@@ -474,6 +483,9 @@ class MyTrader(ShockSwitchTrader):
     def on_ipo(self, symbol: str, lo: float, hi: float, shares: int, data: dict):
         """One indication per bot (resubmitting replaces it); cash is only debited
         for shares actually allocated at pricing."""
+        if self.guard.kill.active:
+            log.warning("IPO BID %s skipped: kill switch is on (%s)", symbol, self.guard.kill.reason)
+            return None
         cap = round(lo + IPO_CAP_FRAC * (hi - lo), 2)
         by_cash = int(IPO_CASH_FRAC * self._cash / hi) if self._cash > 0 else IPO_QTY
         qty = max(1, min(IPO_QTY, by_cash, max(1, shares // 10)))
@@ -487,6 +499,10 @@ class MyTrader(ShockSwitchTrader):
         t0 = time.perf_counter()
         try:
             return self._tick_core(market, portfolio)
+        except Exception as exc:              # a bug in the strategy must never crash the bot or spam the venue
+            log.exception("on_tick raised; no order this tick")
+            self.guard.on_error(exc)
+            return None
         finally:
             self._tick_stats((time.perf_counter() - t0) * 1e6)
 
@@ -495,16 +511,12 @@ class MyTrader(ShockSwitchTrader):
         self._cash = float(getattr(portfolio, "cash", self._cash) or self._cash)
         nw = _net_worth(portfolio, market)
         self._last_nw = nw
-        if self._start_nw is None and nw > 0:
-            self._start_nw = nw
-        if self.rejects.n >= MAX_REJECTS:
-            if not self._halted:
-                self._halted = True
-                log.warning("REJECT BUDGET reached (%d): trading halted. Last: %s",
-                            self.rejects.n, self.rejects.last)
-            return None
-        if self._liquidated:
-            return None
+        self._feed_guard(market, portfolio, nw)
+        sig = self._guard_exit(market, portfolio)
+        if sig is not None:
+            return sig                        # a stop-loss or flatten exit goes before anything else
+        if self.guard.kill.active:
+            return None                       # kill switch: no new orders at all
         if self._flashes and not self._in_auction:
             sig = self._flash_signal(market, portfolio)
             if sig is not None:
@@ -577,6 +589,7 @@ class MyTrader(ShockSwitchTrader):
 
     def on_fill(self, side, symbol, quantity, price):
         log.info("FILL  %-4s %s  %d %s @ %.2f", side, self._stamp({}), quantity, symbol, price)
+        self.guard.on_fill(side, symbol, quantity, price)
         super().on_fill(side, symbol, quantity, price)
 
 
