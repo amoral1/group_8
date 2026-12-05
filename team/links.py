@@ -1,4 +1,7 @@
-"""Online lead-lag learner: finds 'leader moves, follower echoes it k ticks later' pairs while the bot runs.
+"""Vectorised (after) implementation: the per-pair statistics live in numpy arrays and are updated in one shot per sample.
+The reference loop version is team/links_ref.py; tests/test_ops.py checks that both give identical triggers.
+
+Online lead-lag learner: finds 'leader moves, follower echoes it k ticks later' pairs while the bot runs.
 
 Week 8 hides three such links (follower echoes 30-50 % of the leader's move, same or opposite sign,
 3-8 ticks later). Nothing tells us which, so we estimate them from the live marks:
@@ -15,8 +18,10 @@ off again if its own live predictions hit < MIN_HIT after MIN_JUDGED judged pred
 from __future__ import annotations
 
 import math
+
+import numpy as np
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 LAGS = (3, 4, 5, 6, 7, 8)
 ALPHA = 1 / 300.0          # EW weight per sample: effective window ~300 s
@@ -39,29 +44,6 @@ class Trigger:
 
 
 @dataclass
-class _Stat:
-    sxy: float = 0.0
-    sxx: float = 1e-12
-    syy: float = 1e-12
-    n: int = 0
-
-    def add(self, x: float, y: float) -> None:
-        a = ALPHA if self.n >= 1 / ALPHA else 1.0 / (self.n + 1)    # plain mean at first, then EW
-        self.sxy += a * (x * y - self.sxy)
-        self.sxx += a * (x * x - self.sxx)
-        self.syy += a * (y * y - self.syy)
-        self.n += 1
-
-    @property
-    def corr(self) -> float:
-        return self.sxy / math.sqrt(max(self.sxx * self.syy, 1e-30))   # flat quotes decay the moments toward 0
-
-    @property
-    def beta(self) -> float:
-        return self.sxy / max(self.sxx, 1e-15)
-
-
-@dataclass
 class _Link:
     leader: str
     follower: str
@@ -75,12 +57,24 @@ class _Link:
     off: bool = False
 
 
+_NL = len(LAGS)
+_MAXLAG = LAGS[-1]
+_LAG_IX = np.array(LAGS)
+
+
 class LinkLearner:
+    """Same behaviour as links_ref.LinkLearner, without the 90 x 6 Python loop per sample.
+
+    State is a few fixed-size numpy arrays (symbols x symbols x lags), grown by doubling when a new symbol appears (an IPO):
+      SXY, SXX, SYY, CNT : exponentially weighted moments and sample counts per (lag, leader i, follower j)
+      HR                 : the last MAXLAG+1 one-tick returns of every symbol (a small shift buffer)
+    One sample = a handful of array operations on (6, N, N) arrays: O(1) in time, no per-pair Python."""
+
     def __init__(self, seed: list[dict] | None = None) -> None:
-        self._last: dict[str, float] = {}
-        self._hist: dict[str, deque] = {}                 # recent returns per symbol, newest last
-        self._var: dict[str, float] = {}                  # EW variance of 1-tick returns
-        self._st: dict[tuple[str, str, int], _Stat] = {}
+        self._ix: dict[str, int] = {}
+        self._names: list[str] = []
+        self._cap = 16
+        self._alloc(self._cap)
         self.links: dict[tuple[str, str], _Link] = {}
         self._pending: deque = deque(maxlen=60)           # (due_t, link, mid_at_trigger, direction)
         self._samples = 0
@@ -90,46 +84,95 @@ class LinkLearner:
                 s["leader"], s["follower"], int(s["lag"]), 1 if s.get("sign", 1) >= 0 else -1,
                 float(s.get("corr", 0.5)), seeded=True)
 
+    def _alloc(self, n: int) -> None:
+        def grow(a, shape, fill):
+            out = np.full(shape, fill, dtype=a.dtype if a is not None else np.float64)
+            if a is not None:
+                sl = tuple(slice(0, d) for d in a.shape)
+                out[sl] = a
+            return out
+        g = lambda name: getattr(self, name, None)
+        self.SXY = grow(g("SXY"), (_NL, n, n), 0.0)
+        self.SXX = grow(g("SXX"), (_NL, n, n), 1e-12)
+        self.SYY = grow(g("SYY"), (_NL, n, n), 1e-12)
+        cnt = g("CNT")
+        self.CNT = np.zeros((_NL, n, n), np.int64)
+        if cnt is not None:
+            self.CNT[:, :cnt.shape[1], :cnt.shape[2]] = cnt
+        self.HR = grow(g("HR"), (n, _MAXLAG + 1), 0.0)
+        hl = g("HLEN")
+        self.HLEN = np.zeros(n, np.int64)
+        if hl is not None:
+            self.HLEN[:len(hl)] = hl
+        self.LAST = grow(g("LAST"), (n,), np.nan)
+        self.VAR = grow(g("VAR"), (n,), np.nan)
+        self._eye = np.eye(n, dtype=bool)
+        self._cap_alloc = n
+
+    def _index(self, s: str) -> int:
+        i = self._ix.get(s)
+        if i is None:
+            i = self._ix[s] = len(self._names)
+            self._names.append(s)
+            if i >= self._cap:
+                self._cap *= 2
+                self._alloc(self._cap)
+        return i
+
     # ── one sample per second ─────────────────────────────────────────
     def update(self, t: float, mids: dict[str, float]) -> list[Trigger]:
-        rets: dict[str, float] = {}
-        for s, m in mids.items():
-            p = self._last.get(s)
-            self._last[s] = m
-            if p and m > 0 and p > 0:
-                rets[s] = math.log(m / p)
+        idx = [self._index(s) for s in mids]
+        ix = np.fromiter(idx, np.int64, len(idx))
+        m = np.fromiter(mids.values(), np.float64, len(idx))
+        p = self.LAST[ix]
+        self.LAST[ix] = m
+        ok = np.isfinite(p) & (p > 0) & (m > 0)
+        n = self._cap
+        y = np.zeros(n)
+        has = np.zeros(n, bool)
+        y[ix[ok]] = np.log(m[ok] / p[ok])
+        has[ix[ok]] = True
         self._judge(t, mids)
-        if len(rets) < 2:
+        if has.sum() < 2:
             return []
-        for s, r in rets.items():                          # EW variance first, so z uses past volatility
-            self._var[s] = self._var.get(s, r * r) * (1 - ALPHA) + ALPHA * r * r
-        maxlag = LAGS[-1]
-        for j, y in rets.items():
-            for i, h in self._hist.items():
-                if i == j or len(h) < maxlag:
-                    continue
-                for k in LAGS:
-                    key = (i, j, k)
-                    st = self._st.get(key)
-                    if st is None:
-                        st = self._st[key] = _Stat()
-                    st.add(h[-k], y)
-        for s, r in rets.items():
-            self._hist.setdefault(s, deque(maxlen=maxlag + 1)).append(r)
+        r2 = y * y
+        self.VAR = np.where(has, np.where(np.isnan(self.VAR), r2, self.VAR) * (1 - ALPHA) + ALPHA * r2, self.VAR)  # EW variance first
+        valid_x = self.HLEN >= _MAXLAG                      # leaders with a full history (before this sample is appended)
+        M = (valid_x[:, None] & has[None, :]) & ~self._eye
+        if M.any():
+            X = self.HR[:, -_LAG_IX].T                      # (L, N): the leader's return k samples ago
+            a = np.where(self.CNT >= 1 / ALPHA, ALPHA, 1.0 / (self.CNT + 1))
+            w = np.where(M[None], a, 0.0)                   # weight 0 = pair not updated this sample
+            xy = X[:, :, None] * y[None, None, :]
+            self.SXY += w * (xy - self.SXY)
+            self.SXX += w * (X[:, :, None] ** 2 - self.SXX)
+            self.SYY += w * (r2[None, None, :] - self.SYY)
+            self.CNT += M[None]
+        rows = np.nonzero(has)[0]
+        self.HR[rows, :-1] = self.HR[rows, 1:]
+        self.HR[rows, -1] = y[rows]
+        self.HLEN[rows] = np.minimum(self.HLEN[rows] + 1, _MAXLAG + 1)
         self._samples += 1
         if self._samples % REFIT_EVERY == 0 and self._samples >= MIN_SAMPLES:
             self._refit()
-        return self._fire(t, rets, mids)
+        return self._fire(t, {self._names[i]: float(y[i]) for i in rows}, mids)
+
+    def corr_table(self) -> np.ndarray:
+        """(L, N, N) correlation of leader return k samples ago vs follower return now."""
+        return self.SXY / np.sqrt(np.maximum(self.SXX * self.SYY, 1e-30))
 
     def _refit(self) -> None:
+        nn = len(self._names)
+        C = self.corr_table()[:, :nn, :nn]
+        enough = self.CNT[:, :nn, :nn] >= MIN_SAMPLES
+        A = np.where(enough, np.abs(C), -1.0)
+        k_best = A.argmax(axis=0)                           # first lag wins ties, like the loop version
         best: dict[tuple[str, str], tuple[float, int]] = {}
-        for (i, j, k), st in self._st.items():
-            if st.n < MIN_SAMPLES:
-                continue
-            c = st.corr
-            b = best.get((i, j))
-            if b is None or abs(c) > abs(b[0]):
-                best[(i, j)] = (c, k)
+        jj, ii = np.nonzero(A.max(axis=0).T >= 0)          # follower-major, like the reference's insertion order
+        for i, j in zip(ii.tolist(), jj.tolist()):
+            if i != j:
+                kl = int(k_best[i, j])
+                best[(self._names[i], self._names[j])] = (float(C[kl, i, j]), LAGS[kl])
         best_follower: dict[str, tuple[float, str]] = {}
         best_leader: dict[str, tuple[float, str]] = {}
         for (i, j), (c, k) in best.items():
@@ -161,7 +204,9 @@ class LinkLearner:
             r = rets.get(i)
             if r is None or ln.off or t - ln.last_t < COOLDOWN_S or j not in mids:
                 continue
-            sd = math.sqrt(self._var.get(i, 0.0))
+            vi = self._ix.get(i)
+            v = self.VAR[vi] if vi is not None else 0.0
+            sd = math.sqrt(v) if v == v else 0.0
             if sd <= 0 or abs(r) < BIG_Z * sd:
                 continue
             d = (1 if r > 0 else -1) * ln.sign

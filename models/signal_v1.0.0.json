@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0",
+  "model": "1 logistic",
+  "features": [
+    "r1",
+    "r5",
+    "r20",
+    "sma_gap",
+    "ema_gap",
+    "rsi",
+    "macd_hist",
+    "boll_z",
+    "vol20",
+    "spread_bps",
+    "imb",
+    "vol_ema",
+    "tod",
+    "echo_L",
+    "echo_1",
+    "echo_3"
+  ],
+  "horizon_ticks": 8,
+  "hold_ticks": 8,
+  "links": {
+    "GOOGL": {
+      "leader": "AMD",
+      "lag": 6,
+      "sign": 1
+    },
+    "AMZN": {
+      "leader": "NFLX",
+      "lag": 8,
+      "sign": -1
+    },
+    "TSLA": {
+      "leader": "MSFT",
+      "lag": 4,
+      "sign": -1
+    }
+  },
+  "threshold": 0.0,
+  "expected_hit_rate": 0.6642730664739899,
+  "trained_through": "session 999 (last of 1000 week-8 history sessions)",
+  "trained_at_epoch": 1795922572.060967,
+  "seed": 0,
+  "sklearn": "1.8.0",
+  "git_sha": "not-a-git-repo",
+  "breakeven_cost_bp": 4.768050975665878,
+  "cost_scenarios_bp": {
+    "lab 1bp": 1.0,
+    "fee 8bp": 8.0,
+    "fee+spread 16bp": 16.0
+  },
+  "metrics": {
+    "lab 1bp": {
+      "mean_auc": 0.7540844571892027,
+      "std_auc": 0.005465323866302333,
+      "mean_net_pnl_bp_per_session": 901.7022643082506,
+      "std_net_pnl_bp_per_session": 99.5080302878844,
+      "mean_sharpe": 6.558676210910392,
+      "per_fold_net_pnl_bp": [
+        978.723,
+        965.312,
+        968.3,
+        933.799,
+        729.947,
+        834.133
+      ]
+    },
+    "fee 8bp": {
+      "mean_auc": 0.7540844571892027,
+      "std_auc": 0.005465323866302333,
+      "mean_net_pnl_bp_per_session": -773.4119766933142,
+      "std_net_pnl_bp_per_session": 359.8040178218948,
+      "mean_sharpe": -4.525775636622888,
+      "per_fold_net_pnl_bp": [
+        -448.16,
+        -620.468,
+        -500.746,
+        -637.882,
+        -1344.189,
+        -1089.026
+      ]
+    },
+    "fee+spread 16bp": {
+      "mean_auc": 0.7540844571892027,
+      "std_auc": 0.005465323866302333,
+      "mean_net_pnl_bp_per_session": -2687.828252123674,
+      "std_net_pnl_bp_per_session": 659.0476919426371,
+      "mean_sharpe": -11.286614004427847,
+      "per_fold_net_pnl_bp": [
+        -2078.883,
+        -2432.787,
+        -2179.657,
+        -2434.089,
+        -3714.63,
+        -3286.923
+      ]
+    }
+  },
+  "walk_forward": {
+    "n_splits": 6,
+    "embargo_sessions": 1
+  },
+  "sha256": "7c50d1bc1d044c4a88c10ecaadec70e45a9511100414081528cf4a6e234a1714"
+}
