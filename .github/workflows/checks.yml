@@ -8,7 +8,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11", cache: pip}
       - run: pip install -r requirements.txt
-      - name: lint (errors only: syntax, undefined names, unused imports in the bot)
+      - name: lint (errors and unused imports)
         run: ruff check --select E9,F63,F7,F82,F401 team/ scripts/profile_on_tick.py scripts/profile_table.py scripts/explain.py scripts/health_view.py
       - name: unit + ops tests
         run: make test
@@ -16,7 +16,7 @@ jobs:
         run: |
           PYTHONPATH=engine:. python -c "import arena, team.trader"
           PYTHONPATH=engine:. python -c "import trader.trader, broker.broker, exchange.server"
-      - name: startup self-test passes (logs SELFTEST PASS, never blocks the bot)
+      - name: startup self-test
         run: |
           PYTHONPATH=engine:. python -c "
           import logging, sys
