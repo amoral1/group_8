@@ -1,0 +1,4 @@
+# Added for the Week 9 ML signal and the ops scripts (append to requirements.txt)
+scikit-learn>=1.8,<1.9          # the fitted signal pipeline in models/ was saved with 1.8.0
+joblib>=1.3                     # loads the artifact
+matplotlib>=3.7                 # scripts/health_view.py (monitoring picture)
