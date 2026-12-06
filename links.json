@@ -1,0 +1,23 @@
+[
+ {
+  "leader": "AMD",
+  "follower": "GOOGL",
+  "lag": 6,
+  "sign": 1,
+  "corr": 0.6115
+ },
+ {
+  "leader": "NFLX",
+  "follower": "AMZN",
+  "lag": 8,
+  "sign": -1,
+  "corr": -0.3326
+ },
+ {
+  "leader": "MSFT",
+  "follower": "TSLA",
+  "lag": 4,
+  "sign": -1,
+  "corr": -0.1713
+ }
+]

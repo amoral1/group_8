@@ -1,0 +1,125 @@
+{
+ "name": "tells",
+ "version": "1.0.0",
+ "created_utc": "2026-12-06T03:00:32Z",
+ "tell_max_qty": 8,
+ "big_min_qty": 15,
+ "isolation_ticks": 4,
+ "horizon_ticks": 8,
+ "train_sessions": "0-149",
+ "test_sessions": "150-199",
+ "table": {
+  "1": {
+   "n_train": 6048,
+   "p_follow_train": 0.4897,
+   "n_test": 1918,
+   "p_follow_test": 0.501,
+   "big_order_rate": 0.6732,
+   "direction": 0
+  },
+  "2": {
+   "n_train": 5952,
+   "p_follow_train": 0.5077,
+   "n_test": 2029,
+   "p_follow_test": 0.4973,
+   "big_order_rate": 0.6646,
+   "direction": 0
+  },
+  "3": {
+   "n_train": 3439,
+   "p_follow_train": 0.7947,
+   "n_test": 1151,
+   "p_follow_test": 0.7958,
+   "big_order_rate": 0.3902,
+   "direction": 1
+  },
+  "4": {
+   "n_train": 3271,
+   "p_follow_train": 0.2057,
+   "n_test": 1126,
+   "p_follow_test": 0.2016,
+   "big_order_rate": 0.3772,
+   "direction": -1
+  },
+  "5": {
+   "n_train": 3497,
+   "p_follow_train": 0.2133,
+   "n_test": 1217,
+   "p_follow_test": 0.1964,
+   "big_order_rate": 0.3934,
+   "direction": -1
+  },
+  "6": {
+   "n_train": 3466,
+   "p_follow_train": 0.7957,
+   "n_test": 1116,
+   "p_follow_test": 0.8217,
+   "big_order_rate": 0.389,
+   "direction": 1
+  },
+  "7": {
+   "n_train": 5997,
+   "p_follow_train": 0.4951,
+   "n_test": 1961,
+   "p_follow_test": 0.4957,
+   "big_order_rate": 0.6687,
+   "direction": 0
+  },
+  "8": {
+   "n_train": 5908,
+   "p_follow_train": 0.4986,
+   "n_test": 2001,
+   "p_follow_test": 0.4948,
+   "big_order_rate": 0.6697,
+   "direction": 0
+  }
+ },
+ "heldout_accuracy": {
+  "lookup rule (informative sizes only)": {
+   "acc": 0.8048,
+   "n": 4610
+  },
+  "follow the tell's side": {
+   "acc": 0.4977,
+   "n": 12519
+  },
+  "fade the tell's side": {
+   "acc": 0.5023,
+   "n": 12519
+  },
+  "logistic, raw quantity (all sizes)": {
+   "acc": 0.4977,
+   "n": 12519
+  },
+  "logistic, raw quantity (informative sizes 3-6 only)": {
+   "acc": 0.4987,
+   "n": 4610
+  },
+  "logistic, one-hot quantity (all sizes)": {
+   "acc": 0.6131,
+   "n": 12519
+  },
+  "logistic, one-hot quantity (informative sizes 3-6 only)": {
+   "acc": 0.8048,
+   "n": 4610
+  },
+  "random forest, quantity+side+book+time (all sizes)": {
+   "acc": 0.6172,
+   "n": 12519
+  },
+  "random forest, quantity+side+book+time (informative sizes 3-6 only)": {
+   "acc": 0.8048,
+   "n": 4610
+  },
+  "gradient boosting, same features (all sizes)": {
+   "acc": 0.6116,
+   "n": 12519
+  },
+  "gradient boosting, same features (informative sizes 3-6 only)": {
+   "acc": 0.8046,
+   "n": 4610
+  }
+ },
+ "big_order_follows_rate_informative": 0.3941,
+ "rows_sha256": "503b8e2ed96c190e0cca93bdd78ccf83e6ec144902bbf68909809ff3abbbd4fd"
+}

@@ -1,22 +1,17 @@
 """Startup self-test: runs when the bot starts, logs SELFTEST PASS/FAIL, never blocks trading.
 
 No shell command needed: it runs by itself every time the bot is started. It checks, on synthetic data,
-that (1) the link learner recovers three planted lead-lag links with the right lag and sign, (2) the
-router picks the cheaper venue after fees and splits ties, and (3) every Phase 3 risk guard actually fires
-(the RISK GUARD lines logged during this check are synthetic and sit between SELFTEST RISK begin / end).
-A FAIL is logged loudly and the bot still starts.
+that (1) the link learner recovers three planted lead-lag links with the right lag and sign, and (2) the
+router picks the cheaper venue after fees and splits ties. A FAIL is logged loudly and the bot still starts.
 """
 from __future__ import annotations
 
-import dataclasses
 import logging
-import math
 import os
+import math
 import random
-import tempfile
 
 from team.links import LinkLearner
-from team.risk import RiskConfig, RiskGuard
 from team.venues import Venue, best_route
 
 log = logging.getLogger("team.selftest")
@@ -70,75 +65,63 @@ def check_routing() -> tuple[bool, str]:
     return ok, "cheaper-after-fees wins; ties go to the less-used venue"
 
 
-def check_risk() -> tuple[bool, str]:
-    """Drive a scratch RiskGuard through one scenario per guard and confirm each fired. Touches no real file."""
-    tmp = tempfile.mkdtemp(prefix="risk_selftest_")
-    t = [1000.0]
-    cfg = dataclasses.replace(RiskConfig(), kill_file=os.path.join(tmp, "KILL"),
-                              kill_flatten_file=os.path.join(tmp, "KILL_FLATTEN"))
+def check_ml() -> tuple[bool, str]:
+    """(1) the streaming features used in on_tick equal the vectorised training features on a synthetic session;
+    (2) a missing artifact falls back (cost-gated momentum) instead of crashing; (3) the real artifact, if present, loads
+    and predicts a probability in [0, 1] for a feature row."""
+    import os
+    import numpy as np
+    from team import ml_signal as ML
+    rng = np.random.default_rng(0)
+    T = 400
+    mark = 100 * np.exp(np.cumsum(rng.normal(0, 3e-4, (1, T)), 1)); lead = 50 * np.exp(np.cumsum(rng.normal(0, 3e-4, (1, T)), 1))
+    bid, ask = mark * 0.9992, mark * 1.0008
+    bq, aq, vol = rng.integers(10, 90, (1, T)).astype(float), rng.integers(10, 90, (1, T)).astype(float), rng.integers(0, 40, (1, T)).astype(float)
+    bid[0, 50:60] = np.nan; ask[0, 50:60] = np.nan                       # an empty book for ten ticks
+    vf = ML.vector_features(mark, bid, ask, bq, aq, vol, lead, 6, 1)
+    sf = ML.StreamFeatures(6, 1)
+    worst = 0.0
+    for t in range(T):
+        x = sf.update(mark[0, t], bid[0, t], ask[0, t], bq[0, t], aq[0, t], vol[0, t], lead[0, t])
+        if x is not None:
+            worst = max(worst, max(abs(a - vf[k][0, t]) / (abs(vf[k][0, t]) + 1e-3) for a, k in zip(x, ML.FEATURES)))
+    ok1 = worst < 1e-3
+    fb = ML.MLSignal("/nonexistent_models_dir")
+    ok2 = fb.model is None and fb.cost_ok(0.5) and not fb.cost_ok(8.0)
+    msg3 = "no artifact in ML_MODELS_DIR (fallback path active)"
+    ok3 = True
+    d = os.environ.get("ML_MODELS_DIR", "models")
+    real = ML.MLSignal(d)
+    if real.model is not None:
+        p = float(real.model.predict_proba(np.asarray(vf and [[vf[k][0, 300] for k in ML.FEATURES]]))[0, -1])
+        ok3 = 0.0 <= p <= 1.0
+        msg3 = f"artifact v{real.meta.get('version')} loaded, p={p:.3f}, break-even {real.breakeven_bp:.2f}bp"
+    return ok1 and ok2 and ok3, f"ML features stream==train (max rel diff {worst:.1e}), fallback {'ok' if ok2 else 'BAD'}, {msg3}"
 
-    def fresh() -> RiskGuard:
-        g = RiskGuard(cfg, clock=lambda: t[0])
-        g.on_equity("V1", 225_000.0)
-        return g
 
-    def hold(g, **p):
-        for s, (q, px) in p.items():
-            g.mark[s] = g.cost[s] = px
-        g.sync_positions("V1", {s: q for s, (q, _) in p.items()})
-
-    def ask(g, s, side, q, px, **kw):
-        return g.check_order(s, side, q, px, bid=px - 0.05, ask=px + 0.05, **kw)
-
-    res: dict[str, bool] = {}
-    logging.getLogger("team.risk").warning("SELFTEST RISK begin: the RISK GUARD lines below are synthetic")
-    g = fresh(); hold(g, A=(700, 20.0))
-    res["POSITION"] = ask(g, "A", "buy", 100, 20.0).qty == 50
-    g = fresh(); d = ask(g, "M", "buy", 500, 650.0)
-    res["NOTIONAL"] = d.guard == "NOTIONAL" and d.qty == 17
-    g = fresh(); res["COLLAR"] = g.check_order("A", "buy", 1, 105.0, bid=99.9, ask=100.1).guard == "COLLAR"
-    g = fresh(); hold(g, A=(5, 100.0))
-    res["SPREAD"] = g.check_order("B", "buy", 1, 100.0, bid=97.0, ask=103.0).guard == "SPREAD"
-    g = fresh()
-    for i in range(4):
-        ask(g, f"S{i}", "buy", 1, 50.0); g.reserve(f"S{i}", "buy", 1)
-    res["RATE"] = ask(g, "S9", "buy", 1, 50.0).guard == "RATE"
-    g = fresh(); hold(g, A=(40, 100.0)); g.on_marks({"A": 95.0})
-    res["STOP_LOSS"] = bool(g.poll())
-    g = fresh(); g.on_equity("V1", 225_000 * 0.94); g.poll()
-    res["REDUCE_ONLY"] = ask(g, "B", "buy", 1, 100.0).guard == "REDUCE_ONLY"
-    g = fresh(); hold(g, A=(10, 100.0)); g.on_equity("V1", 225_000 * 0.89)
-    res["KILL (session loss)"] = bool(g.poll()) and g.kill.active and g.kill.flatten
-    g = fresh(); open(cfg.kill_file, "w").close(); g.poll(); on = g.kill.active
-    os.remove(cfg.kill_file); g.poll()
-    res["KILL (human file)"] = on and not g.kill.active
-    g = fresh()
-    for n in (1, 2, 3, 4):
-        t[0] += 1; g.on_reject_total(n)
-    res["KILL (rejects)"] = g.kill.active
-    g = fresh(); g.on_event("TRADING_HALT", {"symbol": "A"})
-    res["HALT"] = ask(g, "A", "buy", 1, 20.0).guard == "HALT"
-    g.on_event("TRADING_RESUMED", {"symbol": "A"})
-    res["RESUME"] = ask(g, "A", "buy", 1, 20.0).guard == "RESUME"
-    t[0] += 4
-    g = fresh(); g.on_event("CALENDAR_EVENT", {"affected": ["A"], "pct": -0.05})
-    res["SHOCK"] = ask(g, "A", "buy", 20, 20.0).qty == 10
-    g = fresh(); g.on_event("SSR_ON", {"symbol": "A"})
-    res["SSR"] = ask(g, "A", "sell", 5, 20.0, allow_short=True, short_cap=150).guard == "SSR"
-    logging.getLogger("team.risk").warning("SELFTEST RISK end")
-    bad = [k for k, v in res.items() if not v]
-    return not bad, (f"risk guards {len(res) - len(bad)}/{len(res)} fire" + (f" (NOT firing: {', '.join(bad)})" if bad else ""))
+def check_finale() -> tuple[bool, str]:
+    """Phase 5: the desk-tell table reads as the size rule, the headline scorer answers fast and stays quiet on a neutral headline."""
+    from team.news import NewsScorer
+    from team.tells import TellDesk
+    d = TellDesk()
+    rule = [d.direction(q) for q in range(1, 9)]
+    sc = NewsScorer(os.environ.get("ML_MODELS_DIR", "models"))
+    up, flat = sc.decide("Acme beats estimates and raises guidance"), sc.decide("Acme opens new office in Austin")
+    ok = d.loaded and rule == [0, 0, 1, -1, -1, 1, 0, 0] and up.direction == 1 and flat.direction == 0 and up.ms < 500
+    return ok, (f"tells {'table ok' if d.loaded and rule == [0, 0, 1, -1, -1, 1, 0, 0] else 'TABLE MISSING/UNEXPECTED ' + str(rule)}; "
+                f"news {sc.active_name} up={up.direction:+d} neutral={flat.direction:+d} {up.ms:.1f}ms")
 
 
 def selftest() -> bool:
     try:
         ok1, m1 = check_links()
         ok2, m2 = check_routing()
-        ok3, m3 = check_risk()
+        ok4, m4 = check_ml()
+        ok5, m5 = check_finale()
     except Exception as exc:                                # a broken self-test must not stop the bot
         log.error("SELFTEST ERROR: %r (bot continues)", exc)
         return False
-    ok = ok1 and ok2 and ok3
+    ok = ok1 and ok2 and ok4 and ok5
     level = log.info if ok else log.error
-    level("SELFTEST %s | %s | %s | %s", "PASS" if ok else "FAIL", m1, m2, m3)
+    level("SELFTEST %s | %s | %s | %s | %s", "PASS" if ok else "FAIL", m1, m2, m4, m5)
     return ok

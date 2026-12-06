@@ -1,0 +1,10 @@
+{
+ "policy": "lexicon_then_tfidf",
+ "ml_thr": 0.5,
+ "lex_thr": 0.3,
+ "cv_direction_acc": 0.845,
+ "cv_coverage": 0.9416,
+ "cv_neutral_traded": 0.0896,
+ "n_headlines": 1000,
+ "n_templates": 380
+}

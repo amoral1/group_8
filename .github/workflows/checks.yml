@@ -9,7 +9,7 @@ jobs:
         with: {python-version: "3.11", cache: pip}
       - run: pip install -r requirements.txt
       - name: lint (errors and unused imports)
-        run: ruff check --select E9,F63,F7,F82,F401 team/ scripts/profile_on_tick.py scripts/profile_table.py scripts/explain.py scripts/health_view.py
+        run: ruff check --select E9,F63,F7,F82,F401 team/ scripts/profile_on_tick.py scripts/profile_table.py scripts/explain.py scripts/health_view.py scripts/train_tells.py scripts/train_news.py scripts/replay_tells.py
       - name: unit + ops tests
         run: make test
       - name: bots import cleanly

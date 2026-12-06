@@ -122,9 +122,24 @@ class _HubStrategy(Strategy):
         return self._hub.tick(self._name, market, portfolio)
 
 
+class _VenueOwner:
+    """The owner as one venue's bot sees it: events and public prints arrive tagged with the venue that sent them
+    (the finale's headlines differ from venue to venue, and the desk's tells belong to the venue they were printed on)."""
+
+    def __init__(self, owner, name: str) -> None:
+        self._o, self._n = owner, name
+
+    def on_event(self, event: str, message: str, data: dict) -> None:
+        self._o.on_event_venue(self._n, event, message, data)
+
+    def __getattr__(self, item):
+        return getattr(self._o, item)
+
+
 class VenueBot(_AdaptedTraderBot):
     def __init__(self, owner, hub: Hub, name: str) -> None:
         super().__init__(owner)
+        self._owner = _VenueOwner(owner, name)
         self.hub, self.name = hub, name
         self.url = hub.venues[name].url
         self.strategy = _HubStrategy(hub, name)
@@ -152,6 +167,10 @@ class VenueBot(_AdaptedTraderBot):
             if self.name != self.hub.primary:
                 return        # the strategy's fee-aware plans must see the HOUSE fee only, not the last venue to speak
         await super()._on_session_event(msg)
+
+    def _on_trade(self, msg) -> None:
+        super()._on_trade(msg)
+        self._owner.on_public_trade(self.name, msg)
 
     async def _place_order(self, signal) -> None:
         self.hub.count(self.name)

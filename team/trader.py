@@ -27,8 +27,10 @@ import trader.trader as _tt
 from shared.messages import Signal
 from team.links import LinkLearner
 from team.ml_signal import MLSignal, LINKS as ML_LINKS
+from team.news import NewsScorer
 from team.obslog import ObsLog
 from team.shock_bot import ShockSwitchTrader, _net_worth
+from team.tells import TellDesk
 
 log = logging.getLogger("team")
 
@@ -74,7 +76,23 @@ RESUME_DEADLINE_S = REACT_DEADLINE_S   # after TRADING_RESUMED: an order within 
 
 # ── opening cross / rejects ───────────────────────────────────────────────
 POST_CROSS_DELAY_S = 2.0    # let the first continuous quotes appear
-MAX_REJECTS = 8             # stop trading here; the check fails at 10
+MAX_REJECTS = 8             # this many venue rejects inside REJECT_WINDOW_S pauses trading for REJECT_PAUSE_S (was: stop for good)
+REJECT_WINDOW_S = 120.0
+REJECT_PAUSE_S = 30.0
+
+# ── Phase 5 finale: ARENA-10, the desk's tells, the NEWS tape ─────────────
+LINKS_ON = os.environ.get("LINKS", "off").lower() == "on"   # the lead-lag layer lost ~$2k/session on held-out week-9 history and the finale scores no link check: OFF unless LINKS=on
+TELLS_ON = os.environ.get("TELLS", "on").lower() != "off"   # one-line kill switches for the two new layers: TELLS=off / NEWS=off before starting the bot
+NEWS_ON = os.environ.get("NEWS", "on").lower() != "off"
+ARENA10 = "ARENA10"         # the index future: we stay deliberately FLAT in it (hard block in the gate)
+TELL_QTY = 2                # shares per desk-tell order (shrunk by the fee budget like a link order). Direction is what is scored, so keep it cheap
+TELL_FEE_BUDGET = 6.0
+TELL_POS_CAP = 30           # our own net position from tell orders in one symbol never exceeds this
+TELL_TTL_S = 3.0            # the large desk order follows ~3 venue ticks after the tell: a stale tell is worthless
+NEWS_QTY = 10
+NEWS_FEE_BUDGET = 10.0
+NEWS_TTL_S = 20.0           # the price moves within about a minute; our order should go out on the next tick
+NEWS_WINDOW_S = 60.0        # other layers stay out of a headline's symbol for this long (see _news_filter)
 
 
 
@@ -133,12 +151,21 @@ class _RejectCounter(logging.Handler):
         super().__init__(level=logging.WARNING)
         self.n = 0
         self.last: list[str] = []
+        self.times: list[float] = []
+        self.clock = time.time                  # the trader swaps in its own (replay-aware) clock
 
     def emit(self, record: logging.LogRecord) -> None:
         msg = record.getMessage()
         if msg.startswith("Exchange error"):
             self.n += 1
+            self.times.append(self.clock())
             self.last = (self.last + [msg])[-5:]
+
+    def recent(self, window: float) -> int:
+        """Rejects in the last `window` seconds: a burst pauses the bot, a stale one does not keep it quiet for hours."""
+        cut = self.clock() - window
+        self.times = [t for t in self.times if t >= cut]
+        return len(self.times)
 
 
 class _NoFlattenBot(_AdaptedTraderBot):
@@ -149,6 +176,10 @@ class _NoFlattenBot(_AdaptedTraderBot):
 
     async def flatten_all_positions(self) -> None:
         log.info("Session closed: NOT flattening (the venue would reject each order)")
+
+    def _on_trade(self, msg) -> None:
+        super()._on_trade(msg)
+        self._owner.on_public_trade("V1", msg)
 
 
 class MyTrader(ShockSwitchTrader):
@@ -191,7 +222,10 @@ class MyTrader(ShockSwitchTrader):
                        rejects=self.rejects.n, halted_syms=len(self._halted_syms), market_halt=int(self._market_halt),
                        positions=pos, orders_ml=self.ml_orders, orders_link=self.link_orders, ml_blocked=self.ml_blocked,
                        ml_mode=self.ml.active_name, ml_killed=int(self.ml.killed), ml_hit=self.ml.hit_rate,
-                       tick_us_mean=round(lat, 1), tick_us_max=round(self._tk_max, 1), xt=self._xtick)
+                       tick_us_mean=round(lat, 1), tick_us_max=round(self._tk_max, 1), xt=self._xtick,
+                       tells_seen=self.tells.seen, tell_orders=self.tell_orders, tell_hit=self.tells.hit_rate,
+                       tells_killed=int(self.tells.killed), news_seen=self.news_seen, news_orders=self.news_orders,
+                       news_neutral=self.news_neutral)
 
     def take_venue(self) -> str | None:
         v, self._sig_venue = self._sig_venue, None
@@ -245,7 +279,22 @@ class MyTrader(ShockSwitchTrader):
                  f" threshold={self.ml.thr} break-even cost={self.ml.breakeven_bp:.2f}bp sha={self.ml.meta.get('sha256', '')[:12]}")
         self.gate_log: list[str] = []         # every order the gate trimmed or dropped, and why
         self.rejects = _RejectCounter()
+        self.rejects.clock = lambda: self.now()
         logging.getLogger("trader.trader").addHandler(self.rejects)
+        self._pause_until = 0.0
+        # Phase 5 finale
+        self.tells = TellDesk()
+        self.news = NewsScorer(ML_MODELS_DIR)
+        log.info("NEWS scorer: %s%s", self.news.active_name, f" ({'; '.join(self.news.reason)})" if self.news.reason else "")
+        log.info("TELLS: %s", "table loaded" if self.tells.loaded else "OFF (no table)")
+        self._tell_q: list = []                                   # tells waiting for an order
+        self._news_q: list = []                                   # headlines waiting for an order
+        self._news_hold: dict[str, tuple[float, str | None]] = {}  # symbol -> (until, side we expect or None for a neutral headline)
+        self._tell_pos: dict[str, int] = {}
+        self._ssr: set[str] = set()                               # symbols under the short-sale rule right now
+        self._ev_venue: str | None = None
+        self.news_seen = self.news_dir = self.news_neutral = self.news_orders = self.tell_orders = 0
+        self._news_log: list[dict] = []
 
     # ── evidence logging ────────────────────────────────────────────────
 
@@ -253,7 +302,65 @@ class MyTrader(ShockSwitchTrader):
         clock = _dt.datetime.fromtimestamp(self.now(), _dt.timezone.utc).strftime("%H:%M:%SZ")
         return f"{clock} tick={data['tick']}" if "tick" in data else clock
 
+    def on_event_venue(self, venue: str, event: str, message: str, data: dict) -> None:
+        """Entry point for multi-venue runs: remember which venue spoke (headlines differ from venue to venue)."""
+        self._ev_venue = venue
+        try:
+            self.on_event(event, message, data)
+        finally:
+            self._ev_venue = None
+
+    def on_public_trade(self, venue: str, msg) -> None:
+        """Every print on the public tape, with its venue: the desk's tells are found here."""
+        if not TELLS_ON:
+            return
+        try:
+            tell = self.tells.on_trade(venue, msg.symbol, int(msg.quantity), msg.buyer_id, msg.seller_id, self.now())
+        except Exception:                                       # noqa: BLE001  a tape glitch must never reach the trading loop
+            log.exception("tell detection failed")
+            return
+        if tell is not None and tell.sym != ARENA10:
+            self._tell_q.append(tell)
+            del self._tell_q[:-6]                               # never more than a handful waiting
+            self.obs.decision(self._tick_n, tell.sym, "tell", src="tell", venue=tell.venue, q=tell.q, tell_side=tell.side,
+                              want="buy" if tell.d > 0 else "sell", p_follow=round(self.tells.p_follow(tell.q), 3))
+
+    def _news_event(self, data: dict) -> None:
+        """A headline: score it NOW (the word list and tf-idf take microseconds), queue an order if it is clearly directional,
+        and hold every other layer off that symbol for a minute either way (trading a no-direction headline counts against us)."""
+        sym, text = data.get("symbol"), data.get("headline") or ""
+        if not sym or not text or not NEWS_ON:
+            return
+        venue = self._ev_venue
+        now = self.now()
+        dec = self.news.decide(text)
+        self.news_seen += 1
+        side = "buy" if dec.direction > 0 else "sell" if dec.direction < 0 else None
+        if side is None:
+            self.news_neutral += 1
+        else:
+            self.news_dir += 1
+        usable = sym != ARENA10 and not self._is_halted(sym)
+        if side and usable:
+            self._news_q.append({"t": now, "venue": venue, "sym": sym, "side": side, "id": data.get("id"), "text": text})
+            del self._news_q[:-8]
+        self._news_hold[sym] = (now + NEWS_WINDOW_S, side if (side and usable) else None)
+        self.obs.decision(self._tick_n, sym, "news", src="news", venue=venue, id=data.get("id"), text=text[:90],
+                          score=round(dec.score, 3), p_neutral=None if dec.p_neutral is None else round(dec.p_neutral, 3),
+                          model=dec.model, want=side or "none", ms=round(dec.ms, 2))
+        log.info("NEWS %s %s [%s] score=%+.2f -> %s (%s, %.1f ms): %s", self._stamp(data), sym, venue or "-", dec.score,
+                 side or "no trade", dec.model, dec.ms, text[:80])
+
     def on_event(self, event: str, message: str, data: dict) -> None:
+        if event == "NEWS":
+            try:
+                self._news_event(data or {})
+            except Exception:                                   # noqa: BLE001
+                log.exception("news handling failed")
+        elif event == "SSR_ON" and (data or {}).get("symbol"):
+            self._ssr.add(data["symbol"])
+        elif event in ("SSR_OFF", "SSR_LIFTED", "SSR_OFF_ALL") and (data or {}).get("symbol"):
+            self._ssr.discard(data["symbol"])
         if event == "CALENDAR":
             for ev in data.get("imminent") or []:
                 self.announced.append(ev)
@@ -269,6 +376,12 @@ class MyTrader(ShockSwitchTrader):
             self.flash_react.clear()
             self.ml.reset_session()               # features restart with the session (tod, rolling windows)
             self._ml_q.clear()
+            self._tell_q.clear()
+            self._news_q.clear()
+            self._news_hold.clear()
+            self._tell_pos.clear()
+            self._pause_until = 0.0
+            self.rejects.times.clear()
         if event == "SESSION_PREOPEN" or event == "AUCTION_INDICATIVE":
             self._in_auction = True
         elif event == "AUCTION_RESULT" and data.get("phase") == "open":
@@ -419,7 +532,9 @@ class MyTrader(ShockSwitchTrader):
         total = self._total_pos(sym, pos)                     # across venues: what the cap counts
         nw = _net_worth(portfolio, market) if venue is None else self._last_nw
         reason = None
-        if self._liquidated:
+        if sym == ARENA10:
+            reason = "ARENA-10: deliberately flat"
+        elif self._liquidated:
             reason = "liquidated"
         elif self._is_halted(sym):
             reason = "symbol halted"
@@ -444,6 +559,10 @@ class MyTrader(ShockSwitchTrader):
             self.obs.decision(self._tick_n, sym, "dropped", src="gate", side=side, qty=int(sig.quantity), why=reason)
             self._undo_plan_count(sig, int(sig.quantity))
             return None
+        if side == "sell" and sym in self._ssr and qty > max(pos, 0):
+            ask = market.best_ask(sym)                      # short-sale rule: a short must be a limit ABOVE the best bid
+            if ask:
+                sig = Signal(symbol=sym, side=side, quantity=sig.quantity, price=round(ask, 2))
         if qty != int(sig.quantity):
             self.gate_log.append(f"TRIM {side} {sig.quantity}->{qty} {sym}")
             log.info("GATE trimmed %s %d->%d %s", side, sig.quantity, qty, sym)
@@ -570,6 +689,9 @@ class MyTrader(ShockSwitchTrader):
 
     def _link_signal(self, market, portfolio):
         """After a big leader move: one order on the follower, in the predicted direction, on the cheapest venue."""
+        if not LINKS_ON:
+            self._trig.clear()
+            return None
         while self._trig and self.now() - self._trig[0][0] > 6.0:
             self._trig.pop(0)                 # past the lag window: too late to be a prediction
         if not self._trig:
@@ -597,6 +719,79 @@ class MyTrader(ShockSwitchTrader):
         log.info("LINK ORDER %s  %s %d %s @ %.2f on %s (%s->%s lag %d; #%d)", self._stamp({}), side,
                  sig.quantity, sym, sig.price, venue or "single", tr.leader, sym, tr.lag, self.link_orders)
         return sig
+
+    # ── Phase 5: headlines and the desk's tells ─────────────────────────
+
+    def _flow_order(self, item_venue, sym: str, side: str, qty_target: int, budget: float, market, portfolio):
+        """One marketable limit at the touch of the venue the event came from, sized by the fee budget, through the gate."""
+        venue = item_venue if (self.hub is not None and item_venue in self.hub.venues) else None
+        vm, vp = self._venue_view(venue, market, portfolio)
+        bid, ask = vm.best_bid(sym), vm.best_ask(sym)
+        if not (bid and ask):
+            return None
+        px = ask if side == "buy" else bid
+        taker = self.hub.venues[venue].taker if (self.hub and venue) else self.taker
+        qty = max(1, min(qty_target, int(budget / max(px * taker, 1e-9))))
+        sig = self._gate(Signal(symbol=sym, side=side, quantity=qty, price=round(px, 2)), vm, vp, allow_short=True,
+                         venue=venue)
+        if sig is not None:
+            self._sig_venue = venue
+        return sig
+
+    def _news_signal(self, market, portfolio):
+        now = self.now()
+        while self._news_q and now - self._news_q[0]["t"] > NEWS_TTL_S:
+            self._news_q.pop(0)                                 # past the window: an answer after the move earns nothing
+        if not self._news_q:
+            return None
+        it = self._news_q.pop(0)
+        sig = self._flow_order(it["venue"], it["sym"], it["side"], NEWS_QTY, NEWS_FEE_BUDGET, market, portfolio)
+        if sig is not None:
+            self.news_orders += 1
+            self._news_log.append({"id": it["id"], "sym": it["sym"], "side": it["side"], "t_event": it["t"], "t_order": now})
+            log.info("NEWS ORDER %s  %s %d %s @ %.2f (react %.1fs; #%d)", self._stamp({}), sig.side, sig.quantity, sig.symbol,
+                     sig.price, now - it["t"], self.news_orders)
+        return sig
+
+    def _tell_signal(self, market, portfolio):
+        now = self.now()
+        while self._tell_q and now - self._tell_q[0].t > TELL_TTL_S:
+            self._tell_q.pop(0)
+        if self.tells.killed:
+            self._tell_q.clear()
+            return None
+        while self._tell_q:
+            tl = self._tell_q.pop(0)
+            side = "buy" if tl.d > 0 else "sell"
+            held = self._tell_pos.get(tl.sym, 0)
+            if (side == "buy" and held >= TELL_POS_CAP) or (side == "sell" and held <= -TELL_POS_CAP):
+                continue                                        # enough of this one: no view is better than a pile
+            sig = self._flow_order(tl.venue, tl.sym, side, TELL_QTY, TELL_FEE_BUDGET, market, portfolio)
+            if sig is None:
+                continue
+            self._tell_pos[tl.sym] = held + (sig.quantity if side == "buy" else -sig.quantity)
+            self.tell_orders += 1
+            log.info("TELL ORDER %s  %s %d %s @ %.2f (desk print %d %s, size %d -> %s; #%d)", self._stamp({}), side, sig.quantity,
+                     sig.symbol, sig.price, tl.q, "buy" if tl.side > 0 else "sell", tl.q,
+                     "with the tell" if tl.d == tl.side else "against the tell", self.tell_orders)
+            return sig
+        return None
+
+    def _news_filter(self, sig):
+        """Other layers must not trade against a headline's expected side, or at all after a no-direction headline."""
+        h = self._news_hold.get(sig.symbol)
+        if h is None:
+            return sig
+        until, side = h
+        if self.now() >= until:
+            self._news_hold.pop(sig.symbol, None)
+            return sig
+        if side is not None and sig.side == side:
+            return sig
+        self.gate_log.append(f"NEWS HOLD dropped {sig.side} {sig.quantity} {sig.symbol} ({self._src})")
+        self.obs.decision(self._tick_n, sig.symbol, "dropped", src="news_hold", side=sig.side, layer=self._src,
+                          why="headline window" if side is None else f"headline expects {side}")
+        return None
 
     def _venue_probe(self, market, portfolio):
         """Every connected venue gets at least one order: a 1-share resting buy at its best bid."""
@@ -649,6 +844,8 @@ class MyTrader(ShockSwitchTrader):
         self._tick_n += 1
         self._src = "-"
         sig = self._decide(market, portfolio)
+        if sig is not None and self._src not in ("news", "flash") and self._news_hold:
+            sig = self._news_filter(sig)
         if self.obs.on:
             if sig is not None:
                 self.obs.order(self._tick_n, sig.symbol, sig.side, int(sig.quantity), float(sig.price),
@@ -664,11 +861,16 @@ class MyTrader(ShockSwitchTrader):
         self._last_nw = nw
         if self._start_nw is None and nw > 0:
             self._start_nw = nw
-        if self.rejects.n >= MAX_REJECTS:
-            if not self._halted:
-                self._halted = True
-                log.warning("REJECT BUDGET reached (%d): trading halted. Last: %s",
-                            self.rejects.n, self.rejects.last)
+        now = self.now()
+        if now < self._pause_until:
+            return None
+        self._halted = False
+        if self.rejects.recent(REJECT_WINDOW_S) >= MAX_REJECTS:
+            self._halted = True
+            self._pause_until = now + REJECT_PAUSE_S
+            log.warning("REJECT BUDGET: %d rejects in %.0fs, pausing %.0fs. Last: %s",
+                        self.rejects.recent(REJECT_WINDOW_S), REJECT_WINDOW_S, REJECT_PAUSE_S, self.rejects.last)
+            self.rejects.times.clear()
             return None
         if self._liquidated:
             return None
@@ -679,6 +881,15 @@ class MyTrader(ShockSwitchTrader):
                 return sig                    # a flash lives ~2 s: it goes before any plan order
         if self._ready_t is None and not self._in_auction:
             self._ready_t = self.now()        # joined after the cross: already continuous
+        if not self._in_auction:
+            sig = self._news_signal(market, portfolio)
+            if sig is not None:
+                self._src = "news"
+                return sig                    # a headline's move starts within a minute: it goes first
+            sig = self._tell_signal(market, portfolio)
+            if sig is not None:
+                self._src = "tell"
+                return sig                    # the desk's large order is ~3 ticks away
         if not self._in_auction:
             self._sample(market)
             sig = self._link_signal(market, portfolio)
