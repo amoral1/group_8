@@ -59,8 +59,11 @@ class NewsScorer:
     FIN_THR = 0.50
     SLOW_S = 0.75             # a FinBERT call slower than this is thrown away; three in a row switch it off
 
-    def __init__(self, models_dir: str = "models", finbert_dir: str | None = None, policy: str | None = None) -> None:
+    def __init__(self, models_dir: str = "models", finbert_dir: str | None = None, policy: str | None = None,
+                 veto: bool | None = None) -> None:
         self.models_dir = models_dir
+        # NEWS_VETO (OFF by default): skip a headline when the word list and a confident classifier disagree on direction.
+        self.veto = veto if veto is not None else os.environ.get("NEWS_VETO", "off").lower() == "on"
         self.tfidf = None
         self.classes: list[str] = []
         self.fin = None
@@ -171,6 +174,8 @@ class NewsScorer:
                     d = lex_dir if lex_dir == ml_dir else 0
                 else:                                             # lexicon_then_tfidf: a clear word decides; otherwise the model, if sure
                     d = lex_dir or ml_dir
+                    if self.veto and lex_dir and ml_dir and lex_dir != ml_dir:
+                        d = 0                                         # a clear word and a sure model point opposite ways: stay out
                 return NewsDecision(d, p[0] - p[1], p[2], pol, (time.perf_counter() - t0) * 1e3)
             except Exception as exc:                              # noqa: BLE001
                 log.warning("NEWS: tf-idf failed (%r): word list only", exc)
