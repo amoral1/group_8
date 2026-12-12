@@ -10,8 +10,10 @@ jobs:
       - run: pip install -r requirements.txt
       - name: lint (errors and unused imports)
         run: ruff check --select E9,F63,F7,F82,F401 team/ scripts/profile_on_tick.py scripts/profile_table.py scripts/explain.py scripts/health_view.py scripts/train_tells.py scripts/train_news.py scripts/replay_tells.py
-      - name: unit + ops tests
-        run: make test
+      - name: tests with a coverage floor on the bot's own package (team/)
+        run: PYTHONPATH=engine:. python -m pytest tests/ -q --cov=team --cov-fail-under=70
+      - name: offline end-to-end smoke (no network)
+        run: PYTHONPATH=engine:. python -m sim.session
       - name: bots import cleanly
         run: |
           PYTHONPATH=engine:. python -c "import arena, team.trader"

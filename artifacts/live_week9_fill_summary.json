@@ -1,0 +1,11 @@
+{
+ "source": "reconstructed from the two Dec 6 market tapes (course data, not committed) with scripts/reconstruct_live_fills.py logic",
+ "bot": "group_8_trader_1",
+ "fills": 584,
+ "taker_fills": 512,
+ "maker_fills": 72,
+ "notional": 173484.55,
+ "taker_fees": 6219.8,
+ "maker_rebate_earned": -64.35,
+ "fee_schedule": "taker 400 bps; maker rebate -100 bps"
+}

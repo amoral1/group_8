@@ -28,6 +28,7 @@ from shared.messages import Signal
 from team.links import LinkLearner
 from team.ml_signal import MLSignal, LINKS as ML_LINKS
 from team.news import NewsScorer
+from team.guard import SessionGuard
 from team.obslog import ObsLog
 from team.shock_bot import ShockSwitchTrader, _net_worth
 from team.tells import TellDesk
@@ -233,6 +234,8 @@ class MyTrader(ShockSwitchTrader):
 
     def __init__(self) -> None:
         super().__init__()
+        self.guard = SessionGuard(clock=lambda: self.now())   # kill switch: position / gross caps and the daily-loss latch
+        self.tick_errors = 0
         self.announced: list[dict] = []
         self._owed: dict | None = None        # shock we have not yet traded on
         self._cash = 0.0                      # last cash seen, for IPO sizing
@@ -835,7 +838,14 @@ class MyTrader(ShockSwitchTrader):
     def on_tick(self, market, portfolio):
         t0 = time.perf_counter()
         try:
-            return self._tick_core(market, portfolio)
+            stop, flat = self.guard.pre(market, portfolio)       # the kill switch comes before any signal logic
+            if stop:
+                return flat                                      # tripped: flatten, then None for the rest of the session
+            return self.guard.filter(self._tick_core(market, portfolio), market, portfolio)
+        except Exception:                                        # noqa: BLE001  a bad tick must cost one tick, not the session
+            self.tick_errors += 1
+            log.exception("on_tick failed (%d so far): sending nothing this tick", self.tick_errors)
+            return None
         finally:
             self._tick_stats((time.perf_counter() - t0) * 1e6)
 
