@@ -1,0 +1,405 @@
+18:02:20  INFO      seeded 3 lead-lag links from links.json
+18:02:20  INFO      NumExpr defaulting to 10 threads.
+18:02:21  INFO      ML signal: ml v1.0.0 threshold=0.0 break-even cost=4.77bp sha=7c50d1bc1d04
+18:02:21  INFO      NEWS scorer: lexicon_then_tfidf
+18:02:21  INFO      TELLS: table loaded
+18:02:21  WARNING   ML artifact unusable (no artifact in /nonexistent_models_dir): momentum-rule fallback (cost-gated)
+18:02:21  INFO      SELFTEST PASS | links 3/3 right, 0 false, predictions 13/13 right | cheaper-after-fees wins; ties go to the less-used venue | ML features stream==train (max rel diff 5.6e-08), fallback ok, artifact v1.0.0 loaded, p=0.846, break-even 4.77bp | tells table ok; news lexicon_then_tfidf up=+1 neutral=+0 0.7ms
+18:02:21  INFO      structured log: logs/decisions_20261212_000221.jsonl
+18:02:21  INFO      single venue (set EXCHANGE_URLS=<house>,<second> for two)
+
+╔══════════════════════════════════════════════╗
+║       AlgoArena — Trader Bot                 ║
+╠══════════════════════════════════════════════╣
+║  Team:     group_8_trader_1                  ║
+║  Exchange: ws://localhost:8765               ║
+║  Cash:     set at connect  Tick: 0.5s        ║
+╚══════════════════════════════════════════════╝
+
+18:02:21  INFO      Connecting to ws://localhost:8765 (EXCHANGE_URL from the shell)
+18:02:21  INFO      Connected to ws://localhost:8765 as group_8_trader_1 (trader)
+18:02:39  INFO      Session event: SESSION_OPEN — Trading session is now OPEN. Bots activate!
+▶  Session open — trading begins
+18:02:49  INFO      POST-CROSS order 00:02:49Z  buy 1 AAPL @ 184.35 (resting at the bid)
+18:02:49  DEBUG     Placed: buy 1 AAPL @ 184.3500
+18:03:10  INFO      Session event: SSR_ON — ORCA is now under the short-sale rule — shorts must add liquidity above the bid
+Session: SSR_ON — ORCA is now under the short-sale rule — shorts must add 
+liquidity above the bid
+18:03:10  INFO      EVENT SSR_ON         00:03:10Z | ORCA is now under the short-sale rule — shorts must add liquidity above the bid | {"symbol":"ORCA"}
+18:03:31  INFO      Fill: bought 1 META @ 569.8600 (fee=11.3972)
+18:03:31  INFO      FILL  buy  00:03:31Z  1 META @ 569.86
+18:03:31  INFO      TELL ORDER 00:03:31Z  buy 2 META @ 569.86 (desk print 3 buy, size 3 -> with the tell; #1)
+18:03:31  DEBUG     Placed: buy 2 META @ 569.8600
+18:03:40  INFO      TELL ORDER 00:03:40Z  sell 2 GOOGL @ 172.39 (desk print 4 buy, size 4 -> against the tell; #2)
+18:03:40  DEBUG     Placed: sell 2 GOOGL @ 172.3900
+18:03:40  INFO      Fill: sold   1 GOOGL @ 172.3900 (fee=3.4478)
+18:03:40  INFO      FILL  sell 00:03:40Z  1 GOOGL @ 172.39
+18:03:40  INFO      TELL ORDER 00:03:40Z  buy 2 MSFT @ 411.95 (desk print 4 sell, size 4 -> against the tell; #3)
+18:03:40  DEBUG     Placed: buy 2 MSFT @ 411.9500
+18:03:41  INFO      Fill: bought 1 MSFT @ 411.9500 (fee=8.2390)
+18:03:41  INFO      FILL  buy  00:03:41Z  1 MSFT @ 411.95
+18:03:50  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=5.0 corr=-0.33
+18:03:50  INFO      ML order blocked by cost gate (1 so far): 70.2bp > break-even 4.8bp
+18:03:52  INFO      TELL ORDER 00:03:52Z  sell 2 MSFT @ 409.94 (desk print 4 buy, size 4 -> against the tell; #4)
+18:03:52  DEBUG     Placed: sell 2 MSFT @ 409.9400
+18:03:53  INFO      Fill: sold   1 MSFT @ 409.9400 (fee=8.1988)
+18:03:53  INFO      FILL  sell 00:03:53Z  1 MSFT @ 409.94
+18:03:55  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=6.1 corr=-0.17
+18:03:56  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=3.4 corr=-0.33
+18:03:59  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=13.3 corr=-0.17
+18:04:01  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=3.6 corr=-0.33
+18:04:03  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=12.0 corr=-0.17
+18:04:05  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=3.9 corr=-0.33
+18:04:06  INFO      ML order blocked by cost gate (10 so far): 63.4bp > break-even 4.8bp
+18:04:07  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=5.7 corr=-0.17
+18:04:09  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=3.5 corr=-0.33
+18:04:11  INFO      Session event: NEWS — Microsoft ends investigation overhang with clean audit
+Session: NEWS — Microsoft ends investigation overhang with clean audit
+18:04:11  INFO      NEWS 00:04:11Z tick=3334581 MSFT [-] score=+0.96 -> sell (lexicon_then_tfidf, 2.6 ms): Microsoft ends investigation overhang with clean audit
+18:04:11  INFO      EVENT NEWS           00:04:11Z tick=3334581 | Microsoft ends investigation overhang with clean audit | {"symbol":"MSFT","headline":"Microsoft ends investigation overhang with clean audit","source":"Midway Financial Times","tick":3334581,"id":"N06958"}
+18:04:12  INFO      NEWS ORDER 00:04:12Z  sell 8 MSFT @ 412.57 (react 0.3s; #1)
+18:04:12  DEBUG     Placed: sell 8 MSFT @ 412.5700
+18:04:13  INFO      Fill: sold   1 MSFT @ 412.5700 (fee=8.2514)
+18:04:13  INFO      FILL  sell 00:04:13Z  1 MSFT @ 412.57
+18:04:13  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=3.7 corr=-0.33
+18:04:14  INFO      LINK trigger MSFT -> TSLA dir=+1 lag=4 z=4.8 corr=-0.17
+18:04:26  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=11.5 corr=+0.61
+18:04:26  INFO      Fill: bought 1 AMD @ 158.7700 (fee=3.1754)
+18:04:26  INFO      FILL  buy  00:04:26Z  1 AMD @ 158.77
+18:04:38  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=7.7 corr=+0.61
+18:04:39  INFO      TELL ORDER 00:04:39Z  sell 2 TSLA @ 352.55 (desk print 3 sell, size 3 -> with the tell; #5)
+18:04:39  DEBUG     Placed: sell 2 TSLA @ 352.5500
+18:04:39  INFO      Fill: sold   1 TSLA @ 352.5500 (fee=7.0510)
+18:04:39  INFO      FILL  sell 00:04:39Z  1 TSLA @ 352.55
+18:04:40  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=4.2 corr=-0.33
+18:04:41  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=4.7 corr=-0.17
+18:04:44  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=7.1 corr=+0.61
+18:04:45  INFO      LINK trigger MSFT -> TSLA dir=+1 lag=4 z=7.0 corr=-0.17
+18:04:46  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=3.1 corr=-0.33
+18:04:47  INFO      TELL ORDER 00:04:47Z  buy 2 NVDA @ 115.50 (desk print 5 sell, size 5 -> against the tell; #6)
+18:04:47  DEBUG     Placed: buy 2 NVDA @ 115.5000
+18:04:47  INFO      Fill: bought 1 NVDA @ 115.5000 (fee=2.3100)
+18:04:47  INFO      FILL  buy  00:04:47Z  1 NVDA @ 115.50
+18:04:48  INFO      LINK trigger AMD -> GOOGL dir=+1 lag=6 z=4.5 corr=+0.61
+18:04:49  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=5.1 corr=-0.17
+18:04:53  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.4 corr=-0.17
+18:04:57  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.2 corr=-0.17
+18:04:59  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=4.5 corr=-0.33
+18:05:03  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=8.0 corr=-0.17
+18:05:09  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=9.3 corr=-0.33
+18:05:10  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=4.1 corr=-0.17
+18:05:15  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.1 corr=-0.17
+18:05:19  INFO      TELL ORDER 00:05:19Z  sell 2 META @ 566.92 (desk print 4 buy, size 4 -> against the tell; #7)
+18:05:19  DEBUG     Placed: sell 2 META @ 566.9200
+18:05:19  INFO      LINK trigger MSFT -> TSLA dir=+1 lag=4 z=3.6 corr=-0.17
+18:05:20  INFO      Fill: sold   1 META @ 566.9200 (fee=11.3384)
+18:05:20  INFO      FILL  sell 00:05:20Z  1 META @ 566.92
+18:05:24  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=3.3 corr=-0.33
+18:05:30  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=4.0 corr=-0.33
+18:05:35  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=3.2 corr=-0.33
+18:05:39  INFO      TELL ORDER 00:05:39Z  buy 2 NVDA @ 115.43 (desk print 3 buy, size 3 -> with the tell; #8)
+18:05:39  DEBUG     Placed: buy 2 NVDA @ 115.4300
+18:05:40  INFO      Fill: bought 1 NVDA @ 115.4300 (fee=2.3086)
+18:05:40  INFO      FILL  buy  00:05:40Z  1 NVDA @ 115.43
+18:05:46  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=4.6 corr=-0.33
+18:05:52  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=3.2 corr=-0.33
+18:05:57  INFO      LINK trigger MSFT -> TSLA dir=+1 lag=4 z=3.5 corr=-0.17
+18:06:04  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=4.1 corr=-0.33
+18:06:11  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=3.0 corr=-0.33
+18:06:14  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.8 corr=-0.17
+18:06:38  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=4.1 corr=-0.33
+18:06:38  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.4 corr=-0.17
+18:06:38  INFO      ML order blocked by cost gate (100 so far): 35.8bp > break-even 4.8bp
+18:06:39  INFO      TELL ORDER 00:06:39Z  buy 2 AMZN @ 200.11 (desk print 3 buy, size 3 -> with the tell; #9)
+18:06:39  DEBUG     Placed: buy 2 AMZN @ 200.1100
+18:06:46  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=3.8 corr=-0.33
+18:06:50  INFO      TELL ORDER 00:06:50Z  sell 2 NFLX @ 509.13 (desk print 5 buy, size 5 -> against the tell; #10)
+18:06:50  DEBUG     Placed: sell 2 NFLX @ 509.1300
+18:06:50  INFO      Fill: sold   1 NFLX @ 509.1300 (fee=10.1826)
+18:06:50  INFO      FILL  sell 00:06:50Z  1 NFLX @ 509.13
+18:06:57  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=4.1 corr=-0.33
+18:07:00  INFO      Session event: CALENDAR — Upcoming: earnings NVDA @ t7200
+Session: CALENDAR — Upcoming: earnings NVDA @ t7200
+18:07:00  INFO      EVENT CALENDAR       00:07:00Z tick=3334703 | Upcoming: earnings NVDA @ t7200 | {"tick":3334703,"week":10,"events":[],"imminent":[{"kind":"earnings","tick":7200,"symbol":"NVDA","magnitude_range":[0.04,0.1]}],"announce_lead":120,"early":false}
+18:07:03  INFO      TELL ORDER 00:07:03Z  buy 2 GOOGL @ 173.80 (desk print 6 buy, size 6 -> with the tell; #11)
+18:07:03  DEBUG     Placed: buy 2 GOOGL @ 173.8000
+18:07:03  INFO      Fill: bought 1 GOOGL @ 173.8000 (fee=3.4760)
+18:07:03  INFO      FILL  buy  00:07:03Z  1 GOOGL @ 173.80
+18:07:05  INFO      Session event: NEWS — Apple subscriber numbers decline for the first time
+Session: NEWS — Apple subscriber numbers decline for the first time
+18:07:05  INFO      NEWS 00:07:05Z tick=3334707 AAPL [-] score=-0.95 -> sell (lexicon_then_tfidf, 4.9 ms): Apple subscriber numbers decline for the first time
+18:07:05  INFO      EVENT NEWS           00:07:05Z tick=3334707 | Apple subscriber numbers decline for the first time | {"symbol":"AAPL","headline":"Apple subscriber numbers decline for the first time","source":"The Arena Tape","tick":3334707,"id":"N07084"}
+18:07:05  INFO      NEWS ORDER 00:07:05Z  sell 10 AAPL @ 182.04 (react 0.0s; #2)
+18:07:05  DEBUG     Placed: sell 10 AAPL @ 182.0400
+18:07:06  INFO      Fill: sold   1 AAPL @ 181.5100 (fee=3.6302)
+18:07:06  INFO      FILL  sell 00:07:06Z  1 AAPL @ 181.51
+18:07:07  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.5 corr=-0.17
+18:07:08  INFO      TELL ORDER 00:07:08Z  sell 2 NVDA @ 114.63 (desk print 4 buy, size 4 -> against the tell; #12)
+18:07:08  DEBUG     Placed: sell 2 NVDA @ 114.6300
+18:07:08  INFO      Fill: sold   1 NVDA @ 114.6300 (fee=2.2926)
+18:07:08  INFO      FILL  sell 00:07:08Z  1 NVDA @ 114.63
+18:07:10  INFO      TELL ORDER 00:07:10Z  sell 2 AAPL @ 181.62 (desk print 5 buy, size 5 -> against the tell; #13)
+18:07:10  DEBUG     Placed: sell 2 AAPL @ 181.6200
+18:07:10  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=6.2 corr=+0.61
+18:07:10  INFO      Fill: sold   1 AAPL @ 181.6200 (fee=0.0000)
+18:07:10  INFO      FILL  sell 00:07:10Z  1 AAPL @ 181.62
+18:07:12  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=7.7 corr=-0.33
+18:07:14  INFO      LINK trigger AMD -> GOOGL dir=+1 lag=6 z=4.5 corr=+0.61
+18:07:18  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=5.8 corr=+0.61
+18:07:25  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=9.6 corr=-0.33
+18:07:26  INFO      TELL ORDER 00:07:26Z  buy 2 GOOGL @ 173.57 (desk print 6 buy, size 6 -> with the tell; #14)
+18:07:26  DEBUG     Placed: buy 2 GOOGL @ 173.5700
+18:07:27  INFO      Fill: bought 1 GOOGL @ 173.5700 (fee=3.4714)
+18:07:27  INFO      FILL  buy  00:07:27Z  1 GOOGL @ 173.57
+18:07:31  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=3.4 corr=-0.33
+18:07:32  INFO      LINK trigger MSFT -> TSLA dir=+1 lag=4 z=4.2 corr=-0.17
+18:07:35  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=3.1 corr=-0.33
+18:07:37  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.1 corr=-0.17
+18:07:39  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=5.1 corr=+0.61
+18:07:39  INFO      HOTPATH on_tick n=600 mean=668us max=2873us | flashes 0 seen, 0 answered, react median=nans slowest=nans | rejects=0
+18:07:39  INFO      LINKS 5 links, 52 triggers: AMD->GOOGL lag=6 sign=+ corr=+0.61 hit=5/7; NFLX->AMZN lag=8 sign=- corr=-0.33 hit=13/23; MSFT->TSLA lag=4 sign=- corr=-0.17 hit=9/19; NFLX->ORCA lag=4 sign=- corr=-0.35 hit=0/0; INTC->MSFT lag=6 sign=- corr=-0.29 hit=0/0 | link orders=0
+18:07:39  INFO      ML ml v1.0.0 | 285 samples, 184us mean / 294us max per sample | rolling hit rate (last 651 calls) 44.2% | orders=0 blocked=135
+18:07:39  WARNING   ML DRIFT: rolling hit rate 44.2% < 50% -- check the model before the next block
+18:07:41  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.5 corr=-0.17
+18:07:44  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=8.8 corr=+0.61
+18:07:48  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.1 corr=-0.17
+18:07:51  INFO      LINK trigger AMD -> GOOGL dir=+1 lag=6 z=4.0 corr=+0.61
+18:07:57  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=4.3 corr=+0.61
+18:08:08  INFO      TELL ORDER 00:08:08Z  sell 2 NFLX @ 508.73 (desk print 5 buy, size 5 -> against the tell; #15)
+18:08:08  DEBUG     Placed: sell 2 NFLX @ 508.7300
+18:08:09  INFO      Fill: sold   1 NFLX @ 508.7300 (fee=10.1746)
+18:08:09  INFO      FILL  sell 00:08:09Z  1 NFLX @ 508.73
+18:08:10  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=7.1 corr=-0.33
+18:08:12  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=7.5 corr=+0.61
+18:08:14  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=8.8 corr=-0.33
+18:08:26  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=7.0 corr=+0.61
+18:08:34  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=8.0 corr=-0.33
+18:08:37  INFO      TELL ORDER 00:08:37Z  buy 2 META @ 574.09 (desk print 6 buy, size 6 -> with the tell; #16)
+18:08:37  DEBUG     Placed: buy 2 META @ 574.0900
+18:08:38  INFO      Fill: bought 1 META @ 574.0900 (fee=11.4818)
+18:08:38  INFO      FILL  buy  00:08:38Z  1 META @ 574.09
+18:08:38  INFO      TELL ORDER 00:08:38Z  sell 2 AMZN @ 201.08 (desk print 5 buy, size 5 -> against the tell; #17)
+18:08:38  DEBUG     Placed: sell 2 AMZN @ 201.0800
+18:08:38  INFO      Fill: sold   1 AMZN @ 201.0800 (fee=4.0216)
+18:08:38  INFO      FILL  sell 00:08:38Z  1 AMZN @ 201.08
+18:08:51  INFO      LINK trigger AMD -> GOOGL dir=+1 lag=6 z=5.7 corr=+0.61
+18:09:09  INFO      TELL ORDER 00:09:09Z  buy 2 MSFT @ 415.97 (desk print 4 sell, size 4 -> against the tell; #18)
+18:09:09  DEBUG     Placed: buy 2 MSFT @ 415.9700
+18:09:10  INFO      Fill: bought 1 MSFT @ 415.9700 (fee=8.3194)
+18:09:10  INFO      FILL  buy  00:09:10Z  1 MSFT @ 415.97
+18:09:15  INFO      TELL ORDER 00:09:15Z  buy 2 MSFT @ 415.97 (desk print 5 sell, size 5 -> against the tell; #19)
+18:09:15  DEBUG     Placed: buy 2 MSFT @ 415.9700
+18:09:16  INFO      Fill: bought 1 MSFT @ 415.9700 (fee=8.3194)
+18:09:16  INFO      FILL  buy  00:09:16Z  1 MSFT @ 415.97
+18:09:26  INFO      TELL ORDER 00:09:26Z  sell 2 GOOGL @ 172.06 (desk print 3 sell, size 3 -> with the tell; #20)
+18:09:26  DEBUG     Placed: sell 2 GOOGL @ 172.0600
+18:09:28  INFO      Fill: sold   1 GOOGL @ 172.0600 (fee=3.4412)
+18:09:28  INFO      FILL  sell 00:09:28Z  1 GOOGL @ 172.06
+18:09:29  INFO      TELL ORDER 00:09:29Z  sell 2 NFLX @ 508.71 (desk print 4 buy, size 4 -> against the tell; #21)
+18:09:29  DEBUG     Placed: sell 2 NFLX @ 508.7100
+18:09:29  INFO      Fill: sold   1 NFLX @ 508.7100 (fee=10.1742)
+18:09:29  INFO      FILL  sell 00:09:29Z  1 NFLX @ 508.71
+18:09:34  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=7.9 corr=-0.33
+18:09:48  INFO      Fill: bought 1 AMZN @ 200.1100 (fee=0.0000)
+18:09:48  INFO      FILL  buy  00:09:48Z  1 AMZN @ 200.11
+18:09:49  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=8.1 corr=-0.33
+18:09:55  INFO      TELL ORDER 00:09:55Z  buy 2 NFLX @ 509.72 (desk print 4 sell, size 4 -> against the tell; #22)
+18:09:55  DEBUG     Placed: buy 2 NFLX @ 509.7200
+18:09:55  INFO      Fill: bought 1 NFLX @ 509.7200 (fee=10.1944)
+18:09:55  INFO      FILL  buy  00:09:55Z  1 NFLX @ 509.72
+18:09:56  INFO      Session event: CALENDAR_EVENT — Earnings: NVDA moving +7.7%
+Session: CALENDAR_EVENT — Earnings: NVDA moving +7.7%
+18:09:56  INFO      EVENT CALENDAR_EVENT 00:09:56Z tick=3334823 | Earnings: NVDA moving +7.7% | {"kind":"earnings","symbol":"NVDA","market_wide":false,"pct":0.076809,"affected":["NVDA"],"ramp_ticks":15,"overshoot":1.3,"tick":3334823}
+18:09:56  INFO      ORDER placed   00:09:56Z  buy 60 NVDA @ 121.63 (plan=ride)
+18:09:56  DEBUG     Placed: buy 60 NVDA @ 121.6300
+18:09:56  INFO      ORDER placed   00:09:56Z  buy 60 NVDA @ 121.63 (plan=ride)
+18:09:56  DEBUG     Placed: buy 60 NVDA @ 121.6300
+18:09:57  INFO      ORDER placed   00:09:57Z  buy 60 NVDA @ 121.63 (plan=ride)
+18:09:57  DEBUG     Placed: buy 60 NVDA @ 121.6300
+18:10:00  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.5 corr=-0.17
+18:10:01  INFO      Session event: TRADING_HALT — Trading halted on NVDA: NVDA velocity halt: 5.1% move in 60s (threshold 5.0%)
+Session: TRADING_HALT — Trading halted on NVDA: NVDA velocity halt: 5.1% move in
+60s (threshold 5.0%)
+18:10:01  INFO      EVENT TRADING_HALT   00:10:01Z | Trading halted on NVDA: NVDA velocity halt: 5.1% move in 60s (threshold 5.0%) | {"symbol":"NVDA","reason":"NVDA velocity halt: 5.1% move in 60s (threshold 5.0%)","duration":300,"resume_at":1796586716.9843597,"halt_num":1}
+18:10:03  INFO      TELL ORDER 00:10:03Z  sell 2 AMD @ 168.53 (desk print 3 sell, size 3 -> with the tell; #23)
+18:10:03  DEBUG     Placed: sell 2 AMD @ 168.5300
+18:10:04  INFO      Fill: sold   1 AMD @ 168.5300 (fee=3.3706)
+18:10:04  INFO      FILL  sell 00:10:04Z  1 AMD @ 168.53
+18:10:04  INFO      TELL ORDER 00:10:04Z  buy 2 AMZN @ 200.00 (desk print 4 sell, size 4 -> against the tell; #24)
+18:10:04  DEBUG     Placed: buy 2 AMZN @ 200.0000
+18:10:04  INFO      Fill: bought 1 AMZN @ 200.0000 (fee=4.0000)
+18:10:04  INFO      FILL  buy  00:10:04Z  1 AMZN @ 200.00
+18:10:07  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=4.9 corr=+0.61
+18:10:09  INFO      LINK trigger MSFT -> TSLA dir=+1 lag=4 z=3.0 corr=-0.17
+18:10:11  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=3.3 corr=+0.61
+18:10:11  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=3.4 corr=-0.33
+18:10:37  INFO      LINK trigger MSFT -> TSLA dir=+1 lag=4 z=3.5 corr=-0.17
+18:10:47  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.2 corr=-0.17
+18:10:50  INFO      LINK trigger AMD -> GOOGL dir=+1 lag=6 z=3.1 corr=+0.61
+18:11:03  INFO      Fill: sold   1 GOOGL @ 171.9000 (fee=3.4380)
+18:11:03  INFO      FILL  sell 00:11:03Z  1 GOOGL @ 171.90
+18:11:03  INFO      TELL ORDER 00:11:03Z  sell 2 GOOGL @ 171.90 (desk print 3 sell, size 3 -> with the tell; #25)
+18:11:03  DEBUG     Placed: sell 2 GOOGL @ 171.9000
+18:11:05  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=4.5 corr=+0.61
+18:11:21  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=8.2 corr=+0.61
+18:11:22  INFO      TELL ORDER 00:11:22Z  sell 2 NFLX @ 507.51 (desk print 5 buy, size 5 -> against the tell; #26)
+18:11:22  DEBUG     Placed: sell 2 NFLX @ 507.5100
+18:11:22  INFO      Fill: sold   1 NFLX @ 508.2300 (fee=10.1646)
+18:11:22  INFO      FILL  sell 00:11:22Z  1 NFLX @ 508.23
+18:11:22  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=6.8 corr=-0.33
+18:11:30  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=7.6 corr=-0.33
+18:11:41  INFO      LINK trigger MSFT -> TSLA dir=+1 lag=4 z=3.6 corr=-0.17
+18:11:56  INFO      TELL ORDER 00:11:56Z  buy 2 GOOGL @ 173.59 (desk print 6 buy, size 6 -> with the tell; #27)
+18:11:56  DEBUG     Placed: buy 2 GOOGL @ 173.5900
+18:11:57  INFO      Fill: bought 1 GOOGL @ 173.5000 (fee=3.4700)
+18:11:57  INFO      FILL  buy  00:11:57Z  1 GOOGL @ 173.50
+18:11:57  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.8 corr=-0.17
+18:12:00  INFO      TELL ORDER 00:12:00Z  buy 2 META @ 573.46 (desk print 4 sell, size 4 -> against the tell; #28)
+18:12:00  DEBUG     Placed: buy 2 META @ 573.4600
+18:12:00  INFO      Fill: bought 1 META @ 573.4600 (fee=11.4692)
+18:12:00  INFO      FILL  buy  00:12:00Z  1 META @ 573.46
+18:12:00  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=5.9 corr=-0.33
+18:12:04  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=4.9 corr=-0.33
+18:12:05  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.4 corr=-0.17
+18:12:09  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=4.3 corr=-0.33
+18:12:11  INFO      LINK trigger MSFT -> TSLA dir=+1 lag=4 z=3.3 corr=-0.17
+18:12:13  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=3.3 corr=-0.33
+18:12:23  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=4.0 corr=-0.33
+18:12:26  INFO      LINK trigger MSFT -> TSLA dir=+1 lag=4 z=3.2 corr=-0.17
+18:12:33  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=3.9 corr=-0.33
+18:12:37  INFO      LINK trigger NFLX -> AMZN dir=-1 lag=8 z=3.7 corr=-0.33
+18:12:40  INFO      HOTPATH on_tick n=1200 mean=716us max=2958us | flashes 0 seen, 0 answered, react median=nans slowest=nans | rejects=0
+18:12:40  INFO      LINKS 3 links, 89 triggers: AMD->GOOGL lag=6 sign=+ corr=+0.61 hit=10/19; NFLX->AMZN lag=8 sign=- corr=-0.33 hit=19/37; MSFT->TSLA lag=4 sign=- corr=-0.17 hit=17/31 | link orders=0
+18:12:40  INFO      ML ml v1.0.0 | 582 samples, 209us mean / 299us max per sample | rolling hit rate (last 800 calls) 48.9% | orders=0 blocked=315
+18:12:40  WARNING   ML DRIFT: rolling hit rate 48.9% < 50% -- check the model before the next block
+18:12:56  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=9.4 corr=-0.33
+18:13:01  INFO      Session event: NEWS — Microsoft chief operating officer to step down at year-end; search under way
+Session: NEWS — Microsoft chief operating officer to step down at year-end; 
+search under way
+18:13:01  INFO      NEWS 00:13:01Z tick=3334952 MSFT [-] score=-0.03 -> no trade (lexicon_then_tfidf, 2.9 ms): Microsoft chief operating officer to step down at year-end; search under way
+18:13:01  INFO      EVENT NEWS           00:13:01Z tick=3334952 | Microsoft chief operating officer to step down at year-end; search under way | {"symbol":"MSFT","headline":"Microsoft chief operating officer to step down at year-end; search under way","source":"The Arena Tape","tick":3334952,"id":"N07329"}
+18:13:03  INFO      TELL ORDER 00:13:03Z  sell 2 MSFT @ 413.58 (desk print 6 sell, size 6 -> with the tell; #29)
+18:13:03  INFO      Fill: bought 1 NFLX @ 521.2900 (fee=10.4258)
+18:13:03  INFO      FILL  buy  00:13:03Z  1 NFLX @ 521.29
+18:13:04  INFO      TELL ORDER 00:13:04Z  buy 2 NFLX @ 521.29 (desk print 5 sell, size 5 -> against the tell; #30)
+18:13:04  DEBUG     Placed: buy 2 NFLX @ 521.2900
+18:13:04  INFO      LINK trigger NFLX -> AMZN dir=+1 lag=8 z=5.5 corr=-0.33
+18:13:06  INFO      LINK trigger MSFT -> TSLA dir=+1 lag=4 z=3.8 corr=-0.17
+18:13:16  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=4.2 corr=-0.17
+18:13:26  INFO      Fill: bought 1 META @ 571.2300 (fee=11.4246)
+18:13:26  INFO      FILL  buy  00:13:26Z  1 META @ 571.23
+18:13:27  INFO      TELL ORDER 00:13:27Z  buy 2 META @ 571.23 (desk print 3 buy, size 3 -> with the tell; #31)
+18:13:27  DEBUG     Placed: buy 2 META @ 571.2300
+18:13:34  INFO      TELL ORDER 00:13:34Z  buy 2 META @ 571.68 (desk print 5 sell, size 5 -> against the tell; #32)
+18:13:34  DEBUG     Placed: buy 2 META @ 571.6800
+18:13:35  INFO      Fill: bought 1 META @ 571.6800 (fee=11.4336)
+18:13:35  INFO      FILL  buy  00:13:35Z  1 META @ 571.68
+18:13:59  INFO      TELL ORDER 00:13:59Z  buy 2 TSLA @ 353.33 (desk print 4 sell, size 4 -> against the tell; #33)
+18:13:59  DEBUG     Placed: buy 2 TSLA @ 353.3300
+18:13:59  INFO      Fill: bought 1 TSLA @ 353.3300 (fee=7.0666)
+18:13:59  INFO      FILL  buy  00:13:59Z  1 TSLA @ 353.33
+18:14:00  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=3.1 corr=+0.61
+18:14:05  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=5.8 corr=+0.61
+18:14:13  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=3.7 corr=+0.61
+18:14:36  INFO      TELL ORDER 00:14:36Z  sell 2 AMZN @ 199.31 (desk print 4 buy, size 4 -> against the tell; #34)
+18:14:36  DEBUG     Placed: sell 2 AMZN @ 199.3100
+18:14:37  INFO      Fill: sold   1 AMZN @ 199.3100 (fee=3.9862)
+18:14:37  INFO      FILL  sell 00:14:37Z  1 AMZN @ 199.31
+18:14:50  INFO      TELL ORDER 00:14:50Z  buy 2 MSFT @ 416.57 (desk print 3 buy, size 3 -> with the tell; #35)
+18:14:50  DEBUG     Placed: buy 2 MSFT @ 416.5700
+18:14:51  INFO      Fill: bought 1 MSFT @ 416.5700 (fee=8.3314)
+18:14:51  INFO      FILL  buy  00:14:51Z  1 MSFT @ 416.57
+18:14:57  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.3 corr=-0.17
+18:15:00  INFO      TELL ORDER 00:15:00Z  sell 2 TSLA @ 350.95 (desk print 6 sell, size 6 -> with the tell; #36)
+18:15:00  DEBUG     Placed: sell 2 TSLA @ 350.9500
+18:15:01  INFO      Session event: TRADING_RESUMED — Trading resumed on NVDA
+Session: TRADING_RESUMED — Trading resumed on NVDA
+18:15:01  INFO      RESUMED NVDA after 300s halt; plan none
+18:15:01  INFO      EVENT TRADING_RESUMED 00:15:01Z | Trading resumed on NVDA | {"symbol":"NVDA"}
+18:15:01  INFO      Fill: sold   1 TSLA @ 350.9500 (fee=7.0190)
+18:15:01  INFO      FILL  sell 00:15:01Z  1 TSLA @ 350.95
+18:15:16  INFO      FALLBACK order  00:15:16Z  buy 1 NVDA @ 126.59 (plan placed nothing)
+18:15:16  DEBUG     Placed: buy 1 NVDA @ 126.5900
+18:15:17  INFO      Fill: bought 1 NVDA @ 126.5900 (fee=2.5318)
+18:15:17  INFO      FILL  buy  00:15:17Z  1 NVDA @ 126.59
+18:15:21  INFO      TELL ORDER 00:15:21Z  buy 2 AMD @ 167.43 (desk print 6 buy, size 6 -> with the tell; #37)
+18:15:21  DEBUG     Placed: buy 2 AMD @ 167.4300
+18:15:22  INFO      Fill: bought 1 AMD @ 167.4300 (fee=3.3486)
+18:15:22  INFO      FILL  buy  00:15:22Z  1 AMD @ 167.43
+18:15:25  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=3.1 corr=+0.61
+18:15:29  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=5.9 corr=+0.61
+18:15:29  INFO      TELL ORDER 00:15:29Z  buy 2 META @ 575.84 (desk print 4 sell, size 4 -> against the tell; #38)
+18:15:29  DEBUG     Placed: buy 2 META @ 575.8400
+18:15:30  INFO      Fill: bought 1 META @ 575.8400 (fee=11.5168)
+18:15:30  INFO      FILL  buy  00:15:30Z  1 META @ 575.84
+18:15:48  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=5.5 corr=+0.61
+18:16:12  INFO      LINK trigger MSFT -> TSLA dir=+1 lag=4 z=6.8 corr=-0.17
+18:16:34  INFO      TELL ORDER 00:16:34Z  buy 2 TSLA @ 352.87 (desk print 3 buy, size 3 -> with the tell; #39)
+18:16:34  DEBUG     Placed: buy 2 TSLA @ 352.8700
+18:16:34  INFO      Fill: bought 1 TSLA @ 352.8700 (fee=7.0574)
+18:16:34  INFO      FILL  buy  00:16:34Z  1 TSLA @ 352.87
+18:17:00  INFO      TELL ORDER 00:17:00Z  buy 2 MSFT @ 414.94 (desk print 4 sell, size 4 -> against the tell; #40)
+18:17:00  DEBUG     Placed: buy 2 MSFT @ 414.9400
+18:17:01  INFO      Fill: bought 1 MSFT @ 414.9400 (fee=8.2988)
+18:17:01  INFO      FILL  buy  00:17:01Z  1 MSFT @ 414.94
+18:17:03  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.4 corr=-0.17
+18:17:41  INFO      HOTPATH on_tick n=1800 mean=706us max=2958us | flashes 0 seen, 0 answered, react median=nans slowest=nans | rejects=0
+18:17:41  INFO      LINKS 3 links, 102 triggers: AMD->GOOGL lag=6 sign=+ corr=+0.61 hit=13/25; NFLX->AMZN lag=8 sign=- corr=-0.33 hit=21/41; MSFT->TSLA lag=4 sign=- corr=-0.17 hit=21/36 | link orders=0
+18:17:41  INFO      ML ml v1.0.0 | 880 samples, 213us mean / 450us max per sample | rolling hit rate (last 800 calls) 46.5% | orders=0 blocked=492
+18:17:41  WARNING   ML DRIFT: rolling hit rate 46.5% < 50% -- check the model before the next block
+18:17:48  INFO      LINK trigger AMD -> GOOGL dir=+1 lag=6 z=3.1 corr=+0.61
+18:18:03  INFO      TELL ORDER 00:18:03Z  buy 2 MSFT @ 416.84 (desk print 5 sell, size 5 -> against the tell; #41)
+18:18:03  DEBUG     Placed: buy 2 MSFT @ 416.8400
+18:18:04  INFO      Fill: bought 1 MSFT @ 416.6200 (fee=8.3324)
+18:18:04  INFO      FILL  buy  00:18:04Z  1 MSFT @ 416.62
+18:18:06  INFO      TELL ORDER 00:18:06Z  buy 2 NVDA @ 126.39 (desk print 6 buy, size 6 -> with the tell; #42)
+18:18:06  DEBUG     Placed: buy 2 NVDA @ 126.3900
+18:18:06  INFO      Fill: bought 1 NVDA @ 126.3900 (fee=2.5278)
+18:18:06  INFO      FILL  buy  00:18:06Z  1 NVDA @ 126.39
+18:18:12  INFO      TELL ORDER 00:18:12Z  sell 2 MSFT @ 414.83 (desk print 4 buy, size 4 -> against the tell; #43)
+18:18:12  DEBUG     Placed: sell 2 MSFT @ 414.8300
+18:18:12  INFO      Fill: sold   1 MSFT @ 414.8300 (fee=8.2966)
+18:18:12  INFO      FILL  sell 00:18:12Z  1 MSFT @ 414.83
+18:18:15  INFO      TELL ORDER 00:18:15Z  sell 2 AMD @ 167.12 (desk print 5 buy, size 5 -> against the tell; #44)
+18:18:15  DEBUG     Placed: sell 2 AMD @ 167.1200
+18:18:15  INFO      Fill: sold   1 AMD @ 167.1200 (fee=3.3424)
+18:18:15  INFO      FILL  sell 00:18:15Z  1 AMD @ 167.12
+18:18:16  INFO      LINK trigger AMD -> GOOGL dir=-1 lag=6 z=3.3 corr=+0.61
+18:18:19  INFO      TELL ORDER 00:18:19Z  buy 2 MSFT @ 417.00 (desk print 6 buy, size 6 -> with the tell; #45)
+18:18:19  DEBUG     Placed: buy 2 MSFT @ 417.0000
+18:18:20  INFO      Fill: bought 1 MSFT @ 417.0000 (fee=8.3400)
+18:18:20  INFO      FILL  buy  00:18:20Z  1 MSFT @ 417.00
+18:18:22  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.8 corr=-0.17
+18:18:26  INFO      Session event: NEWS — Insiders sell NVIDIA shares; CEO cuts stake
+Session: NEWS — Insiders sell NVIDIA shares; CEO cuts stake
+18:18:26  INFO      NEWS 00:18:26Z tick=3335168 NVDA [-] score=-0.92 -> sell (lexicon_then_tfidf, 2.6 ms): Insiders sell NVIDIA shares; CEO cuts stake
+18:18:26  INFO      EVENT NEWS           00:18:26Z tick=3335168 | Insiders sell NVIDIA shares; CEO cuts stake | {"symbol":"NVDA","headline":"Insiders sell NVIDIA shares; CEO cuts stake","source":"Lakeshore Newswire","tick":3335168,"id":"N07545"}
+18:18:27  INFO      NEWS ORDER 00:18:27Z  sell 10 NVDA @ 125.13 (react 0.3s; #3)
+18:18:27  DEBUG     Placed: sell 10 NVDA @ 125.1300
+18:18:28  INFO      TELL ORDER 00:18:28Z  sell 2 GOOGL @ 171.61 (desk print 5 buy, size 5 -> against the tell; #46)
+18:18:28  DEBUG     Placed: sell 2 GOOGL @ 171.6100
+18:18:29  INFO      Fill: sold   1 GOOGL @ 171.6100 (fee=3.4322)
+18:18:29  INFO      FILL  sell 00:18:29Z  1 GOOGL @ 171.61
+18:18:35  INFO      TELL ORDER 00:18:35Z  sell 2 META @ 574.01 (desk print 4 buy, size 4 -> against the tell; #47)
+18:18:35  DEBUG     Placed: sell 2 META @ 574.0100
+18:18:35  INFO      Fill: sold   1 META @ 574.0100 (fee=11.4802)
+18:18:35  INFO      FILL  sell 00:18:35Z  1 META @ 574.01
+18:18:37  INFO      Fill: sold   1 NVDA @ 125.6400 (fee=0.0000)
+18:18:37  INFO      FILL  sell 00:18:37Z  1 NVDA @ 125.64
+18:18:37  INFO      TELL ORDER 00:18:37Z  sell 2 NVDA @ 124.97 (desk print 5 buy, size 5 -> against the tell; #48)
+18:18:37  DEBUG     Placed: sell 2 NVDA @ 124.9700
+18:18:37  INFO      Fill: sold   1 NVDA @ 124.9700 (fee=2.4994)
+18:18:37  INFO      FILL  sell 00:18:37Z  1 NVDA @ 124.97
+18:18:41  INFO      TELL ORDER 00:18:41Z  buy 2 META @ 576.02 (desk print 5 sell, size 5 -> against the tell; #49)
+18:18:41  DEBUG     Placed: buy 2 META @ 576.0200
+18:18:42  INFO      Fill: bought 1 META @ 576.0200 (fee=11.5204)
+18:18:42  INFO      FILL  buy  00:18:42Z  1 META @ 576.02
+18:18:46  INFO      LINK trigger MSFT -> TSLA dir=+1 lag=4 z=3.3 corr=-0.17
+18:18:56  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=3.2 corr=-0.17
+18:19:00  INFO      LINK trigger MSFT -> TSLA dir=-1 lag=4 z=5.1 corr=-0.17
+18:19:01  INFO      TELL ORDER 00:19:01Z  sell 2 NVDA @ 125.85 (desk print 5 buy, size 5 -> against the tell; #50)
+18:19:01  DEBUG     Placed: sell 2 NVDA @ 125.8500
+18:19:01  INFO      Fill: sold   1 NVDA @ 125.8500 (fee=2.5170)
+18:19:01  INFO      FILL  sell 00:19:01Z  1 NVDA @ 125.85
+18:19:44  ERROR     ML KILL SWITCH: rolling hit 0.516 < floor 0.570 twice in a row -> flatten, shadow-scoring only
+18:21:01  WARNING   Exchange connection closed: no close frame received or sent — reconnecting in 3s
