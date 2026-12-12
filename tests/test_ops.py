@@ -65,7 +65,7 @@ def test_learner_survives_a_new_symbol():
         if t >= 200:
             mids["LUNA"] = 20.0 + 0.01 * np.sin(t / 7)
         f.update(float(t), mids)
-    assert "LUNA" in f._ix and f._cap >= 16 and f._samples == 400
+    assert "LUNA" in f._ix and f._cap >= 16 and f._samples == 399   # 400 ticks; the first has no previous mark, so it yields no return
     assert np.isfinite(f.corr_table()[:, : len(f._names), : len(f._names)]).all()
 
 
