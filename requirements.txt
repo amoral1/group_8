@@ -28,6 +28,7 @@ pandas>=2.0,<3.0                # OHLCV data wrangling in advanced strategies
 # ── Testing ───────────────────────────────────────────────────────────────────
 pytest>=7.0,<11.0               # test runner
 pytest-asyncio>=0.23            # async test support (needed for WebSocket tests)
+pytest-cov>=4.0                 # coverage floor in CI (--cov=team --cov-fail-under=70)
 ruff>=0.4                       # linter (HW 8 asks for a lint step in CI)
 
 scikit-learn>=1.8,<1.9
