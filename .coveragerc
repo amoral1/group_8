@@ -1,0 +1,17 @@
+# Coverage is measured on the code the live bot actually runs.
+# omitted: (1) one-file entry points / homework scaffolds that are never imported by the live bot,
+#          (2) team/risk.py: the earlier RiskGuard design; it is NOT wired into team/trader.py (the live kill switch is
+#              team/guard.py). It is used only by scripts/replay_risk.py. Remove it from this list the day it is wired in.
+[run]
+source = team
+omit =
+    team/broker.py
+    team/exchange.py
+    team/config.py
+    team/clientloop.py
+    team/producer-consumer.py
+    team/trader_hw1.py
+    team/risk.py
+
+[report]
+show_missing = False
