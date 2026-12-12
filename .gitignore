@@ -10,3 +10,8 @@ sessions/
 
 # Secrets — your team token. NEVER commit this.
 .env
+
+# Course tapes (public repo: never commit them)
+*_market.jsonl
+*_market.jsonl.gz
+*.jsonl.gz
