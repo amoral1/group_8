@@ -13,3 +13,8 @@ Format: [Keep a Changelog](https://keepachangelog.com), versions follow MAJOR.MI
 
 ### Changed
 - `MyTrader.on_tick` now catches an exception from the strategy, logs it, counts it in `tick_errors` and returns `None` (one bad tick no longer costs the session).
+
+## [1.1.1] - 2026-12-11
+
+### Fixed
+- `tests/test_ops.py::test_learner_survives_a_new_symbol` expected 400 samples from 400 ticks; the first tick has no previous mark so 399 is correct. It only ran where the week-8 history cache exists, so CI skipped it.
